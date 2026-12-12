@@ -4,6 +4,12 @@
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4%2B-orange) ![XGBoost](https://img.shields.io/badge/XGBoost-2.x-green) ![tests](https://img.shields.io/badge/tests-11%20passing-brightgreen)
 
+## 🎬 Demo (70 seconds)
+
+[![Project demo: problem, approach, live run, results](demo/demo.gif)](demo/demo.mp4)
+
+▶️ **[Watch the full-quality video (MP4)](demo/demo.mp4)**. It covers the problem, the pipeline, a live run, model results, business impact and the tech stack.
+
 ---
 
 ## In one minute (for non-technical readers)
@@ -109,6 +115,7 @@ Resulting action mix on the test set: 42% reminder, 23% agent call, 19% no actio
 │   ├── evaluate.py             # metrics (AUC, PR-AUC, KS, Brier) and figures
 │   └── cli.py                  # `loan-recovery train | predict`
 ├── tests/                      # unit tests + end-to-end smoke test
+├── demo/                       # demo video, GIF preview, script that renders them
 └── reports/                    # metrics.json, strategy table, figures
 ```
 

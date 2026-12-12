@@ -4,6 +4,12 @@ Production-minded ML projects by **Raghava Mahankali**, an AI Engineer and Lead 
 
 Each project is a self-contained, tested Python package with a plain-language summary at the top of its README, followed by the technical depth: modelling choices, evaluation, and trade-offs.
 
+## Featured: Smart Loan Recovery System
+
+[![Smart Loan Recovery demo](03-smart-loan-recovery/demo/demo.gif)](03-smart-loan-recovery)
+
+A default-risk model plus a cost-aware decision engine that recovers **43.6% more net value** than rule-based collections. [Read the project →](03-smart-loan-recovery) · [Watch the demo video](03-smart-loan-recovery/demo/demo.mp4)
+
 ## Projects
 
 | # | Project | What it shows | Status |

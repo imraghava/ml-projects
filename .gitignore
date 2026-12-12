@@ -11,3 +11,6 @@ models/
 predictions.csv
 .DS_Store
 .ipynb_checkpoints/
+demo/scenes/
+demo/still_*.png
+demo/list.txt
