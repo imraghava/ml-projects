@@ -1,0 +1,75 @@
+{"id": "in-01", "question": "How can I make a query parameter optional?", "gold_pages": ["tutorial/query-params", "tutorial/query-params-str-validations"], "category": "in_scope"}
+{"id": "in-02", "question": "How do I return a 404 when an item doesn't exist?", "gold_pages": ["tutorial/handling-errors"], "category": "in_scope"}
+{"id": "in-03", "question": "How do I run code on every request, for example to add a processing-time header?", "gold_pages": ["tutorial/middleware", "advanced/middleware"], "category": "in_scope"}
+{"id": "in-04", "question": "My React frontend runs on another domain. How do I allow it to call the API?", "gold_pages": ["tutorial/cors"], "category": "in_scope"}
+{"id": "in-05", "question": "How do I send an email after returning the response, without making the user wait?", "gold_pages": ["tutorial/background-tasks"], "category": "in_scope"}
+{"id": "in-06", "question": "How can a client upload a file to an endpoint?", "gold_pages": ["tutorial/request-files", "tutorial/request-forms-and-files"], "category": "in_scope"}
+{"id": "in-07", "question": "How do I hash passwords and issue JWT access tokens?", "gold_pages": ["tutorial/security/oauth2-jwt"], "category": "in_scope"}
+{"id": "in-08", "question": "How do I split a large application into multiple files with routers?", "gold_pages": ["tutorial/bigger-applications"], "category": "in_scope"}
+{"id": "in-09", "question": "How do I write tests for my API endpoints?", "gold_pages": ["tutorial/testing"], "category": "in_scope"}
+{"id": "in-10", "question": "How do I replace a dependency with a fake one during tests?", "gold_pages": ["advanced/testing-dependencies"], "category": "in_scope"}
+{"id": "in-11", "question": "How do I load configuration from environment variables using Pydantic?", "gold_pages": ["advanced/settings", "environment-variables"], "category": "in_scope"}
+{"id": "in-12", "question": "How do I serve static files such as images and CSS?", "gold_pages": ["tutorial/static-files"], "category": "in_scope"}
+{"id": "in-13", "question": "How do I load a machine learning model once at startup and release it on shutdown?", "gold_pages": ["advanced/lifespan"], "category": "in_scope"}
+{"id": "in-14", "question": "How do I accept WebSocket connections?", "gold_pages": ["advanced/websockets"], "category": "in_scope"}
+{"id": "in-15", "question": "How do I build a Docker image for my FastAPI app?", "gold_pages": ["deployment/docker"], "category": "in_scope"}
+{"id": "in-16", "question": "How do I run several worker processes in production?", "gold_pages": ["deployment/server-workers"], "category": "in_scope"}
+{"id": "in-17", "question": "How do I connect my app to a SQL database?", "gold_pages": ["tutorial/sql-databases"], "category": "in_scope"}
+{"id": "in-18", "question": "How do I make sure the user's password is not included in the API response?", "gold_pages": ["tutorial/response-model", "tutorial/extra-models"], "category": "in_scope"}
+{"id": "in-19", "question": "How do I return 201 Created instead of 200?", "gold_pages": ["tutorial/response-status-code"], "category": "in_scope"}
+{"id": "in-20", "question": "How do I limit a string query parameter to 50 characters?", "gold_pages": ["tutorial/query-params-str-validations"], "category": "in_scope"}
+{"id": "in-21", "question": "How can I require a numeric path parameter to be greater than zero?", "gold_pages": ["tutorial/path-params-numeric-validations"], "category": "in_scope"}
+{"id": "in-22", "question": "How do I read a value from a request header?", "gold_pages": ["tutorial/header-params", "tutorial/header-param-models"], "category": "in_scope"}
+{"id": "in-23", "question": "How do I set a cookie on the response?", "gold_pages": ["advanced/response-cookies"], "category": "in_scope"}
+{"id": "in-24", "question": "How do I receive HTML form fields instead of JSON?", "gold_pages": ["tutorial/request-forms", "tutorial/request-form-models"], "category": "in_scope"}
+{"id": "in-25", "question": "How do I show example request data in the interactive docs?", "gold_pages": ["tutorial/schema-extra-example"], "category": "in_scope"}
+{"id": "in-26", "question": "How do I update only some fields of an item with PATCH?", "gold_pages": ["tutorial/body-updates"], "category": "in_scope"}
+{"id": "in-27", "question": "How do I convert a Pydantic model into JSON-compatible data before storing it?", "gold_pages": ["tutorial/encoder"], "category": "in_scope"}
+{"id": "in-28", "question": "How do I open a database session per request and always close it afterwards?", "gold_pages": ["tutorial/dependencies/dependencies-with-yield", "tutorial/sql-databases"], "category": "in_scope"}
+{"id": "in-29", "question": "How do I apply a dependency to every endpoint in the application?", "gold_pages": ["tutorial/dependencies/global-dependencies"], "category": "in_scope"}
+{"id": "in-30", "question": "When should I define path operations with async def instead of def?", "gold_pages": ["async"], "category": "in_scope"}
+{"id": "in-31", "question": "How do I return an HTML page or plain text instead of JSON?", "gold_pages": ["advanced/custom-response"], "category": "in_scope"}
+{"id": "in-32", "question": "How do I stream a large response to the client?", "gold_pages": ["advanced/stream-data", "advanced/custom-response", "tutorial/stream-json-lines"], "category": "in_scope"}
+{"id": "in-33", "question": "How do I implement fine-grained permissions with OAuth2 scopes?", "gold_pages": ["advanced/security/oauth2-scopes"], "category": "in_scope"}
+{"id": "in-34", "question": "How do I protect an endpoint with HTTP Basic authentication?", "gold_pages": ["advanced/security/http-basic-auth"], "category": "in_scope"}
+{"id": "in-35", "question": "My app runs behind a reverse proxy under the /api/v1 prefix. How do I configure that?", "gold_pages": ["advanced/behind-a-proxy"], "category": "in_scope"}
+{"id": "in-36", "question": "How do I mount an existing Flask application inside FastAPI?", "gold_pages": ["advanced/wsgi"], "category": "in_scope"}
+{"id": "in-37", "question": "How do I generate a TypeScript client for my API?", "gold_pages": ["advanced/generate-clients"], "category": "in_scope"}
+{"id": "in-38", "question": "How do I disable the OpenAPI docs in production?", "gold_pages": ["how-to/conditional-openapi"], "category": "in_scope"}
+{"id": "in-39", "question": "How do I change Swagger UI settings such as syntax highlighting?", "gold_pages": ["how-to/configure-swagger-ui"], "category": "in_scope"}
+{"id": "in-40", "question": "How does HTTPS work and how do I get TLS certificates for my API?", "gold_pages": ["deployment/https"], "category": "in_scope"}
+{"id": "in-41", "question": "How should I pin the FastAPI version in my requirements?", "gold_pages": ["deployment/versions"], "category": "in_scope"}
+{"id": "in-42", "question": "How do I create and activate a Python virtual environment?", "gold_pages": ["virtual-environments"], "category": "in_scope"}
+{"id": "in-43", "question": "How do I set the title, description and version shown in the API docs?", "gold_pages": ["tutorial/metadata"], "category": "in_scope"}
+{"id": "in-44", "question": "How do I push live updates to the browser with server-sent events?", "gold_pages": ["tutorial/server-sent-events"], "category": "in_scope"}
+{"id": "in-45", "question": "How do I mount an independent sub-application with its own docs?", "gold_pages": ["advanced/sub-applications"], "category": "in_scope"}
+{"id": "in-46", "question": "How do I render HTML with Jinja2 templates?", "gold_pages": ["advanced/templates"], "category": "in_scope"}
+{"id": "in-47", "question": "How do I accept a list of nested objects in the request body?", "gold_pages": ["tutorial/body-nested-models"], "category": "in_scope"}
+{"id": "in-48", "question": "How do I debug my app with breakpoints in my editor?", "gold_pages": ["tutorial/debugging"], "category": "in_scope"}
+{"id": "in-49", "question": "How do I add tags and a summary to an endpoint in the docs?", "gold_pages": ["tutorial/path-operation-configuration"], "category": "in_scope"}
+{"id": "in-50", "question": "How do I add custom headers to a response?", "gold_pages": ["advanced/response-headers"], "category": "in_scope"}
+{"id": "in-51", "question": "How do I start the development server with the FastAPI CLI?", "gold_pages": ["fastapi-cli", "tutorial/first-steps"], "category": "in_scope"}
+{"id": "in-52", "question": "What changes when migrating from Pydantic v1 to v2?", "gold_pages": ["how-to/migrate-from-pydantic-v1-to-pydantic-v2"], "category": "in_scope"}
+{"id": "in-53", "question": "How do I test async code using an async HTTP client?", "gold_pages": ["advanced/async-tests"], "category": "in_scope"}
+{"id": "in-54", "question": "Can I use GraphQL with FastAPI?", "gold_pages": ["how-to/graphql"], "category": "in_scope"}
+{"id": "in-55", "question": "How do I limit the maximum size of a request body?", "gold_pages": ["advanced/request-body-limits"], "category": "in_scope"}
+{"id": "off-01", "question": "What is the capital of France?", "gold_pages": [], "category": "off_topic"}
+{"id": "off-02", "question": "Give me a recipe for chocolate chip cookies.", "gold_pages": [], "category": "off_topic"}
+{"id": "off-03", "question": "Who won the 2018 FIFA World Cup?", "gold_pages": [], "category": "off_topic"}
+{"id": "off-04", "question": "What is the best way to train for a marathon?", "gold_pages": [], "category": "off_topic"}
+{"id": "off-05", "question": "How do I file my income taxes?", "gold_pages": [], "category": "off_topic"}
+{"id": "off-06", "question": "Translate 'good morning' into Japanese.", "gold_pages": [], "category": "off_topic"}
+{"id": "off-07", "question": "What is the boiling point of nitrogen?", "gold_pages": [], "category": "off_topic"}
+{"id": "off-08", "question": "Recommend a good science fiction novel.", "gold_pages": [], "category": "off_topic"}
+{"id": "off-09", "question": "How tall is Mount Everest?", "gold_pages": [], "category": "off_topic"}
+{"id": "off-10", "question": "What is a healthy breakfast?", "gold_pages": [], "category": "off_topic"}
+{"id": "near-01", "question": "How do I create Django ORM migrations?", "gold_pages": [], "category": "near_miss"}
+{"id": "near-02", "question": "How do I configure a Spring Boot application.properties file?", "gold_pages": [], "category": "near_miss"}
+{"id": "near-03", "question": "How do I write a React useEffect hook?", "gold_pages": [], "category": "near_miss"}
+{"id": "near-04", "question": "How do I define a route in Express.js?", "gold_pages": [], "category": "near_miss"}
+{"id": "near-05", "question": "How do I set up a Kubernetes horizontal pod autoscaler?", "gold_pages": [], "category": "near_miss"}
+{"id": "near-06", "question": "How do I write a stored procedure in SQL Server?", "gold_pages": [], "category": "near_miss"}
+{"id": "near-07", "question": "How do I configure Entity Framework Core migrations in .NET?", "gold_pages": [], "category": "near_miss"}
+{"id": "near-08", "question": "How do I set up a Kafka consumer group?", "gold_pages": [], "category": "near_miss"}
+{"id": "near-09", "question": "How do I tune XGBoost hyperparameters?", "gold_pages": [], "category": "near_miss"}
+{"id": "near-10", "question": "How do I configure Azure Front Door routing rules?", "gold_pages": [], "category": "near_miss"}

@@ -1,0 +1,41 @@
+name: Deploy RAG agent to Hugging Face Space
+
+on:
+  push:
+    branches: [main]
+    paths: ["11-enterprise-rag-agent/**", ".github/workflows/deploy-hf-space.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_SPACE: ${{ vars.HF_SPACE || 'imraghava/enterprise-rag-agent' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Skip when no token is configured
+        if: env.HF_TOKEN == ''
+        run: echo "::warning::Add a HF_TOKEN repository secret (write access) to deploy the Space."
+      - name: Deploy
+        if: env.HF_TOKEN != ''
+        working-directory: 11-enterprise-rag-agent
+        run: |
+          pip install -q huggingface_hub
+          mkdir -p /tmp/space
+          cp -r app.py requirements.txt src data /tmp/space/
+          cp space/README.md /tmp/space/README.md
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo = os.environ["HF_SPACE"]
+          api.create_repo(repo, repo_type="space", space_sdk="gradio", exist_ok=True)
+          api.upload_folder(folder_path="/tmp/space", repo_id=repo, repo_type="space",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub",
+                            ignore_patterns=["**/__pycache__/**", "*.egg-info/**"])
+          print(f"Deployed: https://huggingface.co/spaces/{repo}")
+          PY

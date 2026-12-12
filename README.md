@@ -4,6 +4,13 @@ Production-minded ML projects by **Raghava Mahankali**, an AI Engineer and Lead 
 
 Each project is a self-contained, tested Python package with a plain-language summary at the top of its README, followed by the technical depth: modelling choices, evaluation, and trade-offs.
 
+## Featured: Enterprise RAG Agent 🤗
+
+[![Enterprise RAG Agent demo](11-enterprise-rag-agent/demo/demo.gif)](11-enterprise-rag-agent)
+
+An AI assistant that answers from company documentation, **cites every claim**, and **declines** when the docs don't cover the question. Hybrid BM25 + FAISS retrieval finds the right page in the top 5 for **96%** of real questions, and a cross-validated guardrail refuses **90–100%** of out-of-scope questions before any LLM call. It works with Azure OpenAI, OpenAI or Hugging Face models.
+[Read the project →](11-enterprise-rag-agent) · [Live demo on Hugging Face](https://huggingface.co/spaces/imraghava/enterprise-rag-agent) · [Watch the video](11-enterprise-rag-agent/demo/demo.mp4)
+
 ## Featured: Smart Loan Recovery System
 
 [![Smart Loan Recovery demo](03-smart-loan-recovery/demo/demo.gif)](03-smart-loan-recovery)
@@ -14,6 +21,7 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 
 | # | Project | What it shows | Status |
 |---|---------|---------------|--------|
+| 11 | [Enterprise RAG Agent](11-enterprise-rag-agent) | Hybrid retrieval, tool-calling agent, cited answers, CV-tuned guardrail, live on Hugging Face | ✅ Complete |
 | 03 | [Smart Loan Recovery System](03-smart-loan-recovery) | Default-risk model + cost-aware decision engine: **+43.6% net recovery vs. rule-based collections** | ✅ Complete |
 | 01 | Feature selection at scale | L1, variance and importance-based selection on 500+ columns | 🔜 Planned |
 | 04 | Stacked ensemble | XGBoost + linear meta-learner as a challenger to project 03 | 🔜 Planned |
@@ -22,7 +30,7 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 | 07 | MLOps pipeline | Airflow DAG for scheduled retraining and evaluation | 🔜 Planned |
 | 02 | Geospatial clustering | DBSCAN with Haversine distance | 🔜 Planned |
 | 05 | Predictive keyboard | n-gram language model for next-word prediction | 🔜 Planned |
-| 09 | RAG from scratch | Chunking, embeddings, FAISS, LLM answer generation | 🔜 Planned |
+| 09 | RAG from scratch | Covered and extended by project 11 | ✅ See 11 |
 | 10 | LLM fine-tuning | LoRA on a small open-source model | 🔜 Planned |
 
 Projects 01, 04, 08, 06 and 07 build on the project 03 model, so together they form one end-to-end ML system: **data → model → package → API → automated retraining**.

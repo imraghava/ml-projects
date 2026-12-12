@@ -6,11 +6,15 @@ on:
   pull_request:
 
 jobs:
-  loan-recovery:
+  test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [03-smart-loan-recovery, 11-enterprise-rag-agent]
     defaults:
       run:
-        working-directory: 03-smart-loan-recovery
+        working-directory: ${{ matrix.project }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

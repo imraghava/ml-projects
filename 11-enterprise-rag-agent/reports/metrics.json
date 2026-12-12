@@ -1,0 +1,48 @@
+{
+  "corpus": {
+    "chunks": 1125,
+    "pages": 123,
+    "embedder": "lsa-256"
+  },
+  "questions": {
+    "in_scope": 55,
+    "off_topic": 10,
+    "near_miss": 10
+  },
+  "retrieval": {
+    "bm25": {
+      "hit@1": 0.636,
+      "hit@3": 0.873,
+      "hit@5": 0.945,
+      "mrr@10": 0.763,
+      "p50_latency_ms": 5.6
+    },
+    "dense": {
+      "hit@1": 0.655,
+      "hit@3": 0.945,
+      "hit@5": 0.945,
+      "mrr@10": 0.796,
+      "p50_latency_ms": 5.2
+    },
+    "hybrid": {
+      "hit@1": 0.618,
+      "hit@3": 0.927,
+      "hit@5": 0.964,
+      "mrr@10": 0.771,
+      "p50_latency_ms": 4.9
+    }
+  },
+  "guardrail": {
+    "cv_answerable_pass_rate": 0.945,
+    "cv_off_topic_refusal_rate": 0.9,
+    "cv_near_miss_refusal_rate": 1.0,
+    "min_coverage": 0.484
+  },
+  "answers": {
+    "engine": "Extractive (no LLM key set)",
+    "answered": 52,
+    "of": 55,
+    "cites_correct_page": 0.745,
+    "p50_latency_ms": 3.9
+  }
+}
