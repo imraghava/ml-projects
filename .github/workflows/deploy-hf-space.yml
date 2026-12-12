@@ -13,8 +13,8 @@ jobs:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       HF_SPACE: ${{ vars.HF_SPACE || 'imraghava/enterprise-rag-agent' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Skip when no token is configured
@@ -24,18 +24,44 @@ jobs:
         if: env.HF_TOKEN != ''
         working-directory: 11-enterprise-rag-agent
         run: |
-          pip install -q huggingface_hub
+          pip install -q "huggingface_hub>=0.25"
           mkdir -p /tmp/space
           cp -r app.py requirements.txt src data /tmp/space/
           cp space/README.md /tmp/space/README.md
           python - <<'PY'
           import os
+          import sys
+
           from huggingface_hub import HfApi
-          api = HfApi(token=os.environ["HF_TOKEN"])
+
+          token = os.environ["HF_TOKEN"].strip()
           repo = os.environ["HF_SPACE"]
-          api.create_repo(repo, repo_type="space", space_sdk="gradio", exist_ok=True)
-          api.upload_folder(folder_path="/tmp/space", repo_id=repo, repo_type="space",
-                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub",
-                            ignore_patterns=["**/__pycache__/**", "*.egg-info/**"])
+          api = HfApi(token=token)
+
+          try:
+              me = api.whoami()
+          except Exception as exc:
+              print(f"::error::Hugging Face rejected the HF_TOKEN secret ({exc}). "
+                    "Create a new token with Write access and update the secret.")
+              sys.exit(1)
+          role = me.get("auth", {}).get("accessToken", {}).get("role", "unknown")
+          print(f"Authenticated as {me['name']} (token type: {role})")
+          if role == "read":
+              print("::error::The token is read-only. Create a token with Write access.")
+              sys.exit(1)
+          if repo.split("/")[0] != me["name"]:
+              print(f"::warning::Space owner '{repo.split('/')[0]}' differs from token user '{me['name']}'.")
+
+          try:
+              api.create_repo(repo, repo_type="space", space_sdk="gradio", exist_ok=True)
+              api.upload_folder(folder_path="/tmp/space", repo_id=repo, repo_type="space",
+                                commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub",
+                                ignore_patterns=["**/__pycache__/**", "*.egg-info/**"])
+          except Exception as exc:
+              print(f"::error::Upload to {repo} failed: {exc}")
+              if role == "fineGrained":
+                  print("::error::Fine-grained token: enable 'Write access to contents/settings of all repos "
+                        "under your personal namespace' (and 'Create/manage repos'), or use a classic Write token.")
+              sys.exit(1)
           print(f"Deployed: https://huggingface.co/spaces/{repo}")
           PY
