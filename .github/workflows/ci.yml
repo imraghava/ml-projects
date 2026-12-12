@@ -16,6 +16,8 @@ jobs:
           - project: 11-enterprise-rag-agent
           - project: 01-feature-selection
             needs: ../03-smart-loan-recovery
+          - project: 04-stacked-ensemble
+            needs: ../03-smart-loan-recovery
     defaults:
       run:
         working-directory: ${{ matrix.project }}

@@ -1,0 +1,172 @@
+{
+  "Project 03 portfolio": {
+    "data": {
+      "rows": 20000,
+      "train": 15000,
+      "test": 5000,
+      "default_rate": 0.0983
+    },
+    "cv": {
+      "folds": 5,
+      "repeats": 2,
+      "mean": {
+        "Logistic regression": {
+          "pr_auc": 0.5014,
+          "roc_auc": 0.8483,
+          "brier": 0.0659
+        },
+        "XGBoost": {
+          "pr_auc": 0.47,
+          "roc_auc": 0.8341,
+          "brier": 0.0682
+        },
+        "Random forest": {
+          "pr_auc": 0.4815,
+          "roc_auc": 0.8371,
+          "brier": 0.0671
+        },
+        "Stacked ensemble": {
+          "pr_auc": 0.4993,
+          "roc_auc": 0.847,
+          "brier": 0.0672
+        }
+      },
+      "paired_vs_champion": {
+        "metric": "pr_auc",
+        "mean_gain": -0.0021,
+        "wins": 4,
+        "folds": 10,
+        "corrected_t": -0.8,
+        "p_value": 0.4444
+      }
+    },
+    "test": {
+      "Logistic regression": {
+        "pr_auc": 0.5024,
+        "roc_auc": 0.8471,
+        "brier": 0.0659
+      },
+      "XGBoost": {
+        "pr_auc": 0.4945,
+        "roc_auc": 0.8435,
+        "brier": 0.0666
+      },
+      "Random forest": {
+        "pr_auc": 0.4861,
+        "roc_auc": 0.8399,
+        "brier": 0.0667
+      },
+      "Stacked ensemble": {
+        "pr_auc": 0.5029,
+        "roc_auc": 0.8463,
+        "brier": 0.0674
+      }
+    },
+    "fit_seconds": {
+      "Logistic regression": 0.0,
+      "XGBoost": 0.4,
+      "Random forest": 5.4,
+      "Stacked ensemble": 29.6
+    },
+    "policy_net_value": {
+      "Logistic regression": 2011143.79,
+      "Stacked ensemble": 2002054.92
+    },
+    "meta_weights": {
+      "logistic_regression": 0.794,
+      "xgboost": -0.104,
+      "random_forest": 0.352
+    },
+    "base_prediction_correlation": {
+      "Logistic regression ~ XGBoost": 0.956,
+      "Logistic regression ~ Random forest": 0.959,
+      "XGBoost ~ Random forest": 0.953
+    },
+    "decision": "keep champion"
+  },
+  "Non-linear portfolio": {
+    "data": {
+      "rows": 20000,
+      "train": 15000,
+      "test": 5000,
+      "default_rate": 0.1532
+    },
+    "cv": {
+      "folds": 5,
+      "repeats": 1,
+      "mean": {
+        "Logistic regression": {
+          "pr_auc": 0.4014,
+          "roc_auc": 0.7777,
+          "brier": 0.1103
+        },
+        "XGBoost": {
+          "pr_auc": 0.5434,
+          "roc_auc": 0.8365,
+          "brier": 0.096
+        },
+        "Random forest": {
+          "pr_auc": 0.5435,
+          "roc_auc": 0.8315,
+          "brier": 0.0967
+        },
+        "Stacked ensemble": {
+          "pr_auc": 0.5523,
+          "roc_auc": 0.8379,
+          "brier": 0.0964
+        }
+      },
+      "paired_vs_champion": {
+        "metric": "pr_auc",
+        "mean_gain": 0.1509,
+        "wins": 5,
+        "folds": 5,
+        "corrected_t": 9.016,
+        "p_value": 0.0008
+      }
+    },
+    "test": {
+      "Logistic regression": {
+        "pr_auc": 0.387,
+        "roc_auc": 0.765,
+        "brier": 0.1121
+      },
+      "XGBoost": {
+        "pr_auc": 0.5478,
+        "roc_auc": 0.8424,
+        "brier": 0.0949
+      },
+      "Random forest": {
+        "pr_auc": 0.5346,
+        "roc_auc": 0.8339,
+        "brier": 0.0969
+      },
+      "Stacked ensemble": {
+        "pr_auc": 0.5487,
+        "roc_auc": 0.8411,
+        "brier": 0.0959
+      }
+    },
+    "fit_seconds": {
+      "Logistic regression": 0.1,
+      "XGBoost": 0.4,
+      "Random forest": 5.2,
+      "Stacked ensemble": 29.1
+    },
+    "policy_net_value": {
+      "Logistic regression": 3313745.53,
+      "Stacked ensemble": 3373396.34
+    },
+    "meta_weights": {
+      "logistic_regression": 0.031,
+      "xgboost": 0.674,
+      "random_forest": 0.494
+    },
+    "base_prediction_correlation": {
+      "Logistic regression ~ XGBoost": 0.742,
+      "Logistic regression ~ Random forest": 0.77,
+      "XGBoost ~ Random forest": 0.946
+    },
+    "decision": "promote challenger"
+  }
+}

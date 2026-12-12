@@ -24,7 +24,7 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 | 11 | [Enterprise RAG Agent](11-enterprise-rag-agent) | Hybrid retrieval, tool-calling agent, cited answers, CV-tuned guardrail, live on Hugging Face | ✅ Complete |
 | 03 | [Smart Loan Recovery System](03-smart-loan-recovery) | Default-risk model + cost-aware decision engine: **+43.6% net recovery vs. rule-based collections** | ✅ Complete |
 | 01 | [Feature selection at scale](01-feature-selection) | 536 → 6 columns, zero junk kept, AUC 0.813 → 0.853, graded against known ground truth | ✅ Complete |
-| 04 | Stacked ensemble | XGBoost + linear meta-learner as a challenger to project 03 | 🔜 Planned |
+| 04 | [Stacked ensemble challenger](04-stacked-ensemble) | Champion/challenger with a corrected t-test and dollar check: keeps the champion on linear data, promotes the stack (+$60K) on non-linear data | ✅ Complete |
 | 08 | Packaging ML code | Installable wheel, config, tests, reproducibility | 🔜 Planned |
 | 06 | Model serving | FastAPI + Docker for the loan-recovery model | 🔜 Planned |
 | 07 | MLOps pipeline | Airflow DAG for scheduled retraining and evaluation | 🔜 Planned |
