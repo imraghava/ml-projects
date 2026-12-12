@@ -11,7 +11,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [03-smart-loan-recovery, 11-enterprise-rag-agent]
+        include:
+          - project: 03-smart-loan-recovery
+          - project: 11-enterprise-rag-agent
+          - project: 01-feature-selection
+            needs: ../03-smart-loan-recovery
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -24,6 +28,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
+      - name: Install sibling projects this one builds on
+        if: matrix.needs != ''
+        run: pip install -e ${{ matrix.needs }}
       - run: pip install -e ".[dev]"
       - run: ruff check .
-      - run: pytest -q
+      - run: pytest -q -p no:warnings

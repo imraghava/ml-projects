@@ -1,0 +1,256 @@
+{
+  "data": {
+    "rows": 12000,
+    "columns": 536,
+    "signal": 36,
+    "redundant": 90,
+    "junk": 410,
+    "default_rate": 0.0989
+  },
+  "l1_C": 0.021544346900318832,
+  "methods": {
+    "All columns": {
+      "kept": 536,
+      "signal_kept": 36,
+      "redundant_kept": 90,
+      "junk_kept": 410,
+      "logreg": {
+        "roc_auc": 0.813,
+        "pr_auc": 0.4639,
+        "fit_seconds": 0.58
+      },
+      "xgboost": {
+        "roc_auc": 0.8438,
+        "pr_auc": 0.5033,
+        "fit_seconds": 4.78
+      },
+      "selection_seconds": 0.0
+    },
+    "Filters (variance + correlation)": {
+      "kept": 385,
+      "signal_kept": 35,
+      "redundant_kept": 0,
+      "junk_kept": 350,
+      "logreg": {
+        "roc_auc": 0.8368,
+        "pr_auc": 0.4896,
+        "fit_seconds": 0.15
+      },
+      "xgboost": {
+        "roc_auc": 0.8394,
+        "pr_auc": 0.4957,
+        "fit_seconds": 3.13
+      },
+      "selection_seconds": 0.28
+    },
+    "XGBoost gain importance": {
+      "kept": 168,
+      "signal_kept": 7,
+      "redundant_kept": 57,
+      "junk_kept": 104,
+      "logreg": {
+        "roc_auc": 0.8436,
+        "pr_auc": 0.5097,
+        "fit_seconds": 0.11
+      },
+      "xgboost": {
+        "roc_auc": 0.848,
+        "pr_auc": 0.5019,
+        "fit_seconds": 1.54
+      },
+      "selection_seconds": 2.52
+    },
+    "Permutation importance": {
+      "kept": 31,
+      "signal_kept": 4,
+      "redundant_kept": 17,
+      "junk_kept": 10,
+      "logreg": {
+        "roc_auc": 0.8544,
+        "pr_auc": 0.5248,
+        "fit_seconds": 0.02
+      },
+      "xgboost": {
+        "roc_auc": 0.8396,
+        "pr_auc": 0.4984,
+        "fit_seconds": 0.32
+      },
+      "selection_seconds": 34.68
+    },
+    "L1 / Lasso logistic": {
+      "kept": 41,
+      "signal_kept": 7,
+      "redundant_kept": 12,
+      "junk_kept": 22,
+      "logreg": {
+        "roc_auc": 0.8473,
+        "pr_auc": 0.5062,
+        "fit_seconds": 0.02
+      },
+      "xgboost": {
+        "roc_auc": 0.8407,
+        "pr_auc": 0.486,
+        "fit_seconds": 0.35
+      },
+      "selection_seconds": 113.1
+    },
+    "Stability selection (L1 bootstrap)": {
+      "kept": 6,
+      "signal_kept": 1,
+      "redundant_kept": 5,
+      "junk_kept": 0,
+      "logreg": {
+        "roc_auc": 0.8364,
+        "pr_auc": 0.4768,
+        "fit_seconds": 0.01
+      },
+      "xgboost": {
+        "roc_auc": 0.8201,
+        "pr_auc": 0.4602,
+        "fit_seconds": 0.12
+      },
+      "selection_seconds": 5.13
+    },
+    "Recommended: filters \u2192 stability": {
+      "kept": 6,
+      "signal_kept": 6,
+      "redundant_kept": 0,
+      "junk_kept": 0,
+      "logreg": {
+        "roc_auc": 0.853,
+        "pr_auc": 0.5268,
+        "fit_seconds": 0.01
+      },
+      "xgboost": {
+        "roc_auc": 0.8408,
+        "pr_auc": 0.5106,
+        "fit_seconds": 0.11
+      },
+      "selection_seconds": 3.32
+    }
+  },
+  "auc_vs_k": {
+    "L1 / Lasso logistic": [
+      [
+        5,
+        0.816
+      ],
+      [
+        10,
+        0.8542
+      ],
+      [
+        15,
+        0.855
+      ],
+      [
+        20,
+        0.8566
+      ],
+      [
+        30,
+        0.8518
+      ],
+      [
+        50,
+        0.8373
+      ],
+      [
+        100,
+        0.8205
+      ],
+      [
+        200,
+        0.8203
+      ],
+      [
+        400,
+        0.8155
+      ]
+    ],
+    "XGBoost gain importance": [
+      [
+        5,
+        0.8139
+      ],
+      [
+        10,
+        0.8153
+      ],
+      [
+        15,
+        0.8368
+      ],
+      [
+        20,
+        0.8552
+      ],
+      [
+        30,
+        0.8528
+      ],
+      [
+        50,
+        0.8507
+      ],
+      [
+        100,
+        0.8506
+      ],
+      [
+        200,
+        0.8445
+      ],
+      [
+        400,
+        0.8379
+      ]
+    ],
+    "Stability selection (L1 bootstrap)": [
+      [
+        5,
+        0.8353
+      ],
+      [
+        10,
+        0.8568
+      ],
+      [
+        15,
+        0.8587
+      ],
+      [
+        20,
+        0.8553
+      ],
+      [
+        30,
+        0.8556
+      ],
+      [
+        50,
+        0.8514
+      ],
+      [
+        100,
+        0.8424
+      ],
+      [
+        200,
+        0.8191
+      ],
+      [
+        400,
+        0.8165
+      ]
+    ]
+  },
+  "recommended_columns": [
+    "debt_to_income",
+    "credit_score",
+    "missed_payments_12m",
+    "collateral_coverage",
+    "is_30_dpd",
+    "is_90_dpd"
+  ]
+}
