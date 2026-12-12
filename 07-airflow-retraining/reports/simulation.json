@@ -1,0 +1,529 @@
+{
+  "months": [
+    {
+      "month": 1,
+      "production_version": 1,
+      "max_psi": 0.0063,
+      "max_psi_feature": "employment_years",
+      "live": {
+        "roc_auc": 0.857,
+        "pr_auc": 0.51,
+        "brier": 0.0645,
+        "predicted_rate": 0.0992,
+        "actual_rate": 0.097,
+        "net_value": 1550322.85
+      },
+      "decision": "skip",
+      "reason": "stable: max PSI 0.01, calibration gap -0.2%",
+      "retrain": null,
+      "static": {
+        "roc_auc": 0.857,
+        "pr_auc": 0.51,
+        "brier": 0.0645,
+        "predicted_rate": 0.0992,
+        "actual_rate": 0.097,
+        "net_value": 1550322.85
+      },
+      "shock": 0.0
+    },
+    {
+      "month": 2,
+      "production_version": 1,
+      "max_psi": 0.0044,
+      "max_psi_feature": "annual_income",
+      "live": {
+        "roc_auc": 0.8389,
+        "pr_auc": 0.4395,
+        "brier": 0.0688,
+        "predicted_rate": 0.1007,
+        "actual_rate": 0.0958,
+        "net_value": 1873884.39
+      },
+      "decision": "skip",
+      "reason": "stable: max PSI 0.00, calibration gap -0.5%",
+      "retrain": null,
+      "static": {
+        "roc_auc": 0.8389,
+        "pr_auc": 0.4395,
+        "brier": 0.0688,
+        "predicted_rate": 0.1007,
+        "actual_rate": 0.0958,
+        "net_value": 1873884.39
+      },
+      "shock": 0.0
+    },
+    {
+      "month": 3,
+      "production_version": 1,
+      "max_psi": 0.0055,
+      "max_psi_feature": "credit_score",
+      "live": {
+        "roc_auc": 0.8477,
+        "pr_auc": 0.4772,
+        "brier": 0.0643,
+        "predicted_rate": 0.0947,
+        "actual_rate": 0.0938,
+        "net_value": 1626351.18
+      },
+      "decision": "skip",
+      "reason": "stable: max PSI 0.01, calibration gap -0.1%",
+      "retrain": null,
+      "static": {
+        "roc_auc": 0.8477,
+        "pr_auc": 0.4772,
+        "brier": 0.0643,
+        "predicted_rate": 0.0947,
+        "actual_rate": 0.0938,
+        "net_value": 1626351.18
+      },
+      "shock": 0.0
+    },
+    {
+      "month": 4,
+      "production_version": 1,
+      "max_psi": 0.0054,
+      "max_psi_feature": "loan_amount",
+      "live": {
+        "roc_auc": 0.8314,
+        "pr_auc": 0.4568,
+        "brier": 0.0665,
+        "predicted_rate": 0.0988,
+        "actual_rate": 0.0953,
+        "net_value": 1467741.47
+      },
+      "decision": "skip",
+      "reason": "stable: max PSI 0.01, calibration gap -0.4%",
+      "retrain": null,
+      "static": {
+        "roc_auc": 0.8314,
+        "pr_auc": 0.4568,
+        "brier": 0.0665,
+        "predicted_rate": 0.0988,
+        "actual_rate": 0.0953,
+        "net_value": 1467741.47
+      },
+      "shock": 0.0
+    },
+    {
+      "month": 5,
+      "production_version": 1,
+      "max_psi": 0.0046,
+      "max_psi_feature": "debt_to_income",
+      "live": {
+        "roc_auc": 0.8482,
+        "pr_auc": 0.5202,
+        "brier": 0.0625,
+        "predicted_rate": 0.0994,
+        "actual_rate": 0.0955,
+        "net_value": 1659260.05
+      },
+      "decision": "skip",
+      "reason": "stable: max PSI 0.00, calibration gap -0.4%",
+      "retrain": null,
+      "static": {
+        "roc_auc": 0.8482,
+        "pr_auc": 0.5202,
+        "brier": 0.0625,
+        "predicted_rate": 0.0994,
+        "actual_rate": 0.0955,
+        "net_value": 1659260.05
+      },
+      "shock": 0.0
+    },
+    {
+      "month": 6,
+      "production_version": 1,
+      "max_psi": 0.0244,
+      "max_psi_feature": "debt_to_income",
+      "live": {
+        "roc_auc": 0.7983,
+        "pr_auc": 0.4796,
+        "brier": 0.0866,
+        "predicted_rate": 0.1107,
+        "actual_rate": 0.1263,
+        "net_value": 2044384.22
+      },
+      "decision": "rejected",
+      "reason": "performance: ROC-AUC 0.798 < baseline 0.847",
+      "retrain": {
+        "promoted": false,
+        "version": 2,
+        "champion": {
+          "roc_auc": 0.8087,
+          "pr_auc": 0.5128,
+          "brier": 0.0843,
+          "predicted_rate": 0.1057,
+          "actual_rate": 0.1258,
+          "net_value": 623942.35
+        },
+        "challenger": {
+          "roc_auc": 0.8079,
+          "pr_auc": 0.515,
+          "brier": 0.0837,
+          "predicted_rate": 0.1092,
+          "actual_rate": 0.1258,
+          "net_value": 636495.01
+        },
+        "trained_on_months": [
+          5,
+          6
+        ]
+      },
+      "static": {
+        "roc_auc": 0.7983,
+        "pr_auc": 0.4796,
+        "brier": 0.0866,
+        "predicted_rate": 0.1107,
+        "actual_rate": 0.1263,
+        "net_value": 2044384.22
+      },
+      "shock": 0.16666666666666666
+    },
+    {
+      "month": 7,
+      "production_version": 1,
+      "max_psi": 0.0683,
+      "max_psi_feature": "debt_to_income",
+      "live": {
+        "roc_auc": 0.7661,
+        "pr_auc": 0.4476,
+        "brier": 0.1031,
+        "predicted_rate": 0.126,
+        "actual_rate": 0.1432,
+        "net_value": 2234564.89
+      },
+      "decision": "promoted",
+      "reason": "performance: ROC-AUC 0.766 < baseline 0.847",
+      "retrain": {
+        "promoted": true,
+        "version": 3,
+        "champion": {
+          "roc_auc": 0.7606,
+          "pr_auc": 0.461,
+          "brier": 0.1032,
+          "predicted_rate": 0.1316,
+          "actual_rate": 0.1433,
+          "net_value": 855908.41
+        },
+        "challenger": {
+          "roc_auc": 0.7631,
+          "pr_auc": 0.4548,
+          "brier": 0.102,
+          "predicted_rate": 0.1466,
+          "actual_rate": 0.1433,
+          "net_value": 861405.9
+        },
+        "trained_on_months": [
+          6,
+          7
+        ]
+      },
+      "static": {
+        "roc_auc": 0.7661,
+        "pr_auc": 0.4476,
+        "brier": 0.1031,
+        "predicted_rate": 0.126,
+        "actual_rate": 0.1432,
+        "net_value": 2234564.89
+      },
+      "shock": 0.3333333333333333
+    },
+    {
+      "month": 8,
+      "production_version": 3,
+      "max_psi": 0.0392,
+      "max_psi_feature": "debt_to_income",
+      "live": {
+        "roc_auc": 0.7264,
+        "pr_auc": 0.4686,
+        "brier": 0.1417,
+        "predicted_rate": 0.1549,
+        "actual_rate": 0.2032,
+        "net_value": 3367599.78
+      },
+      "decision": "rejected",
+      "reason": "calibration: actual 20.3% vs predicted 15.5%",
+      "retrain": {
+        "promoted": false,
+        "version": 4,
+        "champion": {
+          "roc_auc": 0.7191,
+          "pr_auc": 0.4675,
+          "brier": 0.1419,
+          "predicted_rate": 0.1548,
+          "actual_rate": 0.2033,
+          "net_value": 1009476.1
+        },
+        "challenger": {
+          "roc_auc": 0.716,
+          "pr_auc": 0.4536,
+          "brier": 0.142,
+          "predicted_rate": 0.1747,
+          "actual_rate": 0.2033,
+          "net_value": 1044375.5
+        },
+        "trained_on_months": [
+          7,
+          8
+        ]
+      },
+      "static": {
+        "roc_auc": 0.7219,
+        "pr_auc": 0.4622,
+        "brier": 0.1454,
+        "predicted_rate": 0.1406,
+        "actual_rate": 0.2032,
+        "net_value": 3303158.19
+      },
+      "shock": 0.5
+    },
+    {
+      "month": 9,
+      "production_version": 3,
+      "max_psi": 0.0895,
+      "max_psi_feature": "debt_to_income",
+      "live": {
+        "roc_auc": 0.7028,
+        "pr_auc": 0.4664,
+        "brier": 0.1641,
+        "predicted_rate": 0.1664,
+        "actual_rate": 0.2343,
+        "net_value": 4114155.25
+      },
+      "decision": "promoted",
+      "reason": "calibration: actual 23.4% vs predicted 16.6%",
+      "retrain": {
+        "promoted": true,
+        "version": 5,
+        "champion": {
+          "roc_auc": 0.6989,
+          "pr_auc": 0.4686,
+          "brier": 0.1638,
+          "predicted_rate": 0.1676,
+          "actual_rate": 0.2342,
+          "net_value": 1157967.95
+        },
+        "challenger": {
+          "roc_auc": 0.7051,
+          "pr_auc": 0.454,
+          "brier": 0.1594,
+          "predicted_rate": 0.2282,
+          "actual_rate": 0.2342,
+          "net_value": 1195098.2
+        },
+        "trained_on_months": [
+          8,
+          9
+        ]
+      },
+      "static": {
+        "roc_auc": 0.6973,
+        "pr_auc": 0.4658,
+        "brier": 0.168,
+        "predicted_rate": 0.1552,
+        "actual_rate": 0.2343,
+        "net_value": 4051377.54
+      },
+      "shock": 0.6666666666666666
+    },
+    {
+      "month": 10,
+      "production_version": 5,
+      "max_psi": 0.0332,
+      "max_psi_feature": "debt_to_income",
+      "live": {
+        "roc_auc": 0.7055,
+        "pr_auc": 0.511,
+        "brier": 0.1768,
+        "predicted_rate": 0.2427,
+        "actual_rate": 0.2757,
+        "net_value": 5343794.6
+      },
+      "decision": "promoted",
+      "reason": "calibration: actual 27.6% vs predicted 24.3%",
+      "retrain": {
+        "promoted": true,
+        "version": 6,
+        "champion": {
+          "roc_auc": 0.6939,
+          "pr_auc": 0.5102,
+          "brier": 0.1781,
+          "predicted_rate": 0.2403,
+          "actual_rate": 0.2758,
+          "net_value": 1647630.16
+        },
+        "challenger": {
+          "roc_auc": 0.7007,
+          "pr_auc": 0.5151,
+          "brier": 0.176,
+          "predicted_rate": 0.2562,
+          "actual_rate": 0.2758,
+          "net_value": 1662715.58
+        },
+        "trained_on_months": [
+          9,
+          10
+        ]
+      },
+      "static": {
+        "roc_auc": 0.6977,
+        "pr_auc": 0.5073,
+        "brier": 0.1916,
+        "predicted_rate": 0.1704,
+        "actual_rate": 0.2757,
+        "net_value": 5134698.33
+      },
+      "shock": 0.8333333333333334
+    },
+    {
+      "month": 11,
+      "production_version": 6,
+      "max_psi": 0.0451,
+      "max_psi_feature": "credit_score",
+      "live": {
+        "roc_auc": 0.7024,
+        "pr_auc": 0.5328,
+        "brier": 0.1926,
+        "predicted_rate": 0.2754,
+        "actual_rate": 0.3142,
+        "net_value": 5500959.82
+      },
+      "decision": "promoted",
+      "reason": "calibration: actual 31.4% vs predicted 27.5%",
+      "retrain": {
+        "promoted": true,
+        "version": 7,
+        "champion": {
+          "roc_auc": 0.7153,
+          "pr_auc": 0.553,
+          "brier": 0.1885,
+          "predicted_rate": 0.2744,
+          "actual_rate": 0.3142,
+          "net_value": 1881891.47
+        },
+        "challenger": {
+          "roc_auc": 0.7146,
+          "pr_auc": 0.5527,
+          "brier": 0.1871,
+          "predicted_rate": 0.3014,
+          "actual_rate": 0.3142,
+          "net_value": 1892122.84
+        },
+        "trained_on_months": [
+          10,
+          11
+        ]
+      },
+      "static": {
+        "roc_auc": 0.6803,
+        "pr_auc": 0.5239,
+        "brier": 0.2147,
+        "predicted_rate": 0.1921,
+        "actual_rate": 0.3142,
+        "net_value": 5296752.98
+      },
+      "shock": 1.0
+    },
+    {
+      "month": 12,
+      "production_version": 7,
+      "max_psi": 0.0089,
+      "max_psi_feature": "credit_score",
+      "live": {
+        "roc_auc": 0.7065,
+        "pr_auc": 0.5557,
+        "brier": 0.1951,
+        "predicted_rate": 0.3054,
+        "actual_rate": 0.3305,
+        "net_value": 6024687.23
+      },
+      "decision": "skip",
+      "reason": "stable: max PSI 0.01, calibration gap +2.5%",
+      "retrain": null,
+      "static": {
+        "roc_auc": 0.6871,
+        "pr_auc": 0.5499,
+        "brier": 0.2212,
+        "predicted_rate": 0.1951,
+        "actual_rate": 0.3305,
+        "net_value": 5664281.09
+      },
+      "shock": 1.0
+    }
+  ],
+  "registry": [
+    {
+      "version": 1,
+      "status": "archived",
+      "trained_on_months": [
+        0
+      ],
+      "reason": "initial model"
+    },
+    {
+      "version": 2,
+      "status": "rejected",
+      "trained_on_months": [
+        5,
+        6
+      ],
+      "reason": "performance: ROC-AUC 0.798 < baseline 0.847"
+    },
+    {
+      "version": 3,
+      "status": "archived",
+      "trained_on_months": [
+        6,
+        7
+      ],
+      "reason": "performance: ROC-AUC 0.766 < baseline 0.847"
+    },
+    {
+      "version": 4,
+      "status": "rejected",
+      "trained_on_months": [
+        7,
+        8
+      ],
+      "reason": "calibration: actual 20.3% vs predicted 15.5%"
+    },
+    {
+      "version": 5,
+      "status": "archived",
+      "trained_on_months": [
+        8,
+        9
+      ],
+      "reason": "calibration: actual 23.4% vs predicted 16.6%"
+    },
+    {
+      "version": 6,
+      "status": "archived",
+      "trained_on_months": [
+        9,
+        10
+      ],
+      "reason": "calibration: actual 27.6% vs predicted 24.3%"
+    },
+    {
+      "version": 7,
+      "status": "production",
+      "trained_on_months": [
+        10,
+        11
+      ],
+      "reason": "calibration: actual 31.4% vs predicted 27.5%"
+    }
+  ],
+  "retrains": 6,
+  "promotions": 4,
+  "final_month": {
+    "actual_rate": 0.3305,
+    "pipeline_predicted_rate": 0.3054,
+    "static_predicted_rate": 0.1951,
+    "pipeline_brier": 0.1951,
+    "static_brier": 0.2212
+  },
+  "extra_value_vs_static": 900928.55,
+  "extra_value_after_shock": 900928.55
+}

@@ -1,0 +1,50 @@
+name: Airflow DAG (project 07)
+
+# Installs Apache Airflow, checks the DAG imports cleanly, then runs it end to end
+# for a calm month (expects "skip") and a shock month (expects a retrain).
+
+on:
+  push:
+    branches: [main]
+    paths: ["03-smart-loan-recovery/**", "07-airflow-retraining/**", ".github/workflows/airflow.yml"]
+  pull_request:
+    paths: ["07-airflow-retraining/**"]
+  workflow_dispatch:
+
+jobs:
+  dag:
+    runs-on: ubuntu-latest
+    env:
+      AIRFLOW_HOME: /tmp/airflow
+      RETRAIN_HOME: /tmp/retrain
+      AIRFLOW__CORE__DAGS_FOLDER: ${{ github.workspace }}/07-airflow-retraining/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install Airflow 3.4.1 (with official constraints) and the pipeline
+        run: |
+          pip install "apache-airflow==3.4.1" \
+            --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.4.1/constraints-3.11.txt"
+          pip install -e 03-smart-loan-recovery -e "07-airflow-retraining[dev]"
+      - name: DAG structure test
+        working-directory: 07-airflow-retraining
+        run: |
+          airflow db migrate
+          pytest -q -p no:warnings tests/test_dag.py
+      - name: Run the DAG for a calm month and a shock month
+        run: |
+          for m in 1 7; do
+            airflow dags test loan_model_retraining "2026-0$m-01" --conf "{\"month\": $m}"
+          done
+          python - <<'PY'
+          import json
+          runs = [json.loads(l) for l in open("/tmp/retrain/runs.jsonl")]
+          for r in runs:
+              print(r["month"], r["decision"], r["reason"])
+          assert runs[0]["decision"] == "skip", runs[0]
+          assert runs[1]["decision"] in {"promoted", "rejected"}, runs[1]
+          print("DAG behaves as expected")
+          PY

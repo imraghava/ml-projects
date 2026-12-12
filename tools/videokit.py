@@ -307,9 +307,10 @@ def figure_scene(kicker, title, paths: list[str], caption: str | None = None, he
             widths.append(s.get_width() * height / s.get_height())
         scale = min(1.0, (1120 - 30 * (len(paths) - 1)) / sum(widths))
         x = (W - (sum(widths) * scale + 30 * (len(paths) - 1))) / 2
+        top = 165 + max(0, (440 - height * scale) / 2)  # centre short images in the space above the caption
         for i, p in enumerate(paths):
             a = appear(t, 0.5 + i * 0.5)
-            dw, _ = image(c, p, x, 165, h=height * scale, alpha=a)
+            dw, _ = image(c, p, x, top, h=height * scale, alpha=a)
             x += dw + 30
         if caption:
             ac = appear(t, 1.6)

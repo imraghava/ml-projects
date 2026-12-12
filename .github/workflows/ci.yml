@@ -20,6 +20,8 @@ jobs:
             needs: ../03-smart-loan-recovery
           - project: 06-model-serving
             needs: ../03-smart-loan-recovery
+          - project: 07-airflow-retraining
+            needs: ../03-smart-loan-recovery
     defaults:
       run:
         working-directory: ${{ matrix.project }}

@@ -27,7 +27,7 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 | 04 | [Stacked ensemble challenger](04-stacked-ensemble) | Champion/challenger with a corrected t-test and dollar check: keeps the champion on linear data, promotes the stack (+$60K) on non-linear data | ✅ Complete |
 | 08 | [Packaging ML models](06-model-serving#project-08-packaging-the-model) | Wheelhouse builds, versioned model bundle with SHA-256 integrity check, metadata and schema | ✅ Complete (with 06) |
 | 06 | [Loan Risk API](06-model-serving) | FastAPI + Pydantic validation, multi-stage non-root Docker image, CI smoke test + benchmark, published to GHCR | ✅ Complete |
-| 07 | MLOps pipeline | Airflow DAG for scheduled retraining and evaluation | 🔜 Planned |
+| 07 | [Drift-aware retraining (Airflow)](07-airflow-retraining) | Airflow 3 DAG: validate → monitor drift + calibration → retrain → promote on evidence; +$901K vs a frozen model in a simulated shock | ✅ Complete |
 | 02 | Geospatial clustering | DBSCAN with Haversine distance | 🔜 Planned |
 | 05 | Predictive keyboard | n-gram language model for next-word prediction | 🔜 Planned |
 | 09 | RAG from scratch | Covered and extended by project 11 | ✅ See 11 |
