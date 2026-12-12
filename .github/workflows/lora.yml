@@ -1,0 +1,60 @@
+name: LoRA fine-tuning (project 10)
+
+# Trains a LoRA adapter for SmolLM2-135M-Instruct on CPU, evaluates it against the base
+# model, publishes the adapter + model card to the Hugging Face Hub (needs HF_TOKEN),
+# and commits the measured results (reports/) back to the repository.
+
+on:
+  push:
+    branches: [main]
+    paths: ["10-lora-finetuning/src/**", "10-lora-finetuning/pyproject.toml", ".github/workflows/lora.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lora-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_MODEL_REPO: ${{ vars.HF_MODEL_REPO || 'imraghava/smollm2-135m-loan-notes-lora' }}
+      TOKENIZERS_PARALLELISM: "false"
+    defaults:
+      run:
+        working-directory: 10-lora-finetuning
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install (CPU PyTorch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ../03-smart-loan-recovery -e ".[dev]"
+      - name: Tests (tiny local model)
+        run: pytest -q -p no:warnings
+      - name: Baseline → LoRA training → evaluation
+        run: loraft run --epochs 2 --n-eval 200
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lora-adapter-and-reports
+          path: |
+            10-lora-finetuning/adapter/
+            10-lora-finetuning/reports/
+      - name: Publish adapter to the Hugging Face Hub
+        if: env.HF_TOKEN != ''
+        run: loraft push --repo "$HF_MODEL_REPO"
+      - name: Commit measured results back to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          git commit -m "Update LoRA results from CI run ${{ github.run_number }}" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main

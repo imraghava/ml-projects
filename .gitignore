@@ -21,3 +21,5 @@ demo/list.txt
 02-geospatial-clustering/web/data.json
 05-predictive-keyboard/demo/frames/
 05-predictive-keyboard/web/model.json
+10-lora-finetuning/data/
+10-lora-finetuning/adapter/
