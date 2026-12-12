@@ -1,0 +1,18 @@
+{
+  "single_loan": {
+    "requests": 600,
+    "concurrency": 8,
+    "p50_ms": 67.9,
+    "p95_ms": 91.7,
+    "p99_ms": 109.6,
+    "requests_per_s": 115.7
+  },
+  "batch_100_loans": {
+    "requests": 120,
+    "concurrency": 4,
+    "p50_ms": 71.7,
+    "p95_ms": 83.9,
+    "p99_ms": 92.1,
+    "requests_per_s": 56.1
+  }
+}

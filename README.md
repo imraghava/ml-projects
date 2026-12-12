@@ -25,8 +25,8 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 | 03 | [Smart Loan Recovery System](03-smart-loan-recovery) | Default-risk model + cost-aware decision engine: **+43.6% net recovery vs. rule-based collections** | ✅ Complete |
 | 01 | [Feature selection at scale](01-feature-selection) | 536 → 6 columns, zero junk kept, AUC 0.813 → 0.853, graded against known ground truth | ✅ Complete |
 | 04 | [Stacked ensemble challenger](04-stacked-ensemble) | Champion/challenger with a corrected t-test and dollar check: keeps the champion on linear data, promotes the stack (+$60K) on non-linear data | ✅ Complete |
-| 08 | Packaging ML code | Installable wheel, config, tests, reproducibility | 🔜 Planned |
-| 06 | Model serving | FastAPI + Docker for the loan-recovery model | 🔜 Planned |
+| 08 | [Packaging ML models](06-model-serving#project-08-packaging-the-model) | Wheelhouse builds, versioned model bundle with SHA-256 integrity check, metadata and schema | ✅ Complete (with 06) |
+| 06 | [Loan Risk API](06-model-serving) | FastAPI + Pydantic validation, multi-stage non-root Docker image, CI smoke test + benchmark, published to GHCR | ✅ Complete |
 | 07 | MLOps pipeline | Airflow DAG for scheduled retraining and evaluation | 🔜 Planned |
 | 02 | Geospatial clustering | DBSCAN with Haversine distance | 🔜 Planned |
 | 05 | Predictive keyboard | n-gram language model for next-word prediction | 🔜 Planned |

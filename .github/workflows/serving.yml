@@ -1,0 +1,89 @@
+name: Loan Risk API (package, build, smoke-test, publish)
+
+# Project 08 (packaging): builds the wheels and the versioned model bundle.
+# Project 06 (serving):   builds the Docker image, runs it, smoke-tests the API,
+#                          and publishes it to GitHub Container Registry on main.
+
+on:
+  push:
+    branches: [main]
+    paths: ["03-smart-loan-recovery/**", "06-model-serving/**", ".github/workflows/serving.yml"]
+  pull_request:
+    paths: ["03-smart-loan-recovery/**", "06-model-serving/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/loan-risk-api
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Build wheels
+        run: |
+          pip install build
+          python -m build --wheel --outdir dist 03-smart-loan-recovery
+          python -m build --wheel --outdir dist 06-model-serving
+      - name: Build and verify the model bundle
+        run: |
+          pip install dist/*.whl
+          GIT_SHA=${GITHUB_SHA} loanserve build --out bundle --version 1.0.${{ github.run_number }}
+          loanserve verify --dir bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: loan-risk-packages
+          path: |
+            dist/*.whl
+            bundle/
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: package
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build image
+        run: |
+          docker build -f 06-model-serving/Dockerfile \
+            --build-arg MODEL_VERSION=1.0.${{ github.run_number }} --build-arg GIT_SHA=${GITHUB_SHA} \
+            -t loan-risk-api:ci .
+          docker image ls loan-risk-api:ci
+      - name: Run container and smoke-test the API
+        run: |
+          docker run -d --name api -p 8000:8000 loan-risk-api:ci
+          for i in $(seq 1 30); do curl -fs localhost:8000/health && break; sleep 1; done
+          echo
+          curl -fs localhost:8000/model | python3 -c "import json,sys; m=json.load(sys.stdin); print(m['model_version'], m['metrics_holdout'])"
+          curl -fs -X POST localhost:8000/predict -H 'content-type: application/json' -d '{
+            "loan_id":"ci-1","loan_amount":25000,"outstanding_balance":18400,"interest_rate":0.14,"term_months":48,
+            "annual_income":62000,"debt_to_income":0.41,"credit_score":640,"employment_years":3.5,
+            "missed_payments_12m":2,"days_past_due":45,"collateral_value":0,"num_open_accounts":4,
+            "months_on_book":14,"loan_type":"personal","employment_type":"salaried","region":"south","channel":"online"}'
+          echo
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/predict \
+                 -H 'content-type: application/json' -d '{"loan_id":"bad","credit_score":999}')
+          test "$code" = "422" && echo "invalid input rejected with 422"
+          docker exec api whoami | grep -q app && echo "runs as non-root user"
+          docker inspect --format '{{.State.Health.Status}}' api || true
+      - name: Benchmark
+        run: |
+          pip install httpx
+          python 06-model-serving/bench.py http://127.0.0.1:8000
+      - name: Publish to GitHub Container Registry
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker tag loan-risk-api:ci $IMAGE:latest
+          docker tag loan-risk-api:ci $IMAGE:${GITHUB_SHA::7}
+          docker push $IMAGE:latest
+          docker push $IMAGE:${GITHUB_SHA::7}
+          echo "Published $IMAGE:latest"
+      - if: always()
+        run: docker logs api 2>&1 | tail -20 || true

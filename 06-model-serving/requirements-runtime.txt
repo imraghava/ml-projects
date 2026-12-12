@@ -1,0 +1,9 @@
+# Third-party packages the serving image needs (no XGBoost, no matplotlib: training-only)
+numpy
+pandas
+scikit-learn
+joblib
+fastapi
+uvicorn
+pydantic
+pyyaml

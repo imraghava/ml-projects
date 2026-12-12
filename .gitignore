@@ -17,3 +17,4 @@ demo/list.txt
 **/demo/scenes/
 **/demo/still_*.png
 11-enterprise-rag-agent/web/data/
+06-model-serving/models/
