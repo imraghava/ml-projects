@@ -1,0 +1,57 @@
+name: Deploy static demos to Hugging Face
+
+# Free static Spaces (they run entirely in the browser):
+#   02 → imraghava/airport-hub-clustering
+# Requires the repository secret HF_TOKEN (Write access).
+
+on:
+  push:
+    branches: [main]
+    paths: ["02-geospatial-clustering/**", "05-predictive-keyboard/**", ".github/workflows/deploy-hf-static.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: 02-geospatial-clustering
+            space: imraghava/airport-hub-clustering
+            build: geocluster export-web --out web/data.json
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Skip when no token is configured
+        if: env.HF_TOKEN == ''
+        run: echo "::warning::Add a HF_TOKEN repository secret (write access) to deploy to Hugging Face."
+      - name: Build the site
+        if: env.HF_TOKEN != ''
+        run: |
+          pip install -q -e . "huggingface_hub>=0.25"
+          ${{ matrix.build }}
+          mkdir -p /tmp/site && cp -r web/. /tmp/site/ && cp hf/space-README.md /tmp/site/README.md
+          ls -la /tmp/site
+      - name: Publish
+        if: env.HF_TOKEN != ''
+        env:
+          SPACE: ${{ matrix.space }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          repo = os.environ["SPACE"]
+          api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)
+          api.upload_folder(folder_path="/tmp/site", repo_id=repo, repo_type="space",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
+          print(f"Published: https://huggingface.co/spaces/{repo}")
+          PY

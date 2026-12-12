@@ -18,3 +18,4 @@ demo/list.txt
 **/demo/still_*.png
 11-enterprise-rag-agent/web/data/
 06-model-serving/models/
+02-geospatial-clustering/web/data.json
