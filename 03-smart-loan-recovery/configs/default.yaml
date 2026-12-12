@@ -1,0 +1,32 @@
+# Smart Loan Recovery — run configuration
+seed: 42
+
+data:
+  # Leave `path` empty to generate the synthetic portfolio.
+  # Point it at a CSV with the same schema to train on real data.
+  path: ""
+  n_rows: 20000
+  test_size: 0.25
+
+model:
+  xgboost:
+    n_estimators: 400
+    max_depth: 4
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 5
+    reg_lambda: 1.0
+  calibration: isotonic   # isotonic | sigmoid
+
+# Collection strategies: unit cost (USD) and the share of outstanding balance
+# each one recovers from a borrower who is in default. Uplift is scaled by the
+# borrower's propensity to repay (see policy.py).
+actions:
+  no_action:     {cost: 0,    base_recovery: 0.05}
+  auto_reminder: {cost: 2,    base_recovery: 0.18}
+  agent_call:    {cost: 45,   base_recovery: 0.38}
+  field_visit:   {cost: 180,  base_recovery: 0.52}
+  legal_notice:  {cost: 650,  base_recovery: 0.61}
+
+output_dir: reports

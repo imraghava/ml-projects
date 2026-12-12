@@ -1,0 +1,6 @@
+strategy,net_value,total_cost,share_contacted
+Model-driven (expected value),2011143.79,283991.0,0.81
+Rule-based (days past due),1400740.25,205907.0,0.53
+Everyone gets an agent call,1412008.79,225000.0,1.0
+Everyone gets an auto reminder,765425.22,10000.0,1.0
+Oracle (perfect foresight),2433522.54,145505.0,0.1

@@ -1,0 +1,44 @@
+{
+  "data": {
+    "rows": 20000,
+    "train_rows": 15000,
+    "test_rows": 5000,
+    "default_rate": 0.0983,
+    "source": "synthetic"
+  },
+  "model_selection": {
+    "cv_pr_auc": {
+      "Logistic regression": 0.5013,
+      "XGBoost (calibrated)": 0.4701
+    },
+    "champion": "Logistic regression"
+  },
+  "test_metrics": {
+    "Logistic regression": {
+      "roc_auc": 0.8471,
+      "pr_auc": 0.5024,
+      "ks": 0.5482,
+      "brier": 0.0659
+    },
+    "XGBoost (calibrated)": {
+      "roc_auc": 0.8401,
+      "pr_auc": 0.4887,
+      "ks": 0.5379,
+      "brier": 0.0668
+    }
+  },
+  "policy": {
+    "model_net_value": 2011143.79,
+    "rule_based_net_value": 1400740.25,
+    "uplift_vs_rules": 610403.54,
+    "uplift_vs_rules_pct": 43.58,
+    "share_of_oracle_captured_pct": 82.64,
+    "action_mix": {
+      "auto_reminder": 0.4186,
+      "agent_call": 0.2326,
+      "no_action": 0.1864,
+      "field_visit": 0.1278,
+      "legal_notice": 0.0346
+    }
+  }
+}
