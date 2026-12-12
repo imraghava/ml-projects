@@ -31,7 +31,7 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 | 02 | [Geospatial clustering](02-geospatial-clustering) 🤗 | 3,375 US airports: k-means on the sphere + DBSCAN haversine; flat degrees get 24% of Alaskan nearest neighbours wrong; live map on Hugging Face | ✅ Complete |
 | 05 | [Predictive keyboard](05-predictive-keyboard) 🤗 | From-scratch Kneser-Ney model on developer docs: 51.9% keystrokes saved on unseen documents; live typing demo on Hugging Face | ✅ Complete |
 | 09 | RAG from scratch | Covered and extended by project 11 | ✅ See 11 |
-| 10 | LLM fine-tuning | LoRA on a small open-source model | 🔜 Planned |
+| 10 | [LoRA fine-tuning](10-lora-finetuning) 🤗 | SmolLM2-135M + LoRA turns free-text loan notes into strict JSON; trained and evaluated on CPU in GitHub Actions against zero-/one-shot baselines on held-out writing styles; adapter on the Hugging Face Hub | ✅ Complete |
 
 Projects 01, 04, 08, 06 and 07 build on the project 03 model, so together they form one end-to-end ML system: **data → model → package → API → automated retraining**.
 
