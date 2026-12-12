@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predictive Keyboard for Technical Writing</title>
+<style>
+  :root { --bg:#f6f7fb; --panel:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --blue:#2563eb; --soft:#eff4ff; --green:#15803d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:30px 18px 46px; }
+  h1 { margin:0 0 4px; font-size:30px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .chips { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
+  .chip { font:inherit; font-weight:600; padding:12px 8px; border-radius:12px; border:1px solid var(--line); background:var(--soft); color:#1e3a8a; cursor:pointer; min-height:48px; }
+  .chip:hover { border-color:var(--blue); }
+  .chip:disabled { opacity:.35; cursor:default; }
+  .chip kbd { font:12px ui-monospace, Menlo, monospace; color:var(--muted); margin-right:6px; }
+  textarea { width:100%; min-height:150px; font-size:18px; line-height:1.6; font-family:inherit; padding:14px; border:1px solid var(--line); border-radius:12px; resize:vertical; outline:none; }
+  textarea:focus { border-color:var(--blue); box-shadow:0 0 0 3px #dbe6ff; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center; }
+  .row button { font:inherit; font-size:14px; padding:6px 11px; border-radius:9px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .live { display:flex; gap:18px; margin-top:12px; color:var(--muted); font-size:14px; }
+  .live b { color:var(--ink); }
+  .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:18px; }
+  @media (max-width:760px){ .metrics { grid-template-columns:repeat(2,1fr); } }
+  .metric b { display:block; font-size:26px; letter-spacing:-.02em; }
+  .metric span { color:var(--muted); font-size:13px; }
+  .how { margin-top:18px; color:#334155; }
+  .how li { margin:5px 0; }
+  footer { margin-top:20px; color:var(--muted); font-size:13px; }
+  footer a { color:var(--blue); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⌨️ Predictive Keyboard</h1>
+  <p class="sub">A Kneser-Ney language model trained on developer documentation (FastAPI, Pydantic, Typer). Start typing about APIs:
+    suggestions update with every letter. Press <b>Tab</b> or <b>1/2/3</b>, or tap a chip, to accept.</p>
+  <div class="card">
+    <div class="chips" id="chips"></div>
+    <textarea id="text" placeholder="Try: you can declare the…" autofocus></textarea>
+    <div class="row" id="examples"><span class="sub" style="margin:0">Try:</span></div>
+    <div class="live">
+      <span>Keys you pressed: <b id="typed">0</b></span>
+      <span>Characters written: <b id="chars">0</b></span>
+      <span>Saved: <b id="saved">0%</b></span>
+    </div>
+  </div>
+  <div class="metrics">
+    <div class="card metric"><b>51.9%</b><span>keystrokes saved on unseen documents</span></div>
+    <div class="card metric"><b>30.2%</b><span>right word in top 3 before typing a letter</span></div>
+    <div class="card metric"><b>121</b><span>trigram perplexity (unigram: 422)</span></div>
+    <div class="card metric"><b>100%</b><span>same suggestions as the Python model</span></div>
+  </div>
+  <div class="card how">
+    <b>How it works</b>
+    <ul>
+      <li>An <b>interpolated Kneser-Ney</b> trigram model, written from scratch, trained on 139K words of documentation. Test documents are held out, never seen in training.</li>
+      <li>For every two-word context, the top words are precomputed by full model probability. The page backs off: 2-word context → previous word → common words → word completion.</li>
+      <li>Everything runs in your browser. The lookup tables are 0.8 MB and each suggestion takes about 2 microseconds.</li>
+    </ul>
+  </div>
+  <footer>Code, evaluation and tests: <a href="https://github.com/imraghava/ml-projects/tree/main/05-predictive-keyboard" target="_blank" rel="noopener">github.com/imraghava/ml-projects</a> · Raghava Mahankali</footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

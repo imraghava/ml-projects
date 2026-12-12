@@ -2,6 +2,7 @@ name: Deploy static demos to Hugging Face
 
 # Free static Spaces (they run entirely in the browser):
 #   02 → imraghava/airport-hub-clustering
+#   05 → imraghava/predictive-keyboard
 # Requires the repository secret HF_TOKEN (Write access).
 
 on:
@@ -20,6 +21,9 @@ jobs:
           - project: 02-geospatial-clustering
             space: imraghava/airport-hub-clustering
             build: geocluster export-web --out web/data.json
+          - project: 05-predictive-keyboard
+            space: imraghava/predictive-keyboard
+            build: keyboard export-web --out web/model.json
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
     defaults:

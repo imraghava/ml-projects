@@ -1,0 +1,69 @@
+{
+  "corpus": {
+    "train_sentences": 9133,
+    "test_sentences": 1897,
+    "train_tokens": 138578,
+    "test_tokens": 30548,
+    "vocab": 3590,
+    "trigram_contexts": 16214,
+    "bigram_contexts": 3423
+  },
+  "perplexity": {
+    "1-gram": 422.3,
+    "2-gram": 147.5,
+    "3-gram": 121.3,
+    "4-gram": 115.9
+  },
+  "keyboard": {
+    "Most frequent words": {
+      "keystroke_savings_pct": 45.1,
+      "top1_next_word_pct": 2.3,
+      "top3_next_word_pct": 11.4,
+      "words": 30548
+    },
+    "Bigram (previous word)": {
+      "keystroke_savings_pct": 49.4,
+      "top1_next_word_pct": 14.0,
+      "top3_next_word_pct": 24.7,
+      "words": 30548
+    },
+    "Trigram Kneser-Ney (2 words)": {
+      "keystroke_savings_pct": 51.9,
+      "top1_next_word_pct": 18.4,
+      "top3_next_word_pct": 30.2,
+      "words": 30548
+    }
+  },
+  "examples": {
+    "you can": [
+      "use",
+      "also",
+      "declare"
+    ],
+    "declare the": [
+      "type",
+      "parameter",
+      "return"
+    ],
+    "the request": [
+      "body",
+      "and",
+      "object"
+    ],
+    "path operation": [
+      "function",
+      "decorator",
+      "functions"
+    ],
+    "pydantic model": [
+      "and",
+      "to",
+      "you"
+    ],
+    "in the": [
+      "same",
+      "docs",
+      "next"
+    ]
+  }
+}

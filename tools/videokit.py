@@ -320,6 +320,30 @@ def figure_scene(kicker, title, paths: list[str], caption: str | None = None, he
     return scene
 
 
+def frames_scene(kicker, title, frame_paths: list[str], seconds_per_frame: float, caption: str | None = None,
+                 height: int = 420, start: float = 0.6) -> Callable:
+    """Play a sequence of real UI screenshots (e.g. recorded with Playwright) as an animation."""
+
+    def scene(c, t):
+        header(c, t, kicker, title)
+        i = int(max(0.0, t - start) / seconds_per_frame)
+        path = frame_paths[min(i, len(frame_paths) - 1)]
+        if path not in _imgs:
+            _imgs[path] = cairo.ImageSurface.create_from_png(path)
+        s = _imgs[path]
+        w = s.get_width() * height / s.get_height()
+        scale = min(1.0, 1120 / w)
+        image(c, path, (W - w * scale) / 2, 165 + (440 - height * scale) / 2, h=height * scale,
+              alpha=appear(t, 0.2, 0.4))
+        if caption:
+            ac = appear(t, 1.0)
+            rrect(c, 80, 625, 1120, 46, 10, PANEL, ac)
+            text(c, caption, W / 2, 655, 18, GREEN, ac, "bold", "center")
+        footer(c)
+
+    return scene
+
+
 def chips_scene(kicker, title, chips: list[tuple[str, tuple]], points: list[str]) -> Callable:
     def scene(c, t):
         header(c, t, kicker, title)

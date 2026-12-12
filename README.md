@@ -29,7 +29,7 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 | 06 | [Loan Risk API](06-model-serving) | FastAPI + Pydantic validation, multi-stage non-root Docker image, CI smoke test + benchmark, published to GHCR | ✅ Complete |
 | 07 | [Drift-aware retraining (Airflow)](07-airflow-retraining) | Airflow 3 DAG: validate → monitor drift + calibration → retrain → promote on evidence; +$901K vs a frozen model in a simulated shock | ✅ Complete |
 | 02 | [Geospatial clustering](02-geospatial-clustering) 🤗 | 3,375 US airports: k-means on the sphere + DBSCAN haversine; flat degrees get 24% of Alaskan nearest neighbours wrong; live map on Hugging Face | ✅ Complete |
-| 05 | Predictive keyboard | n-gram language model for next-word prediction | 🔜 Planned |
+| 05 | [Predictive keyboard](05-predictive-keyboard) 🤗 | From-scratch Kneser-Ney model on developer docs: 51.9% keystrokes saved on unseen documents; live typing demo on Hugging Face | ✅ Complete |
 | 09 | RAG from scratch | Covered and extended by project 11 | ✅ See 11 |
 | 10 | LLM fine-tuning | LoRA on a small open-source model | 🔜 Planned |
 

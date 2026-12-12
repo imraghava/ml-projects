@@ -15,6 +15,7 @@ jobs:
           - project: 03-smart-loan-recovery
           - project: 11-enterprise-rag-agent
           - project: 02-geospatial-clustering
+          - project: 05-predictive-keyboard
           - project: 01-feature-selection
             needs: ../03-smart-loan-recovery
           - project: 04-stacked-ensemble
