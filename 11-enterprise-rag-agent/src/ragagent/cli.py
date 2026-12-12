@@ -23,6 +23,15 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("question")
     p.add_argument("--embedder", default="auto", choices=["lsa", "minilm", "auto"])
 
+    p = sub.add_parser("export-web", help="Export the index for the browser edition (web/)")
+    p.add_argument("--out", default="web/data")
+    p.add_argument(
+        "--embeddings",
+        default="none",
+        choices=["none", "minilm"],
+        help="minilm: precompute MiniLM chunk embeddings for hybrid search in the browser",
+    )
+
     p = sub.add_parser("serve", help="Run the REST API")
     p.add_argument("--port", type=int, default=8000)
 
@@ -50,6 +59,22 @@ def main(argv: list[str] | None = None) -> None:
         for s in ans.cited_sources:
             print(f"[{s.number}] {s.chunk.header}\n    {s.chunk.url}")
         print(f"\n{ans.engine} · {ans.latency_ms:.0f} ms")
+    elif args.command == "export-web":
+        from .agent import DEFAULT_MIN_COVERAGE
+        from .export_web import export
+        from .ingest import load_corpus
+        from .service import DEFAULT_CORPUS
+
+        chunks = load_corpus(DEFAULT_CORPUS)
+        vectors = model_id = browser_model = None
+        if args.embeddings == "minilm":
+            from .retrieval import SentenceTransformerEmbedder
+
+            emb = SentenceTransformerEmbedder()
+            vectors = emb.encode([c.for_index() for c in chunks])
+            model_id, browser_model = "sentence-transformers/all-MiniLM-L6-v2", "Xenova/all-MiniLM-L6-v2"
+        cfg = export(chunks, args.out, vectors, model_id, DEFAULT_MIN_COVERAGE, browser_model)
+        print(json.dumps(cfg, indent=2))
     else:
         import uvicorn
 

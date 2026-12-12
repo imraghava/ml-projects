@@ -24,6 +24,8 @@ from .llm import LLM
 from .retrieval import HybridRetriever, tokenize
 
 REFUSAL = "I couldn't find this in the documentation."
+# Threshold tuned by `rag-agent eval` (stratified 5-fold CV, keeps 95% of answerable questions).
+DEFAULT_MIN_COVERAGE = 0.48
 
 SYSTEM_PROMPT = f"""You are an engineering knowledge assistant for the team's FastAPI documentation.
 
@@ -103,11 +105,10 @@ class RagAgent:
         llm: LLM | None = None,
         k: int = 5,
         mode: str = "hybrid",
-        min_coverage: float = 0.48,
+        min_coverage: float = DEFAULT_MIN_COVERAGE,
         max_steps: int = 4,
     ):
         self.retriever, self.llm, self.k, self.mode = retriever, llm, k, mode
-        # 0.48 = threshold tuned by `rag-agent eval` (keeps 95% of answerable questions).
         self.min_coverage, self.max_steps = min_coverage, max_steps
 
     @property

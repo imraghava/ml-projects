@@ -1,4 +1,9 @@
-name: Deploy RAG agent to Hugging Face Space
+name: Deploy RAG agent to Hugging Face
+
+# Publishes two free Hugging Face repos:
+#   * Space   imraghava/enterprise-rag-agent  (static, runs entirely in the browser)
+#   * Dataset imraghava/fastapi-docs-rag-eval (corpus + labelled evaluation questions)
+# Requires the repository secret HF_TOKEN (a Hugging Face token with Write access).
 
 on:
   push:
@@ -12,6 +17,10 @@ jobs:
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       HF_SPACE: ${{ vars.HF_SPACE || 'imraghava/enterprise-rag-agent' }}
+      HF_DATASET: ${{ vars.HF_DATASET || 'imraghava/fastapi-docs-rag-eval' }}
+    defaults:
+      run:
+        working-directory: 11-enterprise-rag-agent
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -19,49 +28,59 @@ jobs:
           python-version: "3.11"
       - name: Skip when no token is configured
         if: env.HF_TOKEN == ''
-        run: echo "::warning::Add a HF_TOKEN repository secret (write access) to deploy the Space."
-      - name: Deploy
+        run: echo "::warning::Add a HF_TOKEN repository secret (write access) to deploy to Hugging Face."
+      - name: Install
         if: env.HF_TOKEN != ''
-        working-directory: 11-enterprise-rag-agent
         run: |
-          pip install -q "huggingface_hub>=0.25"
-          mkdir -p /tmp/space
-          cp -r app.py requirements.txt src data /tmp/space/
-          cp space/README.md /tmp/space/README.md
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -e ".[neural]" "huggingface_hub>=0.25"
+      - name: Build the browser site (MiniLM chunk embeddings for hybrid search)
+        if: env.HF_TOKEN != ''
+        run: |
+          mkdir -p /tmp/site
+          rag-agent export-web --out /tmp/site/data --embeddings minilm
+          cp web/index.html web/app.js web/engine.js /tmp/site/
+          cp hf/space-README.md /tmp/site/README.md
+          mkdir -p /tmp/dataset
+          cp data/corpus.jsonl eval/questions.jsonl /tmp/dataset/
+          cp hf/dataset-README.md /tmp/dataset/README.md
+          ls -la /tmp/site /tmp/site/data /tmp/dataset
+      - name: Publish to Hugging Face
+        if: env.HF_TOKEN != ''
+        run: |
           python - <<'PY'
           import os
           import sys
 
           from huggingface_hub import HfApi
 
-          token = os.environ["HF_TOKEN"].strip()
-          repo = os.environ["HF_SPACE"]
-          api = HfApi(token=token)
-
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          sha = os.environ["GITHUB_SHA"][:7]
           try:
               me = api.whoami()
           except Exception as exc:
-              print(f"::error::Hugging Face rejected the HF_TOKEN secret ({exc}). "
-                    "Create a new token with Write access and update the secret.")
+              print(f"::error::Hugging Face rejected the HF_TOKEN secret ({exc}). Create a Write token and update it.")
               sys.exit(1)
           role = me.get("auth", {}).get("accessToken", {}).get("role", "unknown")
           print(f"Authenticated as {me['name']} (token type: {role})")
           if role == "read":
               print("::error::The token is read-only. Create a token with Write access.")
               sys.exit(1)
-          if repo.split("/")[0] != me["name"]:
-              print(f"::warning::Space owner '{repo.split('/')[0]}' differs from token user '{me['name']}'.")
 
-          try:
-              api.create_repo(repo, repo_type="space", space_sdk="gradio", exist_ok=True)
-              api.upload_folder(folder_path="/tmp/space", repo_id=repo, repo_type="space",
-                                commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub",
-                                ignore_patterns=["**/__pycache__/**", "*.egg-info/**"])
-          except Exception as exc:
-              print(f"::error::Upload to {repo} failed: {exc}")
-              if role == "fineGrained":
-                  print("::error::Fine-grained token: enable 'Write access to contents/settings of all repos "
-                        "under your personal namespace' (and 'Create/manage repos'), or use a classic Write token.")
-              sys.exit(1)
-          print(f"Deployed: https://huggingface.co/spaces/{repo}")
+          targets = [
+              (os.environ["HF_SPACE"], "space", "/tmp/site", {"space_sdk": "static"}),
+              (os.environ["HF_DATASET"], "dataset", "/tmp/dataset", {}),
+          ]
+          failed = False
+          for repo, kind, folder, extra in targets:
+              try:
+                  api.create_repo(repo, repo_type=kind, exist_ok=True, **extra)
+                  api.upload_folder(folder_path=folder, repo_id=repo, repo_type=kind,
+                                    commit_message=f"Deploy {sha} from GitHub")
+                  prefix = "spaces/" if kind == "space" else "datasets/"
+                  print(f"Published: https://huggingface.co/{prefix}{repo}")
+              except Exception as exc:
+                  failed = True
+                  print(f"::error::Publishing {kind} {repo} failed: {exc}")
+          sys.exit(1 if failed else 0)
           PY

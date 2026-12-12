@@ -119,8 +119,7 @@ def s_title(c, t):
     text(c, "Enterprise RAG Agent", W / 2, 325, 62, WHITE, a1, "bold", "center", dy=(1 - a1) * 16)
     a2 = appear(t, 1.2, 0.8)
     text(c, "Cited answers from company documentation,", W / 2, 390, 24, MUTED, a2, align="center")
-    text(c, "and an honest “I don't know” when the docs don't cover it.", W / 2, 424, 24, MUTED, a2,
-         align="center")
+    text(c, "and an honest “I don't know” when the docs don't cover it.", W / 2, 424, 24, MUTED, a2, align="center")
     a3 = appear(t, 2.0, 0.8)
     c.set_source_rgba(*BLUE, a3)
     c.rectangle(W / 2 - 40, 468, 80, 3)
@@ -130,10 +129,12 @@ def s_title(c, t):
 
 def s_problem(c, t):
     header(c, t, "THE PROBLEM", "A generic chatbot confidently makes things up")
-    pts = [("Knowledge lives in thousands of pages of internal docs", AMBER),
-           ("Engineers lose hours searching for the right section", AMBER),
-           ("LLMs answer fluently even when they don't know", RED),
-           ("People act on those answers, so a wrong one is costly", RED)]
+    pts = [
+        ("Knowledge lives in thousands of pages of internal docs", AMBER),
+        ("Engineers lose hours searching for the right section", AMBER),
+        ("LLMs answer fluently even when they don't know", RED),
+        ("People act on those answers, so a wrong one is costly", RED),
+    ]
     for i, (p, col) in enumerate(pts):
         ai = appear(t, 0.7 + i * 0.6)
         y = 230 + i * 86
@@ -149,12 +150,14 @@ def s_problem(c, t):
 
 def s_arch(c, t):
     header(c, t, "ARCHITECTURE", "From raw docs to a cited answer")
-    boxes = [("Markdown docs", "123 pages, code examples\ninlined", WHITE),
-             ("Smart chunking", "1,125 chunks, heading path\n+ deep link each", WHITE),
-             ("Hybrid search", "BM25 + FAISS vectors\nfused with RRF", WHITE),
-             ("Guardrail", "query coverage ≥ 0.48\nelse refuse, no LLM call", AMBER),
-             ("Agent", "LLM + search_docs tool\nfor follow-up searches", WHITE),
-             ("Cited answer", "invalid citations dropped,\nungrounded answers flagged", GREEN)]
+    boxes = [
+        ("Markdown docs", "123 pages, code examples\ninlined", WHITE),
+        ("Smart chunking", "1,125 chunks, heading path\n+ deep link each", WHITE),
+        ("Hybrid search", "BM25 + FAISS vectors\nfused with RRF", WHITE),
+        ("Guardrail", "query coverage ≥ 0.48\nelse refuse, no LLM call", AMBER),
+        ("Agent", "LLM + search_docs tool\nfor follow-up searches", WHITE),
+        ("Cited answer", "invalid citations dropped,\nungrounded answers flagged", GREEN),
+    ]
     bw, bh = 330, 150
     xs, ys = [80, 475, 870], [190, 430]
     for i, (title, sub, col) in enumerate(boxes):
@@ -204,17 +207,34 @@ def screenshot_scene(c, t, rel, kicker, title, caption, cap_col):
 
 
 def s_answer(c, t):
-    screenshot_scene(c, t, "docs/screenshot-answer.png", "LIVE APP", "Every claim links to its exact source",
-                     "Answers in milliseconds  ·  citations [1] [2] open the exact documentation section", GREEN)
+    screenshot_scene(
+        c,
+        t,
+        "docs/screenshot-answer.png",
+        "LIVE APP",
+        "Every claim links to its exact source",
+        "Answers in milliseconds  ·  citations [1] [2] open the exact documentation section",
+        GREEN,
+    )
 
 
 def s_refusal(c, t):
-    screenshot_scene(c, t, "docs/screenshot-refusal.png", "GUARDRAIL", "Out-of-scope? It says so.",
-                     "“Django ORM migrations” isn't in these docs: refused before any LLM call", AMBER)
+    screenshot_scene(
+        c,
+        t,
+        "docs/screenshot-refusal.png",
+        "GUARDRAIL",
+        "Out-of-scope? It says so.",
+        "“Django ORM migrations” isn't in these docs: refused before any LLM call",
+        AMBER,
+    )
 
 
-RET = [("BM25 (keyword)", 0.945, 0.763, GRAY), ("Dense (vector)", 0.945, 0.796, (0.58, 0.77, 0.99)),
-       ("Hybrid (RRF)", 0.964, 0.771, BLUE)]
+RET = [
+    ("BM25 (keyword)", 0.945, 0.763, GRAY),
+    ("Dense (vector)", 0.945, 0.796, (0.58, 0.77, 0.99)),
+    ("Hybrid (RRF)", 0.964, 0.771, BLUE),
+]
 
 
 def s_retrieval(c, t):
@@ -238,12 +258,29 @@ def s_retrieval(c, t):
 def s_guard(c, t):
     header(c, t, "EVALUATION · GUARDRAIL", "Refuse what the docs can't answer")
     a = appear(t, 0.4)
-    text(c, "Signal: query coverage, the share of the question's informative words found in the top results.",
-         80, 190, 19, MUTED, a)
-    text(c, "Threshold tuned with stratified 5-fold cross-validation: rates below are on unseen questions.",
-         80, 220, 19, MUTED, a)
-    cards = [("94.5%", "answerable questions\nlet through", GREEN), ("90%", "off-topic questions\nrefused", AMBER),
-             ("100%", "near-miss tech questions\n(Django, Spring, EF Core)\nrefused", AMBER)]
+    text(
+        c,
+        "Signal: query coverage, the share of the question's informative words found in the top results.",
+        80,
+        190,
+        19,
+        MUTED,
+        a,
+    )
+    text(
+        c,
+        "Threshold tuned with stratified 5-fold cross-validation: rates below are on unseen questions.",
+        80,
+        220,
+        19,
+        MUTED,
+        a,
+    )
+    cards = [
+        ("94.5%", "answerable questions\nlet through", GREEN),
+        ("90%", "off-topic questions\nrefused", AMBER),
+        ("100%", "near-miss tech questions\n(Django, Spring, EF Core)\nrefused", AMBER),
+    ]
     for i, (v, lab, col) in enumerate(cards):
         ai = appear(t, 1.0 + i * 0.5)
         x = 80 + i * 380
@@ -251,15 +288,33 @@ def s_guard(c, t):
         text(c, v, x + 180, 372, 64, col, ai, "bold", "center")
         for j, ln in enumerate(lab.split("\n")):
             text(c, ln, x + 180, 430 + j * 30, 21, WHITE, ai, align="center")
-    text(c, "Cheaper and safer: no LLM call is spent on questions the docs can't answer.", 80, 600, 21, WHITE,
-         appear(t, 3.0), "bold")
+    text(
+        c,
+        "Cheaper and safer: no LLM call is spent on questions the docs can't answer.",
+        80,
+        600,
+        21,
+        WHITE,
+        appear(t, 3.0),
+        "bold",
+    )
     footer(c)
 
 
-STACK = [("Python", BLUE), ("BM25 on sparse matrices", BLUE), ("FAISS vector index", BLUE),
-         ("Reciprocal Rank Fusion", BLUE), ("Azure OpenAI · OpenAI · HF", GREEN), ("Tool-calling agent", GREEN),
-         ("Citation validation", GREEN), ("CV-tuned guardrail", GREEN), ("FastAPI REST API", AMBER),
-         ("Gradio web app", AMBER), ("pytest · 25 tests + quality gate", AMBER), ("CI/CD → Hugging Face", AMBER)]
+STACK = [
+    ("Python", BLUE),
+    ("BM25 on sparse matrices", BLUE),
+    ("FAISS vector index", BLUE),
+    ("Reciprocal Rank Fusion", BLUE),
+    ("Azure OpenAI · OpenAI · HF", GREEN),
+    ("Tool-calling agent", GREEN),
+    ("Citation validation", GREEN),
+    ("CV-tuned guardrail", GREEN),
+    ("FastAPI REST API", AMBER),
+    ("Gradio web app", AMBER),
+    ("28 tests + quality gate", AMBER),
+    ("CI/CD → Hugging Face", AMBER),
+]
 
 
 def s_stack(c, t):
@@ -269,9 +324,11 @@ def s_stack(c, t):
         x, y = 80 + (i % 4) * 285, 170 + (i // 4) * 95
         rrect(c, x, y + (1 - ai) * 10, 265, 72, 12, PANEL, ai, stroke=col, lw=2)
         text(c, n, x + 132, y + 44, 17, WHITE, ai, "bold", "center")
-    pts = ["Works with no API key: falls back to cited extractive answers, so the demo never breaks",
-           "Swap in any Markdown docs with one command: rag-agent ingest ./docs",
-           "CI fails the build if retrieval quality or the guardrail regress"]
+    pts = [
+        "Works with no API key: falls back to cited extractive answers, so the demo never breaks",
+        "Swap in any Markdown docs with one command: rag-agent ingest ./docs",
+        "CI fails the build if retrieval quality or the guardrail regress",
+    ]
     for j, p in enumerate(pts):
         aj = appear(t, 2.4 + j * 0.5)
         y = 500 + j * 46
@@ -286,8 +343,12 @@ def s_outro(c, t):
     a = appear(t, 0.2)
     text(c, "TRY IT", W / 2, 130, 16, BLUE, a, "bold", "center")
     rrect(c, 240, 160, 800, 230, 14, (0.03, 0.05, 0.09), a, stroke=LINE)
-    cmds = ["cd ml-projects/11-enterprise-rag-agent", 'pip install -e ".[dev,ui,neural]"',
-            'rag-agent ask "How do I return a 404?"', "python app.py        # web app"]
+    cmds = [
+        "cd ml-projects/11-enterprise-rag-agent",
+        'pip install -e ".[dev,ui,neural]"',
+        'rag-agent ask "How do I return a 404?"',
+        "python app.py        # web app",
+    ]
     for i, cm in enumerate(cmds):
         ai = appear(t, 0.5 + i * 0.3)
         text(c, "$", 272, 214 + i * 44, 18, GREEN, ai, "bold", font=MONO)
@@ -300,9 +361,17 @@ def s_outro(c, t):
     text(c, "github.com/imraghava/ml-projects", W / 2, 598, 21, BLUE, a3, "bold", "center")
 
 
-SCENES = [("01_title", s_title, 5.0), ("02_problem", s_problem, 6.5), ("03_arch", s_arch, 8.0),
-          ("04_answer", s_answer, 7.0), ("05_refusal", s_refusal, 6.0), ("06_retrieval", s_retrieval, 7.5),
-          ("07_guard", s_guard, 7.5), ("08_stack", s_stack, 7.0), ("09_outro", s_outro, 6.5)]
+SCENES = [
+    ("01_title", s_title, 5.0),
+    ("02_problem", s_problem, 6.5),
+    ("03_arch", s_arch, 8.0),
+    ("04_answer", s_answer, 7.0),
+    ("05_refusal", s_refusal, 6.0),
+    ("06_retrieval", s_retrieval, 7.5),
+    ("07_guard", s_guard, 7.5),
+    ("08_stack", s_stack, 7.0),
+    ("09_outro", s_outro, 6.5),
+]
 FADE = 0.35
 
 

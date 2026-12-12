@@ -2,13 +2,13 @@
 
 **An AI assistant that answers questions from a company's documentation, cites every claim, and declines when the documents don't contain the answer.**
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![FAISS](https://img.shields.io/badge/vector%20search-FAISS-green) ![LLM](https://img.shields.io/badge/LLM-Azure%20OpenAI%20%7C%20OpenAI%20%7C%20Hugging%20Face-purple) ![tests](https://img.shields.io/badge/tests-25%20passing-brightgreen) [![Hugging Face Space](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/imraghava/enterprise-rag-agent)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![FAISS](https://img.shields.io/badge/vector%20search-FAISS-green) ![LLM](https://img.shields.io/badge/LLM-Azure%20OpenAI%20%7C%20OpenAI%20%7C%20Hugging%20Face-purple) ![tests](https://img.shields.io/badge/tests-28%20passing-brightgreen) [![Hugging Face Space](https://img.shields.io/badge/%F0%9F%A4%97%20Live%20demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/imraghava/enterprise-rag-agent)
 
 ## 🎬 Demo
 
 [![Demo: hybrid retrieval, cited answers, guardrail, evaluation](demo/demo.gif)](demo/demo.mp4)
 
-▶️ **[Watch the video (MP4)](demo/demo.mp4)** · 🤗 **[Try it live on Hugging Face](https://huggingface.co/spaces/imraghava/enterprise-rag-agent)**
+▶️ **[Watch the video (MP4)](demo/demo.mp4)** · 🤗 **[Try it live on Hugging Face](https://huggingface.co/spaces/imraghava/enterprise-rag-agent)** (runs entirely in your browser) · 📊 **[Evaluation dataset](https://huggingface.co/datasets/imraghava/fastapi-docs-rag-eval)**
 
 ---
 
@@ -52,7 +52,7 @@ flowchart LR
     V --> O[Answer + sources]
 ```
 
-The same agent is served three ways: a **Gradio web app** (the Hugging Face Space), a **FastAPI REST API** (`POST /ask`), and a **CLI**.
+The same agent is served four ways: a **FastAPI REST API** (`POST /ask`), a **Gradio web app**, a **CLI**, and a **browser edition** (`web/`). The browser edition is a JavaScript port of the retrieval engine that runs entirely client-side, powers the free Hugging Face Space, and is tested against the Python engine.
 
 ## Evaluation
 
@@ -100,6 +100,7 @@ Without an LLM, the agent answers 52 of 55 questions, and **74.5%** of those ans
 - **Provider-agnostic LLM layer:** Azure OpenAI, OpenAI and the Hugging Face Inference router share one OpenAI-compatible client, chosen from environment variables. If a model doesn't support tool calling, the agent falls back to single-pass answering.
 - **Graceful degradation:** with no API key, it still returns cited extractive answers, so the demo never breaks.
 - **Quality gate in CI:** `tests/test_quality_gate.py` runs the real evaluation and fails the build if Hit@5, MRR or the guardrail rates drop below their thresholds.
+- **Browser edition with a parity test:** `web/engine.js` ports BM25, query coverage, RRF and extractive answering to JavaScript. Query embeddings come from MiniLM via transformers.js, and chunk embeddings are precomputed in CI. `tests/test_web_parity.py` runs the JS engine under Node on all 75 questions and requires agreement with Python. Results: same top result on 100% (keyword) and 96% (hybrid), the same refuse/answer decision on 100%, and identical answer text on 100%.
 
 ## Run it
 
@@ -111,7 +112,8 @@ rag-agent ask "How do I return a 404 error?"     # terminal
 python app.py                                     # web app on http://localhost:7860
 rag-agent serve                                   # REST API, docs at http://localhost:8000/docs
 rag-agent eval                                    # metrics + charts into reports/
-pytest -q                                         # 25 tests, including the quality gate
+pytest -q                                         # 28 tests: quality gate + JS/Python parity
+rag-agent export-web && python -m http.server -d web   # browser edition on http://localhost:8000
 ```
 
 **Turn on LLM answers** by setting one of these (Azure takes precedence):
@@ -126,13 +128,21 @@ pytest -q                                         # 25 tests, including the qual
 
 ## Deployment
 
-Every push to `main` that touches this folder runs `.github/workflows/deploy-hf-space.yml`, which publishes the app to the Hugging Face Space **imraghava/enterprise-rag-agent**. It needs one repository secret, `HF_TOKEN`, a Hugging Face token with write access.
+Every push to `main` that touches this folder runs `.github/workflows/deploy-hf-space.yml`, which:
+
+1. computes MiniLM embeddings for all 1,125 chunks on the CI runner,
+2. publishes the browser edition as the free static Space **imraghava/enterprise-rag-agent**,
+3. publishes the corpus and the labelled questions as the dataset **imraghava/fastapi-docs-rag-eval**.
+
+It needs one repository secret, `HF_TOKEN`, a Hugging Face token with Write access. Hugging Face now requires a paid plan for Gradio and Docker Spaces, so the free Space runs client-side. The Gradio app (`app.py`, card in `hf/space-gradio-README.md`) deploys unchanged on a paid plan or any Python host.
 
 ## Project structure
 
 ```
 11-enterprise-rag-agent/
-├── app.py                    # Gradio UI (Hugging Face Space entry point)
+├── app.py                    # Gradio UI (local, or a paid Hugging Face Space)
+├── web/                      # browser edition: engine.js (JS port), app.js, index.html
+├── hf/                       # Hugging Face Space and dataset cards
 ├── src/ragagent/
 │   ├── ingest.py             # Markdown cleaning, code inlining, heading-aware chunking
 │   ├── retrieval.py          # BM25, embedders, FAISS index, RRF fusion, query coverage
@@ -140,10 +150,11 @@ Every push to `main` that touches this folder runs `.github/workflows/deploy-hf-
 │   ├── llm.py                # Azure OpenAI / OpenAI / Hugging Face providers
 │   ├── evaluate.py           # retrieval metrics, CV-tuned guardrail, grounding
 │   ├── api.py                # FastAPI REST service
+│   ├── export_web.py         # index + embeddings export for the browser edition
 │   └── cli.py                # rag-agent ingest | eval | ask | serve
 ├── data/corpus.jsonl         # 1,125 chunks (FastAPI docs, MIT)
 ├── eval/questions.jsonl      # 75 labelled evaluation questions
-├── tests/                    # 25 tests: unit, agent loop with a scripted LLM, API, quality gate
+├── tests/                    # 28 tests: unit, agent loop with a scripted LLM, API, quality gate, JS parity
 └── reports/                  # metrics.json + charts
 ```
 
