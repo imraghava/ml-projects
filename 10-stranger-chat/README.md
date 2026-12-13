@@ -4,7 +4,7 @@
 
 ![Stranger Chat demo](demo/demo.gif)
 
-[Watch the full demo video (1:50)](demo/demo.mp4), recorded automatically by GitHub Actions with two real browsers.
+**🤗 [Try it live on Hugging Face](https://huggingface.co/spaces/imraghava/stranger-chat)**: open it in two windows, or send the link to a friend. · [Watch the full demo video (1:50)](demo/demo.mp4), recorded automatically by GitHub Actions with two real browsers. · [The model on Hugging Face](https://huggingface.co/imraghava/stranger-chat-safety-model)
 
 ## In plain English
 
@@ -65,6 +65,20 @@ dotnet test StrangerChat.slnx                              # 32 tests, including
 dotnet run --project src/StrangerChat.Trainer              # compares settings, measures, saves the model + reports/
 python data/prepare_data.py                                # rebuilds data/messages.csv from the five public sources
 ```
+
+## Live on Hugging Face: the Python edition
+
+Free Hugging Face Spaces run Python, so the live version at
+[huggingface.co/spaces/imraghava/stranger-chat](https://huggingface.co/spaces/imraghava/stranger-chat)
+is a Python edition of this app ([`hf-space/`](hf-space)):
+
+- **Gradio** draws the page, and [`chat_core.py`](hf-space/chat_core.py) pairs strangers and delivers or blocks messages, mirroring the C# `ChatHub`.
+- The ML runs in **[`StrangerChat.Scorer`](src/StrangerChat.Scorer/Program.cs)**, a small self-contained .NET program that loads the same trained ML.NET model and the same C# cleaning and privacy rules. Python sends it each message as one line of JSON and gets the verdict back.
+- **CI proves they match:** the trainer writes the C# app's verdicts for 1,095 messages, and the Python edition must reproduce every label and risk exactly before anything is deployed.
+
+Why not ONNX? ML.NET's ONNX converter can't export the text normalizer inside `FeaturizeText`. Rebuilding the pipeline from exportable parts would have changed the model, so the Space runs the real one instead.
+
+Every push to `main` builds, trains, tests and then deploys the Space and [the model](https://huggingface.co/imraghava/stranger-chat-safety-model) from GitHub Actions, using the `HF_TOKEN` repository secret.
 
 ## How it works
 
@@ -159,6 +173,8 @@ For a public launch I would add: HTTPS hosting (Azure App Service with Azure Sig
 │   │   └── wwwroot/                  #   the page: index.html, app.js, styles.css
 │   ├── StrangerChat.Safety/          # the ML: ML.NET pipeline, cleaning, filter, privacy rules
 │   └── StrangerChat.Trainer/         # trains, compares settings, measures, writes reports/
+│   └── StrangerChat.Scorer/          # bridge: the same model and rules over stdin/stdout, for Python
+├── hf-space/                         # the Python/Gradio edition deployed to Hugging Face, with tests
 ├── tests/StrangerChat.Tests/         # 32 xUnit tests, including two clients chatting in memory
 ├── data/                             # messages.csv (training), chat_probe.csv (evaluation), prepare_data.py
 ├── reports/                          # RESULTS.md + metrics.json, written by the trainer in CI
@@ -167,6 +183,6 @@ For a public launch I would add: HTTPS hosting (Azure App Service with Azure Sig
 
 ## Tech
 
-**C# · .NET 10 · ASP.NET Core · SignalR (WebSockets) · ML.NET 6 (FeaturizeText, L-BFGS multiclass logistic regression) · xUnit · GitHub Actions · Playwright · HTML/CSS/JavaScript**
+**C# · .NET 10 · ASP.NET Core · SignalR (WebSockets) · ML.NET 6 (FeaturizeText, L-BFGS multiclass logistic regression) · xUnit · Python · Gradio · Hugging Face Spaces · GitHub Actions · Playwright · HTML/CSS/JavaScript**
 
 **In one sentence, for interviews:** I built a real-time stranger chat in ASP.NET Core SignalR with an ML.NET text classifier that blocks abusive and spam messages before delivery, chose the trainer and blocking threshold on a validation set, and found and fixed a shortcut the model learned from emoji by testing it on a real two-browser recording.
