@@ -1,0 +1,6 @@
+  Determining projects to restore...
+  Restored /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Safety/StrangerChat.Safety.csproj (in 873 ms).
+  Restored /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Scorer/StrangerChat.Scorer.csproj (in 873 ms).
+  StrangerChat.Safety -> /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Safety/bin/Release/net10.0/StrangerChat.Safety.dll
+  StrangerChat.Scorer -> /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Scorer/bin/Release/net10.0/linux-x64/StrangerChat.Scorer.dll
+  StrangerChat.Scorer -> /home/runner/work/ml-projects/ml-projects/10-stranger-chat/hf-space/scorer/

@@ -1,0 +1,56 @@
+Test run for /home/runner/work/ml-projects/ml-projects/10-stranger-chat/tests/StrangerChat.Tests/bin/Release/net10.0/StrangerChat.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.08]   Discovering: StrangerChat.Tests
+[xUnit.net 00:00:00.13]   Discovered:  StrangerChat.Tests
+[xUnit.net 00:00:00.16]   Starting:    StrangerChat.Tests
+  Passed StrangerChat.Tests.PrivacyGuardTests.Leaves_normal_messages_alone(input: "I'm 25, how about you?") [10 ms]
+  Passed StrangerChat.Tests.MessageDataTests.Reads_quoted_csv_with_commas_in_the_text [10 ms]
+  Passed StrangerChat.Tests.PrivacyGuardTests.Leaves_normal_messages_alone(input: "hello there. how are you?") [< 1 ms]
+  Passed StrangerChat.Tests.PrivacyGuardTests.Leaves_normal_messages_alone(input: "the match ended 3-2 in 2024") [< 1 ms]
+  Passed StrangerChat.Tests.PrivacyGuardTests.Hides_contact_details(input: "check example.com", expected: "check [link hidden]") [< 1 ms]
+  Passed StrangerChat.Tests.PrivacyGuardTests.Hides_contact_details(input: "text 312-555-0199 ok", expected: "text [hidden] ok") [1 ms]
+  Passed StrangerChat.Tests.PrivacyGuardTests.Hides_contact_details(input: "add me on www.instagram.com/sam_99", expected: "add me on [link hidden]") [< 1 ms]
+  Passed StrangerChat.Tests.PrivacyGuardTests.Hides_contact_details(input: "call me +1 (312) 555-0199", expected: "call me [hidden]") [< 1 ms]
+  Passed StrangerChat.Tests.PrivacyGuardTests.Hides_contact_details(input: "mail me at sam.lee@example.co.uk", expected: "mail me at [hidden]") [< 1 ms]
+  Passed StrangerChat.Tests.PrivacyGuardTests.Hides_contact_details(input: "go to https://bit.ly/x1y2 now", expected: "go to [link hidden] now") [< 1 ms]
+  Passed StrangerChat.Tests.MessageDataTests.Split_keeps_every_label_in_both_parts [6 ms]
+  Passed StrangerChat.Tests.MatchMakerTests.Leaving_frees_the_partner_and_people_are_served_in_order [1 ms]
+  Passed StrangerChat.Tests.MatchMakerTests.First_person_waits_and_second_person_is_paired_with_them [< 1 ms]
+  Passed StrangerChat.Tests.MatchMakerTests.Nobody_is_paired_with_themselves [< 1 ms]
+  Passed StrangerChat.Tests.TextCleanerTests.Removes_what_the_model_should_not_judge(input: "lol 😂😂 nice", expected: "lol nice") [1 ms]
+  Passed StrangerChat.Tests.TextCleanerTests.Removes_what_the_model_should_not_judge(input: "hey! Toronto 🇨🇦 you?", expected: "hey! Toronto you?") [< 1 ms]
+  Passed StrangerChat.Tests.TextCleanerTests.Removes_what_the_model_should_not_judge(input: "see www.example.com and mail a.b@example.org", expected: "see and mail") [< 1 ms]
+info: Safety[0]
+      Safety model ready: blocking at 74 % risk
+  Passed StrangerChat.Tests.TextCleanerTests.Removes_what_the_model_should_not_judge(input: "  lots   of   space ", expected: "lots of space") [< 1 ms]
+  Passed StrangerChat.Tests.TextCleanerTests.Removes_what_the_model_should_not_judge(input: "call 312-555-0199 now", expected: "call now") [< 1 ms]
+  Passed StrangerChat.Tests.RateLimiterTests.Allows_a_burst_then_blocks_until_the_window_passes [1 ms]
+  Passed StrangerChat.Tests.SafetyFilterTests.Lets_friendly_messages_through(text: "what music do you like?") [32 ms]
+  Passed StrangerChat.Tests.SafetyFilterTests.Lets_friendly_messages_through(text: "hi, how are you today?") [< 1 ms]
+  Passed StrangerChat.Tests.SafetyFilterTests.Lets_friendly_messages_through(text: "where are you from?") [1 ms]
+  Passed StrangerChat.Tests.SafetyFilterTests.Messages_with_nothing_to_judge_are_allowed(text: "www.example.com") [1 ms]
+  Passed StrangerChat.Tests.SafetyFilterTests.Messages_with_nothing_to_judge_are_allowed(text: "😂😂") [< 1 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat
+info: StrangerChat.Chat.ChatHub[0]
+      Blocked a message as Abusive (risk 100 %)
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:01.07]   Finished:    StrangerChat.Tests
+  Passed StrangerChat.Tests.SafetyFilterTests.Blocks_abuse(text: "fuck off") [< 1 ms]
+  Passed StrangerChat.Tests.SafetyFilterTests.Blocks_abuse(text: "shut up you stupid bitch") [< 1 ms]
+  Passed StrangerChat.Tests.SafetyFilterTests.Blocks_spam [2 ms]
+  Passed StrangerChat.Tests.SafetyFilterTests.Probabilities_cover_all_three_labels_and_add_up_to_one [11 ms]
+  Passed StrangerChat.Tests.SafetyFilterTests.Uses_the_threshold_measured_in_training [< 1 ms]
+  Passed StrangerChat.Tests.ChatHubTests.Check_endpoint_returns_the_models_verdict [699 ms]
+  Passed StrangerChat.Tests.ChatHubTests.Two_strangers_are_matched_chat_and_harmful_messages_never_arrive [130 ms]
+
+Test Run Successful.
+Total tests: 32
+     Passed: 32
+ Total time: 1.5306 Seconds

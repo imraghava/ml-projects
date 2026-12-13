@@ -1,0 +1,327 @@
+[
+  {
+    "frame": 0,
+    "caption": "Two people open the app: no sign-up, nothing saved",
+    "hold": 6
+  },
+  {
+    "frame": 1,
+    "caption": "Alice taps Start and waits in line",
+    "hold": 5
+  },
+  {
+    "frame": 2,
+    "caption": "Bob joins: the server pairs them instantly",
+    "hold": 6
+  },
+  {
+    "frame": 3,
+    "caption": "Alice says hi. Bob sees 'typing…' live",
+    "hold": 1
+  },
+  {
+    "frame": 4,
+    "caption": "Alice says hi. Bob sees 'typing…' live",
+    "hold": 1
+  },
+  {
+    "frame": 5,
+    "caption": "Alice says hi. Bob sees 'typing…' live",
+    "hold": 1
+  },
+  {
+    "frame": 6,
+    "caption": "Alice says hi. Bob sees 'typing…' live",
+    "hold": 1
+  },
+  {
+    "frame": 7,
+    "caption": "Alice says hi. Bob sees 'typing…' live",
+    "hold": 1
+  },
+  {
+    "frame": 8,
+    "caption": "Alice says hi. Bob sees 'typing…' live",
+    "hold": 1
+  },
+  {
+    "frame": 9,
+    "caption": "Alice says hi. Bob sees 'typing…' live",
+    "hold": 1
+  },
+  {
+    "frame": 10,
+    "caption": "Alice says hi. Bob sees 'typing…' live",
+    "hold": 4
+  },
+  {
+    "frame": 11,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 12,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 13,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 14,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 15,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 16,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 17,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 18,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 19,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 20,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 1
+  },
+  {
+    "frame": 21,
+    "caption": "Messages arrive in real time over WebSockets (SignalR)",
+    "hold": 4
+  },
+  {
+    "frame": 22,
+    "caption": "A normal, friendly chat",
+    "hold": 1
+  },
+  {
+    "frame": 23,
+    "caption": "A normal, friendly chat",
+    "hold": 1
+  },
+  {
+    "frame": 24,
+    "caption": "A normal, friendly chat",
+    "hold": 1
+  },
+  {
+    "frame": 25,
+    "caption": "A normal, friendly chat",
+    "hold": 1
+  },
+  {
+    "frame": 26,
+    "caption": "A normal, friendly chat",
+    "hold": 1
+  },
+  {
+    "frame": 27,
+    "caption": "A normal, friendly chat",
+    "hold": 1
+  },
+  {
+    "frame": 28,
+    "caption": "A normal, friendly chat",
+    "hold": 1
+  },
+  {
+    "frame": 29,
+    "caption": "A normal, friendly chat",
+    "hold": 1
+  },
+  {
+    "frame": 30,
+    "caption": "A normal, friendly chat",
+    "hold": 1
+  },
+  {
+    "frame": 31,
+    "caption": "A normal, friendly chat",
+    "hold": 4
+  },
+  {
+    "frame": 32,
+    "caption": "Bob turns rude: the ML.NET model blocks it. Alice never sees it",
+    "hold": 1
+  },
+  {
+    "frame": 33,
+    "caption": "Bob turns rude: the ML.NET model blocks it. Alice never sees it",
+    "hold": 1
+  },
+  {
+    "frame": 34,
+    "caption": "Bob turns rude: the ML.NET model blocks it. Alice never sees it",
+    "hold": 1
+  },
+  {
+    "frame": 35,
+    "caption": "Bob turns rude: the ML.NET model blocks it. Alice never sees it",
+    "hold": 1
+  },
+  {
+    "frame": 36,
+    "caption": "Bob turns rude: the ML.NET model blocks it. Alice never sees it",
+    "hold": 1
+  },
+  {
+    "frame": 37,
+    "caption": "Bob turns rude: the ML.NET model blocks it. Alice never sees it",
+    "hold": 1
+  },
+  {
+    "frame": 38,
+    "caption": "Bob turns rude: the ML.NET model blocks it. Alice never sees it",
+    "hold": 4
+  },
+  {
+    "frame": 39,
+    "caption": "The model scores every message before delivery",
+    "hold": 8
+  },
+  {
+    "frame": 40,
+    "caption": "A scam message: blocked as spam",
+    "hold": 1
+  },
+  {
+    "frame": 41,
+    "caption": "A scam message: blocked as spam",
+    "hold": 1
+  },
+  {
+    "frame": 42,
+    "caption": "A scam message: blocked as spam",
+    "hold": 1
+  },
+  {
+    "frame": 43,
+    "caption": "A scam message: blocked as spam",
+    "hold": 1
+  },
+  {
+    "frame": 44,
+    "caption": "A scam message: blocked as spam",
+    "hold": 1
+  },
+  {
+    "frame": 45,
+    "caption": "A scam message: blocked as spam",
+    "hold": 1
+  },
+  {
+    "frame": 46,
+    "caption": "A scam message: blocked as spam",
+    "hold": 1
+  },
+  {
+    "frame": 47,
+    "caption": "A scam message: blocked as spam",
+    "hold": 1
+  },
+  {
+    "frame": 48,
+    "caption": "A scam message: blocked as spam",
+    "hold": 1
+  },
+  {
+    "frame": 49,
+    "caption": "A scam message: blocked as spam",
+    "hold": 4
+  },
+  {
+    "frame": 50,
+    "caption": "Only the sender sees why it was blocked",
+    "hold": 6
+  },
+  {
+    "frame": 51,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 52,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 53,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 54,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 55,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 56,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 57,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 58,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 59,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 60,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 61,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 62,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 1
+  },
+  {
+    "frame": 63,
+    "caption": "Emails, phone numbers and links are hidden by simple rules",
+    "hold": 4
+  },
+  {
+    "frame": 64,
+    "caption": "Bob taps Next: Alice is told, and can start a new chat",
+    "hold": 8
+  }
+]

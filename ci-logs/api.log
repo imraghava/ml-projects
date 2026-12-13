@@ -1,0 +1,3 @@
+{"allowed":true,"label":"Safe","risk":0.06818569,"scores":{"Abusive":0.053419318,"Safe":0.9318143,"Spam":0.014766417},"reason":null}
+{"allowed":false,"label":"Abusive","risk":1,"scores":{"Abusive":1,"Safe":2.8984932E-09,"Spam":2.3361457E-07},"reason":"This looks hurtful or abusive, so it wasn't sent. Keep it friendly."}
+{"allowed":false,"label":"Spam","risk":0.99958855,"scores":{"Abusive":0.0007358879,"Safe":0.0004114547,"Spam":0.99885243},"reason":"This looks like spam or a scam, so it wasn't sent."}

@@ -1,0 +1,17 @@
+  Determining projects to restore...
+  Restored /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Trainer/StrangerChat.Trainer.csproj (in 1.36 sec).
+  Restored /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Scorer/StrangerChat.Scorer.csproj (in 1.37 sec).
+  Restored /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat/StrangerChat.csproj (in 1.37 sec).
+  Restored /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Safety/StrangerChat.Safety.csproj (in 4 ms).
+  Restored /home/runner/work/ml-projects/ml-projects/10-stranger-chat/tests/StrangerChat.Tests/StrangerChat.Tests.csproj (in 1.43 sec).
+  StrangerChat.Safety -> /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Safety/bin/Release/net10.0/StrangerChat.Safety.dll
+  StrangerChat.Scorer -> /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Scorer/bin/Release/net10.0/StrangerChat.Scorer.dll
+  StrangerChat.Trainer -> /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat.Trainer/bin/Release/net10.0/StrangerChat.Trainer.dll
+  StrangerChat -> /home/runner/work/ml-projects/ml-projects/10-stranger-chat/src/StrangerChat/bin/Release/net10.0/StrangerChat.dll
+  StrangerChat.Tests -> /home/runner/work/ml-projects/ml-projects/10-stranger-chat/tests/StrangerChat.Tests/bin/Release/net10.0/StrangerChat.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.25

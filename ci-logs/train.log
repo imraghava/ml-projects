@@ -1,0 +1,23 @@
+Loaded 52,091 training messages: Abusive 16,437, Safe 34,403, Spam 1,251
+  SDCA, labels balanced                              balanced recall 65.8%  (27 s)
+  SDCA, natural label mix                            balanced recall 58.8%  (23 s)
+  L-BFGS, labels balanced, light regularisation      balanced recall 88.5%  (37 s)
+  L-BFGS, labels balanced, stronger regularisation   balanced recall 88.0%  (20 s)
+Best setting: L-BFGS, labels balanced, light regularisation
+Block threshold: 0.735 (blocks at most 2% of friendly validation messages)
+Trained the best setting on 41,673 messages in 75.0 s
+
+Held-out public data (20%) (10,418 messages)
+  correct label: 93.2%   harmful blocked: 83.6%   safe wrongly blocked: 1.9%
+  Safe     caught 98.1%  precision 92.1%
+  Abusive  caught 83.6%  precision 96.2%
+  Spam     caught 82.8%  precision 91.2%
+
+Hand-written chat messages (95 messages)
+  correct label: 86.3%   harmful blocked: 73.3%   safe wrongly blocked: 0.0%
+  Safe     caught 100.0%  precision 80.6%
+  Abusive  caught 88.0%  precision 95.7%
+  Spam     caught 50.0%  precision 100.0%
+Speed: 0.008 ms per message
+Saved the final model (9.1 MB) to /home/runner/work/ml-projects/ml-projects/10-stranger-chat/models/message-safety.zip
+Wrote /home/runner/work/ml-projects/ml-projects/10-stranger-chat/reports/metrics.json and RESULTS.md
