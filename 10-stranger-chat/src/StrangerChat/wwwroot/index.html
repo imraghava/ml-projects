@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stranger Chat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section id="welcome" class="welcome">
+      <div class="logo" aria-hidden="true">💬</div>
+      <h1>Stranger Chat</h1>
+      <p class="tagline">Talk to a random person from anywhere in the world.<br>No sign-up. Nothing is saved.</p>
+
+      <ul class="promises">
+        <li><span>🛡️</span> An ML model stops abusive and scam messages before they reach you</li>
+        <li><span>🔒</span> Links, emails and phone numbers are hidden automatically</li>
+        <li><span>⏭️</span> Not enjoying it? Tap <b>Next</b> for someone new, or <b>Report</b></li>
+      </ul>
+
+      <label class="adult">
+        <input type="checkbox" id="adult">
+        <span>I'm 18 or older and I'll keep it friendly</span>
+      </label>
+      <button id="start" class="primary" disabled>Start chatting</button>
+      <p class="online"><span class="dot"></span><span id="online-welcome">Connecting…</span></p>
+    </section>
+
+    <section id="chat" class="chat" hidden>
+      <header class="bar">
+        <div>
+          <div class="title">Stranger Chat</div>
+          <div id="status" class="status">Looking for someone…</div>
+        </div>
+        <div class="online small"><span class="dot"></span><span id="online-chat"></span></div>
+      </header>
+
+      <ol id="messages" class="messages" aria-live="polite"></ol>
+      <div id="typing" class="typing" hidden>Stranger is typing<span>.</span><span>.</span><span>.</span></div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <input id="text" maxlength="500" placeholder="Type a message…" disabled>
+        <button id="send" class="primary" disabled>Send</button>
+      </form>
+      <div class="actions">
+        <button id="next" class="secondary">Next stranger</button>
+        <button id="report" class="danger" disabled>Report</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/signalr/signalr.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

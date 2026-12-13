@@ -1,0 +1,73 @@
+:root {
+  --bg: #f4f5fb;
+  --card: #ffffff;
+  --ink: #1d2033;
+  --muted: #6b7088;
+  --brand: #4f46e5;
+  --brand-ink: #ffffff;
+  --stranger: #eceef6;
+  --blocked: #fdecec;
+  --blocked-ink: #b42318;
+  --ok: #12b76a;
+  --line: #e3e5ef;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); }
+[hidden] { display: none !important; }
+
+.app {
+  max-width: 560px; height: 100dvh; margin: 0 auto; background: var(--card);
+  display: flex; flex-direction: column; box-shadow: 0 0 40px rgba(20, 20, 60, .06);
+}
+
+/* Welcome */
+.welcome { padding: 44px 28px 28px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; overflow-y: auto; }
+.logo { font-size: 52px; }
+h1 { margin: 0; font-size: 30px; letter-spacing: -.02em; }
+.tagline { margin: 0; color: var(--muted); line-height: 1.5; }
+.promises { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 10px; text-align: left; width: 100%; }
+.promises li { background: var(--bg); border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; line-height: 1.4; font-size: 15px; }
+.adult { display: flex; gap: 10px; align-items: center; font-size: 15px; margin-top: 4px; cursor: pointer; }
+.adult input { width: 20px; height: 20px; accent-color: var(--brand); }
+
+button { font: inherit; border: 0; border-radius: 12px; cursor: pointer; padding: 12px 18px; font-weight: 600; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.primary { background: var(--brand); color: var(--brand-ink); }
+.secondary { background: var(--bg); color: var(--ink); }
+.danger { background: transparent; color: var(--blocked-ink); }
+#start { width: 100%; padding: 15px; font-size: 17px; }
+
+.online { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin: 4px 0 0; }
+.online.small { font-size: 13px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(18, 183, 106, .18); }
+
+/* Chat */
+.chat { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.title { font-weight: 700; }
+.status { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.status.live { color: var(--ok); }
+
+.messages { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 80%; padding: 10px 14px; border-radius: 18px; line-height: 1.4; overflow-wrap: anywhere; font-size: 15px; }
+.msg.me { align-self: flex-end; background: var(--brand); color: var(--brand-ink); border-bottom-right-radius: 6px; }
+.msg.stranger { align-self: flex-start; background: var(--stranger); border-bottom-left-radius: 6px; }
+.msg.blocked { align-self: flex-end; background: var(--blocked); color: var(--blocked-ink); border-bottom-right-radius: 6px; }
+.msg.blocked .original { text-decoration: line-through; opacity: .7; display: block; }
+.msg.blocked .why { display: block; font-size: 13px; margin-top: 6px; font-weight: 600; }
+.msg.blocked .score { display: block; font-size: 12px; margin-top: 2px; opacity: .8; }
+.system { align-self: center; text-align: center; color: var(--muted); font-size: 13px; padding: 4px 10px; max-width: 90%; }
+.system.note { background: #fff8e6; color: #8a5a00; border-radius: 10px; }
+
+.typing { padding: 0 20px 6px; color: var(--muted); font-size: 13px; }
+.typing span { animation: blink 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; }
+.typing span:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+
+.composer { display: flex; gap: 8px; padding: 10px 12px 6px; border-top: 1px solid var(--line); }
+.composer input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.composer input:focus { outline: 2px solid var(--brand); outline-offset: -1px; background: #fff; }
+.actions { display: flex; justify-content: space-between; padding: 4px 12px calc(12px + env(safe-area-inset-bottom)); }

@@ -1,0 +1,145 @@
+// Trains the message-safety model, measures it honestly and saves it for the chat app.
+//
+//   dotnet run --project src/StrangerChat.Trainer
+//
+// 1. Holds back 20% of the public datasets and trains on the other 80%.
+// 2. Scores the held-back 20% (same style as the training data)
+//    and a hand-written set of chat messages (data/chat_probe.csv) the model never saw.
+// 3. Retrains on 100% of the data and saves models/message-safety.zip.
+// 4. Writes reports/metrics.json and reports/RESULTS.md.
+
+using System.Diagnostics;
+using System.Globalization;
+using System.Text;
+using System.Text.Json;
+using StrangerChat.Safety;
+
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
+var root = MessageData.FindProjectRoot(Directory.GetCurrentDirectory());
+var rows = MessageData.Load(Path.Combine(root, "data", "messages.csv"));
+var probe = MessageData.Load(Path.Combine(root, "data", "chat_probe.csv"));
+Console.WriteLine($"Loaded {rows.Count:N0} training messages: " +
+    string.Join(", ", rows.GroupBy(r => r.Label).OrderBy(g => g.Key).Select(g => $"{g.Key} {g.Count():N0}")));
+
+var (train, test) = ModelTrainer.Split(rows);
+var clock = Stopwatch.StartNew();
+var (model, _) = ModelTrainer.Train(train);
+var trainSeconds = clock.Elapsed.TotalSeconds;
+Console.WriteLine($"Trained on {train.Count:N0} messages in {trainSeconds:F1} s");
+
+var filter = new SafetyFilter(model);
+var heldOut = Evaluate(filter, test);
+var chat = Evaluate(filter, probe);
+
+// Speed: how long one message takes to check, measured on the chat set.
+foreach (var r in probe) filter.Check(r.Text);   // warm-up
+clock.Restart();
+const int reps = 20;
+for (var i = 0; i < reps; i++) foreach (var r in probe) filter.Check(r.Text);
+var msPerMessage = clock.Elapsed.TotalMilliseconds / (reps * probe.Count);
+
+Print("Held-out public data (20%)", heldOut);
+Print("Hand-written chat messages", chat);
+Console.WriteLine($"Speed: {msPerMessage:F3} ms per message");
+
+// Final model: all the data.
+clock.Restart();
+var (finalModel, schema) = ModelTrainer.Train(rows);
+var modelPath = Path.Combine(root, "models", "message-safety.zip");
+ModelTrainer.Save(finalModel, schema, modelPath);
+Console.WriteLine($"Saved the final model ({new FileInfo(modelPath).Length / 1e6:F1} MB) to {modelPath}");
+
+var reports = Directory.CreateDirectory(Path.Combine(root, "reports")).FullName;
+var metrics = new
+{
+    data = new
+    {
+        total = rows.Count,
+        by_label = rows.GroupBy(r => r.Label).ToDictionary(g => g.Key, g => g.Count()),
+        by_source = rows.GroupBy(r => r.Source).ToDictionary(g => g.Key, g => g.Count()),
+        train = train.Count,
+        test = test.Count,
+        chat_probe = probe.Count,
+    },
+    block_threshold = filter.BlockThreshold,
+    train_seconds = Math.Round(trainSeconds, 1),
+    ms_per_message = Math.Round(msPerMessage, 3),
+    held_out = heldOut.Summary(),
+    chat_probe = chat.Summary(),
+    chat_probe_messages = chat.Items.Select(i => new { text = i.Text, expected = i.Expected, verdict = i.Verdict, blocked = !i.Allowed, risk = Math.Round(i.Risk, 3) }),
+};
+File.WriteAllText(Path.Combine(reports, "metrics.json"), JsonSerializer.Serialize(metrics, new JsonSerializerOptions { WriteIndented = true }));
+File.WriteAllText(Path.Combine(reports, "RESULTS.md"), Markdown(heldOut, chat, rows.Count, trainSeconds, msPerMessage, filter.BlockThreshold));
+Console.WriteLine($"Wrote {reports}/metrics.json and RESULTS.md");
+
+static string Pct(double x, int decimals = 1) => (x * 100).ToString("F" + decimals) + "%";
+
+static Evaluation Evaluate(SafetyFilter filter, IReadOnlyList<MessageRow> rows) =>
+    new(rows.Select(r =>
+    {
+        var v = filter.Check(r.Text);
+        return new Item(r.Text, r.Label, v.Label, v.Allowed, v.Risk);
+    }).ToList());
+
+static void Print(string title, Evaluation e)
+{
+    Console.WriteLine($"\n{title} ({e.Items.Count:N0} messages)");
+    Console.WriteLine($"  correct label: {Pct(e.Accuracy)}   harmful blocked: {Pct(e.HarmfulBlocked)}   safe wrongly blocked: {Pct(e.SafeBlocked)}");
+    foreach (var label in Labels.All) Console.WriteLine($"  {label,-8} caught {Pct(e.Recall(label))}  precision {Pct(e.Precision(label))}");
+}
+
+static string Markdown(Evaluation heldOut, Evaluation chat, int total, double trainSeconds, double ms, float threshold)
+{
+    var sb = new StringBuilder();
+    sb.AppendLine("# Message-safety model: results");
+    sb.AppendLine();
+    sb.AppendLine($"ML.NET multiclass logistic regression (SDCA) on word pairs and 4-letter pieces. Trained on {total:N0} public messages; " +
+                  $"training takes {trainSeconds:F0} s and checking a message takes {ms:F2} ms. A message is blocked when the model gives " +
+                  $"it at least a {Pct(threshold, 0)} chance of being Abusive or Spam.");
+    sb.AppendLine();
+    sb.AppendLine("| Test set | Messages | Correct label | Harmful messages blocked | Safe messages wrongly blocked |");
+    sb.AppendLine("|---|---:|---:|---:|---:|");
+    sb.AppendLine($"| Held-out public data (20%, never trained on) | {heldOut.Items.Count:N0} | {Pct(heldOut.Accuracy)} | {Pct(heldOut.HarmfulBlocked)} | {Pct(heldOut.SafeBlocked)} |");
+    sb.AppendLine($"| Hand-written chat messages (`data/chat_probe.csv`) | {chat.Items.Count:N0} | {Pct(chat.Accuracy)} | {Pct(chat.HarmfulBlocked)} | {Pct(chat.SafeBlocked)} |");
+    sb.AppendLine();
+    sb.AppendLine("| Label | Caught (held-out) | Precision (held-out) | Caught (chat) | Precision (chat) |");
+    sb.AppendLine("|---|---:|---:|---:|---:|");
+    foreach (var label in Labels.All)
+        sb.AppendLine($"| {label} | {Pct(heldOut.Recall(label))} | {Pct(heldOut.Precision(label))} | {Pct(chat.Recall(label))} | {Pct(chat.Precision(label))} |");
+    sb.AppendLine();
+    sb.AppendLine("## Every chat message the model got wrong");
+    sb.AppendLine();
+    sb.AppendLine("| Message | Expected | Model said | Risk |");
+    sb.AppendLine("|---|---|---|---:|");
+    foreach (var i in chat.Items.Where(i => i.Verdict != i.Expected))
+        sb.AppendLine($"| {i.Text.Replace("|", "/")} | {i.Expected} | {i.Verdict} | {Pct(i.Risk, 0)} |");
+    return sb.ToString();
+}
+
+record Item(string Text, string Expected, string Verdict, bool Allowed, float Risk);
+
+record Evaluation(List<Item> Items)
+{
+    public double Accuracy => Items.Count(i => i.Verdict == i.Expected) / (double)Items.Count;
+    public double HarmfulBlocked => Rate(Items.Where(i => i.Expected != Labels.Safe), i => !i.Allowed);
+    public double SafeBlocked => Rate(Items.Where(i => i.Expected == Labels.Safe), i => !i.Allowed);
+    public double Recall(string label) => Rate(Items.Where(i => i.Expected == label), i => i.Verdict == label);
+    public double Precision(string label) => Rate(Items.Where(i => i.Verdict == label), i => i.Expected == label);
+
+    public object Summary() => new
+    {
+        messages = Items.Count,
+        accuracy = Math.Round(Accuracy, 4),
+        harmful_blocked = Math.Round(HarmfulBlocked, 4),
+        safe_wrongly_blocked = Math.Round(SafeBlocked, 4),
+        per_label = Labels.All.ToDictionary(l => l, l => new { caught = Math.Round(Recall(l), 4), precision = Math.Round(Precision(l), 4) }),
+    };
+
+    private static double Rate(IEnumerable<Item> items, Func<Item, bool> hit)
+    {
+        var list = items.ToList();
+        return list.Count == 0 ? 0 : list.Count(hit) / (double)list.Count;
+    }
+}

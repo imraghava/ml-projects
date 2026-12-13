@@ -1,0 +1,89 @@
+name: Stranger Chat (project 10)
+
+# Builds the C# solution, trains and evaluates the ML.NET safety model, runs the tests,
+# starts the app and records the two-person demo with Playwright.
+# Results, logs and demo frames are pushed to the ci/stranger-chat branch for review.
+
+on:
+  push:
+    branches: [main]
+    paths: ["10-stranger-chat/**", ".github/workflows/stranger-chat.yml"]
+  pull_request:
+    paths: ["10-stranger-chat/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stranger-chat-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-train-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: 10-stranger-chat
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Prepare training data (only if it isn't in the repo yet)
+        run: |
+          mkdir -p ci-logs
+          if [ ! -f data/messages.csv ]; then python data/prepare_data.py 2>&1 | tee ci-logs/data.log; fi
+
+      - name: Build
+        run: dotnet build StrangerChat.slnx -c Release 2>&1 | tee ci-logs/build.log
+
+      - name: Train and evaluate the ML.NET model
+        run: dotnet run -c Release --no-build --project src/StrangerChat.Trainer 2>&1 | tee ci-logs/train.log
+
+      - name: Test
+        run: dotnet test StrangerChat.slnx -c Release --no-build --logger "console;verbosity=normal" 2>&1 | tee ci-logs/test.log
+
+      - name: Start the app
+        run: |
+          nohup dotnet run -c Release --no-build --project src/StrangerChat --urls http://127.0.0.1:5000 > ci-logs/app.log 2>&1 &
+          for i in $(seq 90); do curl -sf http://127.0.0.1:5000/health && exit 0; sleep 2; done
+          echo "app did not start"; cat ci-logs/app.log; exit 1
+
+      - name: Try the model over HTTP
+        run: |
+          for t in "hi, where are you from?" "shut up you stupid idiot" "You won a free prize, click to claim"; do
+            curl -s -X POST http://127.0.0.1:5000/api/check -H "content-type: application/json" -d "{\"text\":\"$t\"}"; echo
+          done | tee ci-logs/api.log
+
+      - name: Record the demo with two browsers
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          python demo/capture_frames.py 2>&1 | tee ci-logs/demo.log
+
+      - name: Publish results to the ci/stranger-chat branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out=$(mktemp -d)
+          cp -r ci-logs "$out/" 2>/dev/null || true
+          cp -r reports "$out/" 2>/dev/null || true
+          mkdir -p "$out/demo" "$out/data"
+          cp -r demo/frames "$out/demo/" 2>/dev/null || true
+          cp data/messages.csv "$out/data/" 2>/dev/null || true
+          echo "${GITHUB_SHA}" > "$out/SOURCE_COMMIT"
+          cd "$out"
+          git init -q -b ci/stranger-chat
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "CI outputs for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/stranger-chat
