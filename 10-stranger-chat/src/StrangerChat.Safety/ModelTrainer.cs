@@ -50,6 +50,7 @@ public static class ModelTrainer
                 ExampleWeightColumnName = "Weight",
                 L2Regularization = settings.L2 ?? 1f,
                 L1Regularization = 0f,
+                NumberOfThreads = 1,   // one thread: the same data always gives exactly the same model
             })
             : ml.MulticlassClassification.Trainers.SdcaMaximumEntropy(new SdcaMaximumEntropyMulticlassTrainer.Options
             {
@@ -57,6 +58,7 @@ public static class ModelTrainer
                 FeatureColumnName = "Features",
                 ExampleWeightColumnName = "Weight",
                 MaximumNumberOfIterations = 30,
+                NumberOfThreads = 1,
             });
 
         return features.Append(trainer).Append(ml.Transforms.Conversion.MapKeyToValue("PredictedLabel"));
