@@ -6,6 +6,7 @@ each labelled Safe, Abusive or Spam:
     Wikipedia talk-page comments (Jigsaw Toxic Comments, CC0)   -> Safe / Abusive
     Tweets labelled for hate speech and offensive language (MIT) -> Safe / Abusive
     SMS Spam Collection (CC BY 4.0)                               -> Safe / Spam
+    YouTube Spam Collection: comments like "subscribe to my channel" (CC BY 4.0) -> Safe / Spam
 
 Only messages up to 200 characters are kept, so the data looks like chat.
 Run it once with `python data/prepare_data.py` (GitHub Actions runs it automatically
@@ -19,6 +20,7 @@ import random
 import re
 import sys
 import urllib.request
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -31,19 +33,25 @@ URLS = {
     "wikipedia": "https://huggingface.co/datasets/OxAISH-AL-LLM/wiki_toxic/resolve/main/train.csv",
     "tweets": "https://raw.githubusercontent.com/t-davidson/hate-speech-and-offensive-language/master/data/labeled_data.csv",
     "sms": "https://raw.githubusercontent.com/justmarkham/pycon-2016-tutorial/master/data/sms.tsv",
+    "youtube": "https://archive.ics.uci.edu/static/public/380/youtube+spam+collection.zip",
 }
 # Keep the sources in proportion, so no single writing style dominates a label.
 CAPS = {("wikipedia", "Safe"): 15000, ("tweets", "Abusive"): 8000}
 
 
-def download(url: str) -> str:
+def download_bytes(url: str) -> bytes:
     print(f"downloading {url}", file=sys.stderr)
     with urllib.request.urlopen(url, timeout=120) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        return resp.read()
+
+
+def download(url: str) -> str:
+    return download_bytes(url).decode("utf-8", errors="replace")
 
 
 def clean(text: str) -> str:
     text = html.unescape(text)
+    text = re.sub(r"<[^>]+>", " ", text)                       # HTML tags in YouTube comments
     text = re.sub(r"\bRT\b", " ", text)                      # retweet marker
     text = re.sub(r"@\w+:?", " ", text)                       # @usernames
     text = re.sub(r"(https?://|www\.)\S+", " link ", text)    # every URL becomes the word "link"
@@ -70,10 +78,24 @@ def load_sms():
             yield text, ("Spam" if label == "spam" else "Safe")
 
 
+def load_youtube():
+    # Five CSV files, one per music video; CLASS: 1 = spam, 0 = normal comment
+    def csv_files(zf):
+        for name in sorted(zf.namelist()):
+            if name.endswith(".zip"):                     # the archive may hold another zip
+                yield from csv_files(zipfile.ZipFile(io.BytesIO(zf.read(name))))
+            elif name.endswith(".csv") and not name.startswith("__MACOSX"):
+                yield zf.read(name).decode("utf-8", errors="replace")
+
+    for text in csv_files(zipfile.ZipFile(io.BytesIO(download_bytes(URLS["youtube"])))):
+        for row in csv.DictReader(io.StringIO(text)):
+            yield row["CONTENT"], ("Spam" if row["CLASS"].strip() == "1" else "Safe")
+
+
 def main() -> None:
     rng = random.Random(SEED)
     rows, seen, conflicts = [], {}, set()
-    for source, loader in (("wikipedia", load_wikipedia), ("tweets", load_tweets), ("sms", load_sms)):
+    for source, loader in (("wikipedia", load_wikipedia), ("tweets", load_tweets), ("sms", load_sms), ("youtube", load_youtube)):
         batch = []
         for raw, label in loader():
             text = clean(raw)

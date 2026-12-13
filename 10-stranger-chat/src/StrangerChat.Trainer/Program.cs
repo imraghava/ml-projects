@@ -2,11 +2,12 @@
 //
 //   dotnet run --project src/StrangerChat.Trainer
 //
-// 1. Holds back 20% of the public datasets and trains on the other 80%.
-// 2. Scores the held-back 20% (same style as the training data)
-//    and a hand-written set of chat messages (data/chat_probe.csv) the model never saw.
-// 3. Retrains on 100% of the data and saves models/message-safety.zip.
-// 4. Writes reports/metrics.json and reports/RESULTS.md.
+// 1. Splits the public data: 70% to train, 10% to compare settings, 20% held back for the final score.
+// 2. Trains each candidate setting and keeps the one that catches every label best on the 10%.
+// 3. Scores the winner once on the held-back 20% (same style as the training data)
+//    and on a hand-written set of chat messages (data/chat_probe.csv) the model never saw.
+// 4. Retrains the winner on 100% of the data and saves models/message-safety.zip.
+// 5. Writes reports/metrics.json and reports/RESULTS.md.
 
 using System.Diagnostics;
 using System.Globalization;
@@ -24,10 +25,26 @@ Console.WriteLine($"Loaded {rows.Count:N0} training messages: " +
     string.Join(", ", rows.GroupBy(r => r.Label).OrderBy(g => g.Key).Select(g => $"{g.Key} {g.Count():N0}")));
 
 var (train, test) = ModelTrainer.Split(rows);
+var (fit, validation) = ModelTrainer.Split(train, testFraction: 0.125);
+
+// Compare the candidate settings on the validation set only.
+var comparison = new List<(ModelSettings Settings, double BalancedRecall, double Seconds)>();
+foreach (var candidate in ModelTrainer.Candidates)
+{
+    var watch = Stopwatch.StartNew();
+    var (candidateModel, _) = ModelTrainer.Train(fit, candidate);
+    var seconds = watch.Elapsed.TotalSeconds;
+    var score = Evaluate(new SafetyFilter(candidateModel), validation).BalancedRecall;
+    comparison.Add((candidate, score, seconds));
+    Console.WriteLine($"  {candidate.Name,-50} balanced recall {Pct(score)}  ({seconds:F0} s)");
+}
+var best = comparison.MaxBy(c => c.BalancedRecall).Settings;
+Console.WriteLine($"Best setting: {best.Name}" + (best == ModelTrainer.Default ? "" : $"  (note: ModelTrainer.Default is {ModelTrainer.Default.Name})"));
+
 var clock = Stopwatch.StartNew();
-var (model, _) = ModelTrainer.Train(train);
+var (model, _) = ModelTrainer.Train(train, best);
 var trainSeconds = clock.Elapsed.TotalSeconds;
-Console.WriteLine($"Trained on {train.Count:N0} messages in {trainSeconds:F1} s");
+Console.WriteLine($"Trained the best setting on {train.Count:N0} messages in {trainSeconds:F1} s");
 
 var filter = new SafetyFilter(model);
 var heldOut = Evaluate(filter, test);
@@ -46,7 +63,7 @@ Console.WriteLine($"Speed: {msPerMessage:F3} ms per message");
 
 // Final model: all the data.
 clock.Restart();
-var (finalModel, schema) = ModelTrainer.Train(rows);
+var (finalModel, schema) = ModelTrainer.Train(rows, best);
 var modelPath = Path.Combine(root, "models", "message-safety.zip");
 ModelTrainer.Save(finalModel, schema, modelPath);
 Console.WriteLine($"Saved the final model ({new FileInfo(modelPath).Length / 1e6:F1} MB) to {modelPath}");
@@ -64,6 +81,8 @@ var metrics = new
         chat_probe = probe.Count,
     },
     block_threshold = filter.BlockThreshold,
+    chosen_setting = best.Name,
+    setting_comparison = comparison.Select(c => new { setting = c.Settings.Name, balanced_recall_validation = Math.Round(c.BalancedRecall, 4), train_seconds = Math.Round(c.Seconds, 1) }),
     train_seconds = Math.Round(trainSeconds, 1),
     ms_per_message = Math.Round(msPerMessage, 3),
     held_out = heldOut.Summary(),
@@ -71,7 +90,7 @@ var metrics = new
     chat_probe_messages = chat.Items.Select(i => new { text = i.Text, expected = i.Expected, verdict = i.Verdict, blocked = !i.Allowed, risk = Math.Round(i.Risk, 3) }),
 };
 File.WriteAllText(Path.Combine(reports, "metrics.json"), JsonSerializer.Serialize(metrics, new JsonSerializerOptions { WriteIndented = true }));
-File.WriteAllText(Path.Combine(reports, "RESULTS.md"), Markdown(heldOut, chat, rows.Count, trainSeconds, msPerMessage, filter.BlockThreshold));
+File.WriteAllText(Path.Combine(reports, "RESULTS.md"), Markdown(heldOut, chat, rows.Count, trainSeconds, msPerMessage, filter.BlockThreshold, comparison, best));
 Console.WriteLine($"Wrote {reports}/metrics.json and RESULTS.md");
 
 static string Pct(double x, int decimals = 1) => (x * 100).ToString("F" + decimals) + "%";
@@ -90,12 +109,13 @@ static void Print(string title, Evaluation e)
     foreach (var label in Labels.All) Console.WriteLine($"  {label,-8} caught {Pct(e.Recall(label))}  precision {Pct(e.Precision(label))}");
 }
 
-static string Markdown(Evaluation heldOut, Evaluation chat, int total, double trainSeconds, double ms, float threshold)
+static string Markdown(Evaluation heldOut, Evaluation chat, int total, double trainSeconds, double ms, float threshold,
+    List<(ModelSettings Settings, double BalancedRecall, double Seconds)> comparison, ModelSettings best)
 {
     var sb = new StringBuilder();
     sb.AppendLine("# Message-safety model: results");
     sb.AppendLine();
-    sb.AppendLine($"ML.NET multiclass logistic regression (SDCA) on word pairs and 4-letter pieces. Trained on {total:N0} public messages; " +
+    sb.AppendLine($"ML.NET multiclass logistic regression ({best.Name}) on words, word pairs and 4-letter pieces. Trained on {total:N0} public messages; " +
                   $"training takes {trainSeconds:F0} s and checking a message takes {ms:F2} ms. A message is blocked when the model gives " +
                   $"it at least a {Pct(threshold, 0)} chance of being Abusive or Spam.");
     sb.AppendLine();
@@ -108,6 +128,15 @@ static string Markdown(Evaluation heldOut, Evaluation chat, int total, double tr
     sb.AppendLine("|---|---:|---:|---:|---:|");
     foreach (var label in Labels.All)
         sb.AppendLine($"| {label} | {Pct(heldOut.Recall(label))} | {Pct(heldOut.Precision(label))} | {Pct(chat.Recall(label))} | {Pct(chat.Precision(label))} |");
+    sb.AppendLine();
+    sb.AppendLine("## Settings compared (on a separate 10% validation set)");
+    sb.AppendLine();
+    sb.AppendLine("| Setting | Balanced recall (validation) | Training time |");
+    sb.AppendLine("|---|---:|---:|");
+    foreach (var c in comparison)
+        sb.AppendLine($"| {(c.Settings == best ? "**" + c.Settings.Name + "** (chosen)" : c.Settings.Name)} | {Pct(c.BalancedRecall)} | {c.Seconds:F0} s |");
+    sb.AppendLine();
+    sb.AppendLine("Balanced recall is the average share caught across Safe, Abusive and Spam, so the rare Spam label counts as much as the others.");
     sb.AppendLine();
     sb.AppendLine("## Every chat message the model got wrong");
     sb.AppendLine();
@@ -127,11 +156,13 @@ record Evaluation(List<Item> Items)
     public double SafeBlocked => Rate(Items.Where(i => i.Expected == Labels.Safe), i => !i.Allowed);
     public double Recall(string label) => Rate(Items.Where(i => i.Expected == label), i => i.Verdict == label);
     public double Precision(string label) => Rate(Items.Where(i => i.Verdict == label), i => i.Expected == label);
+    public double BalancedRecall => Labels.All.Average(l => Recall(l));
 
     public object Summary() => new
     {
         messages = Items.Count,
         accuracy = Math.Round(Accuracy, 4),
+        balanced_recall = Math.Round(BalancedRecall, 4),
         harmful_blocked = Math.Round(HarmfulBlocked, 4),
         safe_wrongly_blocked = Math.Round(SafeBlocked, 4),
         per_label = Labels.All.ToDictionary(l => l, l => new { caught = Math.Round(Recall(l), 4), precision = Math.Round(Precision(l), 4) }),
