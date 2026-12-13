@@ -14,6 +14,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using Microsoft.ML;
 using StrangerChat.Safety;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
