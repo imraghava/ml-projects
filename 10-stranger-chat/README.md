@@ -172,7 +172,7 @@ For a public launch I would add: HTTPS hosting (Azure App Service with Azure Sig
 │   │   ├── Chat/RateLimiter.cs       #   flood protection + online counter
 │   │   └── wwwroot/                  #   the page: index.html, app.js, styles.css
 │   ├── StrangerChat.Safety/          # the ML: ML.NET pipeline, cleaning, filter, privacy rules
-│   └── StrangerChat.Trainer/         # trains, compares settings, measures, writes reports/
+│   ├── StrangerChat.Trainer/         # trains, compares settings, measures, writes reports/
 │   └── StrangerChat.Scorer/          # bridge: the same model and rules over stdin/stdout, for Python
 ├── hf-space/                         # the Python/Gradio edition deployed to Hugging Face, with tests
 ├── tests/StrangerChat.Tests/         # 32 xUnit tests, including two clients chatting in memory
