@@ -1,0 +1,2 @@
+# Gradio itself is installed by the Space (sdk_version in README.md).
+# The ML.NET model runs in scorer/, a self-contained .NET program, so no ML libraries are needed here.

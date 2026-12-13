@@ -70,6 +70,33 @@ jobs:
           python -m playwright install --with-deps chromium > /dev/null
           python demo/capture_frames.py 2>&1 | tee ci-logs/demo.log
 
+      - name: Build the scorer for the Hugging Face edition
+        run: |
+          dotnet publish src/StrangerChat.Scorer -c Release -r linux-x64 --self-contained -o hf-space/scorer 2>&1 | tee ci-logs/publish.log
+          cp models/message-safety.zip models/message-safety.json hf-space/scorer/
+
+      - name: Test the Python edition, including exact parity with the C# app
+        run: |
+          pip install -q pytest gradio==6.33.0
+          cd hf-space
+          STRANGER_SCORER=scorer/StrangerChat.Scorer STRANGER_PARITY=../models/parity_reference.json \
+            python -m pytest -q -p no:warnings tests 2>&1 | tee ../ci-logs/space-tests.log
+          python -c "import app; print('Space app builds; block threshold', app.scorer.threshold)" 2>&1 | tee -a ../ci-logs/space-tests.log
+
+      - name: Prepare the Hugging Face model folder
+        run: |
+          mkdir -p hf-model
+          cp models/message-safety.zip models/message-safety.json reports/metrics.json reports/RESULTS.md hf-model/
+          python -c "import json; t=json.load(open('models/message-safety.json'))['blockThreshold']; s=open('hf-space/model-card.md').read().replace('{THRESHOLD}', f'{t:.0%}'); open('hf-model/README.md','w').write(s)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: huggingface
+          path: |
+            10-stranger-chat/hf-space
+            10-stranger-chat/hf-model
+          include-hidden-files: false
+
       - name: Publish results to the ci/stranger-chat branch
         if: always()
         env:
@@ -88,3 +115,25 @@ jobs:
           git add -A
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "CI outputs for ${GITHUB_SHA}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/stranger-chat
+
+  deploy-huggingface:
+    needs: build-train-test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: huggingface
+          path: hf
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Publish the Space and the model
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          python hf/hf-space/deploy.py hf/hf-space hf/hf-model

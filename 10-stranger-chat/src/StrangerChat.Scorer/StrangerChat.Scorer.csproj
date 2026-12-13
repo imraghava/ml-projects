@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- No ICU needed: lets the self-contained build run on a slim Linux image (Hugging Face Space) -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../StrangerChat.Safety/StrangerChat.Safety.csproj" />
+  </ItemGroup>
+</Project>

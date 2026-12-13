@@ -14,7 +14,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
-using Microsoft.ML;
 using StrangerChat.Safety;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
@@ -76,21 +75,7 @@ ModelTrainer.Save(finalModel, schema, modelPath);
 ModelTrainer.SaveThreshold(modelPath, threshold);
 Console.WriteLine($"Saved the final model ({new FileInfo(modelPath).Length / 1e6:F1} MB) to {modelPath}");
 
-// Export the same model to ONNX, so the Python edition (Hugging Face Space) runs exactly this model,
-// plus reference scores that the Python side must reproduce (its parity test).
-var onnxPath = Path.ChangeExtension(modelPath, ".onnx");
-try
-{
-    var ml = new MLContext(seed: 42);
-    var sample = ml.Data.LoadFromEnumerable(new[] { new MessageInput { Text = "hello", Label = Labels.Safe, Weight = 1f } });
-    using (var stream = File.Create(onnxPath)) ml.Model.ConvertToOnnx(finalModel, sample, stream);
-    Console.WriteLine($"Exported ONNX model ({new FileInfo(onnxPath).Length / 1e6:F1} MB) to {onnxPath}");
-}
-catch (Exception ex)
-{
-    Console.WriteLine($"ONNX export failed: {ex.GetType().Name}: {ex.Message}");
-    if (File.Exists(onnxPath)) File.Delete(onnxPath);
-}
+// Reference verdicts that the Python edition (Hugging Face Space) must reproduce through the scorer.
 var finalFilter = new SafetyFilter(finalModel, threshold);
 var reference = probe.Concat(test.Take(1000)).Select(r =>
 {

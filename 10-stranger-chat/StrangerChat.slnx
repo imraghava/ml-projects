@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/StrangerChat/StrangerChat.csproj" />
     <Project Path="src/StrangerChat.Safety/StrangerChat.Safety.csproj" />
+    <Project Path="src/StrangerChat.Scorer/StrangerChat.Scorer.csproj" />
     <Project Path="src/StrangerChat.Trainer/StrangerChat.Trainer.csproj" />
   </Folder>
   <Folder Name="/tests/">

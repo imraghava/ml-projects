@@ -29,3 +29,6 @@ demo/list.txt
 10-stranger-chat/ci-logs/
 10-stranger-chat/demo/frames/
 10-stranger-chat/demo/composed/
+10-stranger-chat/hf-space/scorer/
+10-stranger-chat/hf-model/
+10-stranger-chat/**/__pycache__/
