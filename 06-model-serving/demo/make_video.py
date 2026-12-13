@@ -1,4 +1,4 @@
-"""Render demo.mp4 / demo.gif for projects 06 + 08."""
+"""Render demo.mp4 / demo.gif for project 06."""
 
 import json
 import os
@@ -16,7 +16,7 @@ B = json.load(open(os.path.join(HERE, "..", "docs", "benchmark.json")))
 S, BT = B["single_loan"], B["batch_100_loans"]
 
 SCENES = [
-    ("01_title", title_scene("PORTFOLIO PROJECTS 06 + 08  ·  MLOPS", "Loan Risk API",
+    ("01_title", title_scene("PORTFOLIO PROJECT 06  ·  MLOPS", "Loan Risk API",
                              ["The project 03 model as a production service:",
                               "packaged, versioned, validated, containerised, CI-tested."]), 5),
     ("02_problem", bullets_scene("THE PROBLEM", "A model in a notebook isn't a product", [
@@ -33,7 +33,7 @@ SCENES = [
         ("FastAPI", "Pydantic validation,\nrequest IDs, JSON logs", WHITE),
         ("CI/CD", "build, smoke-test, bench,\npublish to GHCR", GREEN),
     ]), 7),
-    ("04_build", terminal_scene("PACKAGING · PROJECT 08", "Build and verify a versioned model bundle", [
+    ("04_build", terminal_scene("PACKAGING · PROJECT 06", "Build and verify a versioned model bundle", [
         (0.5, "cmd", "loanserve build --version 1.0.0"),
         (1.5, "out", '"metrics_holdout": {"roc_auc": 0.8471, "pr_auc": 0.5024, "brier": 0.0659}'),
         (1.9, "out", '"sha256": "07c292350b0e09760f14591bcbbaf7755d2b5996…"'),

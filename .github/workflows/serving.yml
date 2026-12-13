@@ -1,7 +1,7 @@
 name: Loan Risk API (package, build, smoke-test, publish)
 
-# Project 08 (packaging): builds the wheels and the versioned model bundle.
-# Project 06 (serving):   builds the Docker image, runs it, smoke-tests the API,
+# Packaging: builds the wheels and the versioned model bundle.
+# Serving: builds the Docker image, runs it, smoke-tests the API,
 #                          and publishes it to GitHub Container Registry on main.
 
 on:

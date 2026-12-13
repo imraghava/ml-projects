@@ -16,10 +16,10 @@ demo/still_*.png
 demo/list.txt
 **/demo/scenes/
 **/demo/still_*.png
-11-enterprise-rag-agent/web/data/
+01-enterprise-rag-agent/web/data/
 06-model-serving/models/
-02-geospatial-clustering/web/data.json
-05-predictive-keyboard/demo/frames/
-05-predictive-keyboard/web/model.json
-10-lora-finetuning/data/
-10-lora-finetuning/adapter/
+08-geospatial-clustering/web/data.json
+09-predictive-keyboard/demo/frames/
+09-predictive-keyboard/web/model.json
+02-lora-finetuning/data/
+02-lora-finetuning/adapter/

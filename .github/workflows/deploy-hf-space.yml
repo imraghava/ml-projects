@@ -8,7 +8,7 @@ name: Deploy RAG agent to Hugging Face
 on:
   push:
     branches: [main]
-    paths: ["11-enterprise-rag-agent/**", ".github/workflows/deploy-hf-space.yml"]
+    paths: ["01-enterprise-rag-agent/**", ".github/workflows/deploy-hf-space.yml"]
   workflow_dispatch:
 
 jobs:
@@ -20,7 +20,7 @@ jobs:
       HF_DATASET: ${{ vars.HF_DATASET || 'imraghava/fastapi-docs-rag-eval' }}
     defaults:
       run:
-        working-directory: 11-enterprise-rag-agent
+        working-directory: 01-enterprise-rag-agent
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

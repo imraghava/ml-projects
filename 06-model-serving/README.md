@@ -66,12 +66,12 @@ It's built the way production teams need it:
 
 ```mermaid
 flowchart LR
-    subgraph Packaging["Project 08 · packaging"]
+    subgraph Packaging["Packaging"]
         A[Source: projects 03 + 06] --> B[Wheelhouse<br/>all deps, pinned by build]
         B --> C[Train champion]
         C --> D[Bundle<br/>model.joblib + metadata.json<br/>SHA-256, metrics, schema, versions]
     end
-    subgraph Serving["Project 06 · serving"]
+    subgraph Serving["Serving"]
         D --> E[Slim runtime image<br/>non-root · no XGBoost · healthcheck]
         E --> F[FastAPI<br/>Pydantic validation]
         F --> G["/predict · /predict/batch<br/>/health · /model · /metrics"]
@@ -80,14 +80,14 @@ flowchart LR
     H -.push.-> I[(ghcr.io/imraghava/<br/>loan-risk-api)]
 ```
 
-## Project 08: packaging the model
+## Packaging the model
 
 - **Wheels:** both projects are installable packages (`pyproject.toml`, console scripts). The Docker build runs `pip wheel` once into a **wheelhouse**, so training and serving use byte-identical library versions.
 - **Versioned bundle:** `loanserve build` writes `model.joblib` plus `metadata.json`, containing the version, git SHA, build time, training-data summary, hold-out metrics (ROC-AUC 0.847, PR-AUC 0.502, Brier 0.066), the input schema with observed ranges and categories, the collection-action costs, library versions and the **SHA-256** of the model file.
 - **Integrity check:** `load()` recomputes the hash and raises `BundleIntegrityError` on a mismatch, and `loanserve verify` runs the same check. A test appends bytes to the model and asserts the service refuses it.
 - **Training-only libraries stay out of serving:** XGBoost is imported only inside `build()`. The runtime image installs only `requirements-runtime.txt` plus the two project wheels (`--no-deps`), and the 350 MB wheelhouse is **bind-mounted**, never copied, so it adds nothing to the image. I rehearsed this flow in clean virtual environments: the serving environment imports no XGBoost and serves the bundle.
 
-## Project 06: serving the model
+## Serving the model
 
 | Endpoint | Purpose |
 |---|---|

@@ -6,10 +6,10 @@ Each project is a self-contained, tested Python package with a plain-language su
 
 ## Featured: Enterprise RAG Agent 🤗
 
-[![Enterprise RAG Agent demo](11-enterprise-rag-agent/demo/demo.gif)](11-enterprise-rag-agent)
+[![Enterprise RAG Agent demo](01-enterprise-rag-agent/demo/demo.gif)](01-enterprise-rag-agent)
 
 An AI assistant that answers from company documentation, **cites every claim**, and **declines** when the docs don't cover the question. Hybrid BM25 + FAISS retrieval finds the right page in the top 5 for **96%** of real questions, and a cross-validated guardrail refuses **90–100%** of out-of-scope questions before any LLM call. It works with Azure OpenAI, OpenAI or Hugging Face models.
-[Read the project →](11-enterprise-rag-agent) · [Live demo on Hugging Face](https://huggingface.co/spaces/imraghava/enterprise-rag-agent) · [Watch the video](11-enterprise-rag-agent/demo/demo.mp4)
+[Read the project →](01-enterprise-rag-agent) · [Live demo on Hugging Face](https://huggingface.co/spaces/imraghava/enterprise-rag-agent) · [Watch the video](01-enterprise-rag-agent/demo/demo.mp4)
 
 ## Featured: Smart Loan Recovery System
 
@@ -21,19 +21,19 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 
 | # | Project | What it shows | Status |
 |---|---------|---------------|--------|
-| 11 | [Enterprise RAG Agent](11-enterprise-rag-agent) | Hybrid retrieval, tool-calling agent, cited answers, CV-tuned guardrail, live on Hugging Face | ✅ Complete |
+| 01 | [Enterprise RAG Agent](01-enterprise-rag-agent) 🤗 | Hybrid retrieval, tool-calling agent, cited answers, CV-tuned guardrail, live on Hugging Face | ✅ Complete |
+| 02 | [LoRA fine-tuning](02-lora-finetuning) 🤗 | SmolLM2-135M + LoRA turns free-text loan notes into strict JSON: field accuracy 8.8% → 84.5% on unseen writing styles, trained on CPU in GitHub Actions; adapter on the Hugging Face Hub | ✅ Complete |
 | 03 | [Smart Loan Recovery System](03-smart-loan-recovery) | Default-risk model + cost-aware decision engine: **+43.6% net recovery vs. rule-based collections** | ✅ Complete |
-| 01 | [Feature selection at scale](01-feature-selection) | 536 → 6 columns, zero junk kept, AUC 0.813 → 0.853, graded against known ground truth | ✅ Complete |
-| 04 | [Stacked ensemble challenger](04-stacked-ensemble) | Champion/challenger with a corrected t-test and dollar check: keeps the champion on linear data, promotes the stack (+$60K) on non-linear data | ✅ Complete |
-| 08 | [Packaging ML models](06-model-serving#project-08-packaging-the-model) | Wheelhouse builds, versioned model bundle with SHA-256 integrity check, metadata and schema | ✅ Complete (with 06) |
-| 06 | [Loan Risk API](06-model-serving) | FastAPI + Pydantic validation, multi-stage non-root Docker image, CI smoke test + benchmark, published to GHCR | ✅ Complete |
+| 04 | [Feature selection at scale](04-feature-selection) | 536 → 6 columns, zero junk kept, AUC 0.813 → 0.853, graded against known ground truth | ✅ Complete |
+| 05 | [Stacked ensemble challenger](05-stacked-ensemble) | Champion/challenger with a corrected t-test and dollar check: keeps the champion on linear data, promotes the stack (+$60K) on non-linear data | ✅ Complete |
+| 06 | [Loan Risk API: packaging + serving](06-model-serving) | Versioned model bundle with SHA-256 integrity check, FastAPI + Pydantic validation, multi-stage non-root Docker image, CI smoke test + benchmark, published to GHCR | ✅ Complete |
 | 07 | [Drift-aware retraining (Airflow)](07-airflow-retraining) | Airflow 3 DAG: validate → monitor drift + calibration → retrain → promote on evidence; +$901K vs a frozen model in a simulated shock | ✅ Complete |
-| 02 | [Geospatial clustering](02-geospatial-clustering) 🤗 | 3,375 US airports: k-means on the sphere + DBSCAN haversine; flat degrees get 24% of Alaskan nearest neighbours wrong; live map on Hugging Face | ✅ Complete |
-| 05 | [Predictive keyboard](05-predictive-keyboard) 🤗 | From-scratch Kneser-Ney model on developer docs: 51.9% keystrokes saved on unseen documents; live typing demo on Hugging Face | ✅ Complete |
-| 09 | RAG from scratch | Covered and extended by project 11 | ✅ See 11 |
-| 10 | [LoRA fine-tuning](10-lora-finetuning) 🤗 | SmolLM2-135M + LoRA turns free-text loan notes into strict JSON; trained and evaluated on CPU in GitHub Actions against zero-/one-shot baselines on held-out writing styles; adapter on the Hugging Face Hub | ✅ Complete |
+| 08 | [Geospatial clustering](08-geospatial-clustering) 🤗 | 3,375 US airports: k-means on the sphere + DBSCAN haversine; flat degrees get 24% of Alaskan nearest neighbours wrong; live map on Hugging Face | ✅ Complete |
+| 09 | [Predictive keyboard](09-predictive-keyboard) 🤗 | From-scratch Kneser-Ney model on developer docs: 51.9% keystrokes saved on unseen documents; live typing demo on Hugging Face | ✅ Complete |
 
-Projects 01, 04, 08, 06 and 07 build on the project 03 model, so together they form one end-to-end ML system: **data → model → package → API → automated retraining**.
+🤗 = also published on [Hugging Face](https://huggingface.co/imraghava).
+
+Projects 03 to 07 form one end-to-end ML system around the same loan model: **data → model → feature selection → challenger → package + API → automated retraining**.
 
 ## Engineering standards across the repo
 

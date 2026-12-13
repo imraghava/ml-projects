@@ -8,7 +8,7 @@ name: Deploy static demos to Hugging Face
 on:
   push:
     branches: [main]
-    paths: ["02-geospatial-clustering/**", "05-predictive-keyboard/**", ".github/workflows/deploy-hf-static.yml"]
+    paths: ["08-geospatial-clustering/**", "09-predictive-keyboard/**", ".github/workflows/deploy-hf-static.yml"]
   workflow_dispatch:
 
 jobs:
@@ -18,10 +18,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - project: 02-geospatial-clustering
+          - project: 08-geospatial-clustering
             space: imraghava/airport-hub-clustering
             build: geocluster export-web --out web/data.json
-          - project: 05-predictive-keyboard
+          - project: 09-predictive-keyboard
             space: imraghava/predictive-keyboard
             build: keyboard export-web --out web/model.json
     env:

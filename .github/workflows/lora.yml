@@ -1,13 +1,12 @@
-name: LoRA fine-tuning (project 10)
+name: LoRA fine-tuning (project 02)
 
 # Trains a LoRA adapter for SmolLM2-135M-Instruct on CPU, evaluates it against the base
 # model, publishes the adapter + model card to the Hugging Face Hub (needs HF_TOKEN),
 # and commits the measured results (reports/) back to the repository.
+# Training takes about two hours on a free CPU runner, so it runs on demand only
+# (Actions → Run workflow), and runs this project's unit tests before training.
 
 on:
-  push:
-    branches: [main]
-    paths: ["10-lora-finetuning/src/**", "10-lora-finetuning/pyproject.toml", ".github/workflows/lora.yml"]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +26,7 @@ jobs:
       TOKENIZERS_PARALLELISM: "false"
     defaults:
       run:
-        working-directory: 10-lora-finetuning
+        working-directory: 02-lora-finetuning
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -45,8 +44,8 @@ jobs:
         with:
           name: lora-adapter-and-reports
           path: |
-            10-lora-finetuning/adapter/
-            10-lora-finetuning/reports/
+            02-lora-finetuning/adapter/
+            02-lora-finetuning/reports/
       - name: Publish adapter to the Hugging Face Hub
         if: env.HF_TOKEN != ''
         run: loraft push --repo "$HF_MODEL_REPO"

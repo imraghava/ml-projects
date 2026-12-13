@@ -13,12 +13,12 @@ jobs:
       matrix:
         include:
           - project: 03-smart-loan-recovery
-          - project: 11-enterprise-rag-agent
-          - project: 02-geospatial-clustering
-          - project: 05-predictive-keyboard
-          - project: 01-feature-selection
+          - project: 01-enterprise-rag-agent
+          - project: 08-geospatial-clustering
+          - project: 09-predictive-keyboard
+          - project: 04-feature-selection
             needs: ../03-smart-loan-recovery
-          - project: 04-stacked-ensemble
+          - project: 05-stacked-ensemble
             needs: ../03-smart-loan-recovery
           - project: 06-model-serving
             needs: ../03-smart-loan-recovery
