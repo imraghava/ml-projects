@@ -14,6 +14,7 @@ public sealed record SafetyVerdict(bool Allowed, string Label, float Risk, IRead
 /// <summary>
 /// Checks every chat message with the trained ML.NET model before it reaches the other person.
 /// A message is blocked when the model is at least <see cref="BlockThreshold"/> sure it is not Safe.
+/// The threshold is measured when the model is trained (see <see cref="ModelTrainer.ChooseThreshold"/>).
 /// </summary>
 public sealed class SafetyFilter
 {
@@ -30,29 +31,38 @@ public sealed class SafetyFilter
         BlockThreshold = blockThreshold;
     }
 
-    public static SafetyFilter Load(string modelPath, float blockThreshold = 0.5f) =>
-        new(new MLContext().Model.Load(modelPath, out _), blockThreshold);
+    /// <summary>Loads a saved model with the threshold saved next to it (or <paramref name="thresholdOverride"/>).</summary>
+    public static SafetyFilter Load(string modelPath, float? thresholdOverride = null) =>
+        new(new MLContext().Model.Load(modelPath, out _), thresholdOverride ?? ModelTrainer.LoadThreshold(modelPath) ?? 0.5f);
 
-    /// <summary>Loads the saved model, or trains and saves one first if there isn't one yet (takes about a minute).</summary>
-    public static SafetyFilter LoadOrTrain(string modelPath, string dataPath, Action<string>? log = null, float blockThreshold = 0.5f)
+    /// <summary>Loads the saved model, or trains and saves one first if there isn't one yet (under a minute).</summary>
+    public static SafetyFilter LoadOrTrain(string modelPath, string dataPath, Action<string>? log = null, float? thresholdOverride = null)
     {
         if (!File.Exists(modelPath))
         {
             log?.Invoke($"No model at {modelPath}: training one from {dataPath} (first run only)...");
             var started = DateTime.UtcNow;
-            var (model, schema) = ModelTrainer.Train(MessageData.Load(dataPath));
+            var (model, schema, threshold) = ModelTrainer.TrainForApp(MessageData.Load(dataPath));
             ModelTrainer.Save(model, schema, modelPath);
-            log?.Invoke($"Model trained in {(DateTime.UtcNow - started).TotalSeconds:F0} s and saved.");
+            ModelTrainer.SaveThreshold(modelPath, threshold);
+            log?.Invoke($"Model trained in {(DateTime.UtcNow - started).TotalSeconds:F0} s and saved (block threshold {threshold:F2}).");
         }
-        return Load(modelPath, blockThreshold);
+        return Load(modelPath, thresholdOverride);
     }
 
     public SafetyVerdict Check(string text)
     {
+        var clean = TextCleaner.ForModel(text);
+        if (clean.Length == 0)   // only emoji, a link or contact details: nothing for the model to judge
+        {
+            var none = Labels.All.ToDictionary(l => l, l => l == Labels.Safe ? 1f : 0f);
+            return new SafetyVerdict(true, Labels.Safe, 0f, none, null);
+        }
+
         MessagePrediction prediction;
         lock (_gate)
         {
-            prediction = _engine.Predict(new MessageInput { Text = text });
+            prediction = _engine.Predict(new MessageInput { Text = clean });
         }
         var scores = new Dictionary<string, float>();
         for (var i = 0; i < _labels.Length && i < prediction.Score.Length; i++) scores[_labels[i]] = prediction.Score[i];

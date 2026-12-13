@@ -51,6 +51,16 @@ public class SafetyFilterTests(ModelFixture model) : IClassFixture<ModelFixture>
         Assert.Equal(Labels.Spam, verdict.Label);
     }
 
+    [Theory]
+    [InlineData("😂😂")]
+    [InlineData("www.example.com")]
+    public void Messages_with_nothing_to_judge_are_allowed(string text) =>
+        Assert.True(model.Filter.Check(text).Allowed);
+
+    [Fact]
+    public void Uses_the_threshold_measured_in_training() =>
+        Assert.InRange(model.Filter.BlockThreshold, 0.5f, 0.95f);
+
     [Fact]
     public void Probabilities_cover_all_three_labels_and_add_up_to_one()
     {

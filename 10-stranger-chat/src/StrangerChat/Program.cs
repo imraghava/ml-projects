@@ -20,9 +20,13 @@ builder.Services.AddSingleton(sp =>
     var logger = sp.GetRequiredService<ILoggerFactory>().CreateLogger("Safety");
     var projectRoot = MessageData.FindProjectRoot(env.ContentRootPath);
     var modelPath = config["Safety:ModelPath"] ?? Path.Combine(projectRoot, "models", "message-safety.zip");
-    var threshold = float.Parse(config["Safety:BlockThreshold"] ?? "0.5", CultureInfo.InvariantCulture);
-    return SafetyFilter.LoadOrTrain(modelPath, Path.Combine(projectRoot, "data", "messages.csv"),
+    // The block threshold is measured during training and saved next to the model;
+    // set Safety:BlockThreshold only to override it.
+    float? threshold = config["Safety:BlockThreshold"] is { } value ? float.Parse(value, CultureInfo.InvariantCulture) : null;
+    var filter = SafetyFilter.LoadOrTrain(modelPath, Path.Combine(projectRoot, "data", "messages.csv"),
         message => logger.LogInformation("{Message}", message), threshold);
+    logger.LogInformation("Safety model ready: blocking at {Threshold:P0} risk", filter.BlockThreshold);
+    return filter;
 });
 
 var app = builder.Build();

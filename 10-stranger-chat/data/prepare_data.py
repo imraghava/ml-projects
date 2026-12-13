@@ -7,6 +7,7 @@ each labelled Safe, Abusive or Spam:
     Tweets labelled for hate speech and offensive language (MIT) -> Safe / Abusive
     SMS Spam Collection (CC BY 4.0)                               -> Safe / Spam
     YouTube Spam Collection: comments like "subscribe to my channel" (CC BY 4.0) -> Safe / Spam
+    Topical-Chat: real people chatting casually (CDLA-Sharing 1.0)  -> Safe
 
 Only messages up to 200 characters are kept, so the data looks like chat.
 Run it once with `python data/prepare_data.py` (GitHub Actions runs it automatically
@@ -16,6 +17,7 @@ when the file is missing). It needs only the Python standard library.
 import csv
 import html
 import io
+import json
 import random
 import re
 import sys
@@ -34,9 +36,10 @@ URLS = {
     "tweets": "https://raw.githubusercontent.com/t-davidson/hate-speech-and-offensive-language/master/data/labeled_data.csv",
     "sms": "https://raw.githubusercontent.com/justmarkham/pycon-2016-tutorial/master/data/sms.tsv",
     "youtube": "https://archive.ics.uci.edu/static/public/380/youtube+spam+collection.zip",
+    "chat": "https://raw.githubusercontent.com/alexa/Topical-Chat/master/conversations/train.json",
 }
 # Keep the sources in proportion, so no single writing style dominates a label.
-CAPS = {("wikipedia", "Safe"): 15000, ("tweets", "Abusive"): 8000}
+CAPS = {("wikipedia", "Safe"): 15000, ("tweets", "Abusive"): 8000, ("chat", "Safe"): 10000}
 
 
 def download_bytes(url: str) -> bytes:
@@ -54,7 +57,7 @@ def clean(text: str) -> str:
     text = re.sub(r"<[^>]+>", " ", text)                       # HTML tags in YouTube comments
     text = re.sub(r"\bRT\b", " ", text)                      # retweet marker
     text = re.sub(r"@\w+:?", " ", text)                       # @usernames
-    text = re.sub(r"(https?://|www\.)\S+", " link ", text)    # every URL becomes the word "link"
+    text = re.sub(r"(https?://|www\.)\S+", " ", text)         # links are handled by rules, not the model
     text = text.replace('"', "'")                             # keeps the CSV trivially parseable
     return re.sub(r"\s+", " ", text).strip()
 
@@ -92,10 +95,17 @@ def load_youtube():
             yield row["CONTENT"], ("Spam" if row["CLASS"].strip() == "1" else "Safe")
 
 
+def load_chat():
+    # Conversations between crowd workers chatting about everyday topics: every message is friendly
+    for conversation in json.loads(download(URLS["chat"])).values():
+        for turn in conversation["content"]:
+            yield turn["message"], "Safe"
+
+
 def main() -> None:
     rng = random.Random(SEED)
     rows, seen, conflicts = [], {}, set()
-    for source, loader in (("wikipedia", load_wikipedia), ("tweets", load_tweets), ("sms", load_sms), ("youtube", load_youtube)):
+    for source, loader in (("wikipedia", load_wikipedia), ("tweets", load_tweets), ("sms", load_sms), ("youtube", load_youtube), ("chat", load_chat)):
         batch = []
         for raw, label in loader():
             text = clean(raw)

@@ -61,7 +61,7 @@ def main() -> None:
         snap("Bob joins: the server pairs them instantly", hold=6)
 
         type_and_send(alice, "hi! where are you from? 👋", "Alice says hi. Bob sees 'typing…' live")
-        type_and_send(bob, "hey! Toronto 🇨🇦 you?", "Messages arrive in real time over WebSockets (SignalR)")
+        type_and_send(bob, "hey! I'm from Toronto 🇨🇦 what about you?", "Messages arrive in real time over WebSockets (SignalR)")
         type_and_send(alice, "Chicago! what are you up to today?", "A normal, friendly chat")
 
         type_and_send(bob, "shut up you stupid idiot", "Bob turns rude: the ML.NET model blocks it. Alice never sees it")
@@ -71,7 +71,7 @@ def main() -> None:
                       "A scam message: blocked as spam", every=8)
         snap("Only the sender sees why it was blocked", hold=6)
 
-        type_and_send(alice, "add me on insta: www.instagram.com/alice", "Contact details and links are hidden by simple rules")
+        type_and_send(alice, "nice chatting! my email is alice.chi@example.com", "Emails, phone numbers and links are hidden by simple rules")
 
         bob.locator("#next").click()
         alice.wait_for_selector("text=The stranger has left the chat.")

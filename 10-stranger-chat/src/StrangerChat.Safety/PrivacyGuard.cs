@@ -20,6 +20,10 @@ public static partial class PrivacyGuard
     [GeneratedRegex(@"\+?\d[\d\s().-]{5,}\d")]
     private static partial Regex Phone();
 
+    internal static Regex LinkPattern => Link();
+    internal static Regex EmailPattern => Email();
+    internal static Regex PhonePattern => Phone();
+
     /// <summary>Returns the message with contact details replaced, and whether anything was hidden.</summary>
     public static (string Text, bool Changed) Mask(string text)
     {

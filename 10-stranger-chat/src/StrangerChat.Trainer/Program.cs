@@ -4,6 +4,7 @@
 //
 // 1. Splits the public data: 70% to train, 10% to compare settings, 20% held back for the final score.
 // 2. Trains each candidate setting and keeps the one that catches every label best on the 10%.
+//    On the same 10% it picks the blocking threshold: block at most 2% of friendly messages.
 // 3. Scores the winner once on the held-back 20% (same style as the training data)
 //    and on a hand-written set of chat messages (data/chat_probe.csv) the model never saw.
 // 4. Retrains the winner on 100% of the data and saves models/message-safety.zip.
@@ -29,24 +30,29 @@ var (fit, validation) = ModelTrainer.Split(train, testFraction: 0.125);
 
 // Compare the candidate settings on the validation set only.
 var comparison = new List<(ModelSettings Settings, double BalancedRecall, double Seconds)>();
+var drafts = new Dictionary<ModelSettings, SafetyFilter>();
 foreach (var candidate in ModelTrainer.Candidates)
 {
     var watch = Stopwatch.StartNew();
     var (candidateModel, _) = ModelTrainer.Train(fit, candidate);
     var seconds = watch.Elapsed.TotalSeconds;
-    var score = Evaluate(new SafetyFilter(candidateModel), validation).BalancedRecall;
+    drafts[candidate] = new SafetyFilter(candidateModel);
+    var score = Evaluate(drafts[candidate], validation).BalancedRecall;
     comparison.Add((candidate, score, seconds));
     Console.WriteLine($"  {candidate.Name,-50} balanced recall {Pct(score)}  ({seconds:F0} s)");
 }
 var best = comparison.MaxBy(c => c.BalancedRecall).Settings;
 Console.WriteLine($"Best setting: {best.Name}" + (best == ModelTrainer.Default ? "" : $"  (note: ModelTrainer.Default is {ModelTrainer.Default.Name})"));
 
+var threshold = ModelTrainer.ChooseThreshold(drafts[best], validation);
+Console.WriteLine($"Block threshold: {threshold:F3} (blocks at most {Pct(ModelTrainer.MaxSafeBlocked, 0)} of friendly validation messages)");
+
 var clock = Stopwatch.StartNew();
 var (model, _) = ModelTrainer.Train(train, best);
 var trainSeconds = clock.Elapsed.TotalSeconds;
 Console.WriteLine($"Trained the best setting on {train.Count:N0} messages in {trainSeconds:F1} s");
 
-var filter = new SafetyFilter(model);
+var filter = new SafetyFilter(model, threshold);
 var heldOut = Evaluate(filter, test);
 var chat = Evaluate(filter, probe);
 
@@ -66,6 +72,7 @@ clock.Restart();
 var (finalModel, schema) = ModelTrainer.Train(rows, best);
 var modelPath = Path.Combine(root, "models", "message-safety.zip");
 ModelTrainer.Save(finalModel, schema, modelPath);
+ModelTrainer.SaveThreshold(modelPath, threshold);
 Console.WriteLine($"Saved the final model ({new FileInfo(modelPath).Length / 1e6:F1} MB) to {modelPath}");
 
 var reports = Directory.CreateDirectory(Path.Combine(root, "reports")).FullName;
@@ -80,7 +87,8 @@ var metrics = new
         test = test.Count,
         chat_probe = probe.Count,
     },
-    block_threshold = filter.BlockThreshold,
+    block_threshold = Math.Round(filter.BlockThreshold, 4),
+    threshold_rule = $"lowest risk threshold that blocks at most {ModelTrainer.MaxSafeBlocked:P0} of friendly validation messages",
     chosen_setting = best.Name,
     setting_comparison = comparison.Select(c => new { setting = c.Settings.Name, balanced_recall_validation = Math.Round(c.BalancedRecall, 4), train_seconds = Math.Round(c.Seconds, 1) }),
     train_seconds = Math.Round(trainSeconds, 1),
@@ -116,8 +124,9 @@ static string Markdown(Evaluation heldOut, Evaluation chat, int total, double tr
     sb.AppendLine("# Message-safety model: results");
     sb.AppendLine();
     sb.AppendLine($"ML.NET multiclass logistic regression ({best.Name}) on words, word pairs and 4-letter pieces. Trained on {total:N0} public messages; " +
-                  $"training takes {trainSeconds:F0} s and checking a message takes {ms:F2} ms. A message is blocked when the model gives " +
-                  $"it at least a {Pct(threshold, 0)} chance of being Abusive or Spam.");
+                  $"training takes {trainSeconds:F0} s and checking a message takes {ms:F3} ms. A message is blocked when the model gives " +
+                  $"it at least a {Pct(threshold, 0)} chance of being Abusive or Spam. That threshold was chosen on a validation set " +
+                  $"as the lowest one that blocks at most {Pct(ModelTrainer.MaxSafeBlocked, 0)} of friendly messages.");
     sb.AppendLine();
     sb.AppendLine("| Test set | Messages | Correct label | Harmful messages blocked | Safe messages wrongly blocked |");
     sb.AppendLine("|---|---:|---:|---:|---:|");

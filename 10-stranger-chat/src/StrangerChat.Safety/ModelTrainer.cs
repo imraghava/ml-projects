@@ -71,14 +71,56 @@ public static class ModelTrainer
         settings ??= Default;
         var ml = new MLContext(seed);
         var counts = rows.GroupBy(r => r.Label).ToDictionary(g => g.Key, g => g.Count());
-        var inputs = rows.Select(r => new MessageInput
-        {
-            Text = r.Text,
-            Label = r.Label,
-            Weight = settings.BalanceLabels ? (float)rows.Count / (counts.Count * counts[r.Label]) : 1f,
-        }).ToList();
+        var inputs = rows
+            .Select(r => new MessageInput
+            {
+                Text = TextCleaner.ForModel(r.Text),   // the same cleaning the live chat uses
+                Label = r.Label,
+                Weight = settings.BalanceLabels ? (float)rows.Count / (counts.Count * counts[r.Label]) : 1f,
+            })
+            .Where(i => i.Text.Length > 0)
+            .ToList();
         var data = ml.Data.LoadFromEnumerable(inputs);
         return (BuildPipeline(ml, settings).Fit(data), data.Schema);
+    }
+
+    /// <summary>The most friendly messages we accept blocking by mistake: 2 in 100.</summary>
+    public const double MaxSafeBlocked = 0.02;
+
+    /// <summary>
+    /// Most real chat messages are friendly, so blocking needs strong evidence. This picks the lowest
+    /// risk threshold that blocks at most <paramref name="maxSafeBlocked"/> of the friendly messages in a
+    /// validation set the model was not trained on.
+    /// </summary>
+    public static float ChooseThreshold(SafetyFilter filter, IReadOnlyList<MessageRow> validation, double maxSafeBlocked = MaxSafeBlocked)
+    {
+        var risks = validation.Where(r => r.Label == Labels.Safe).Select(r => filter.Check(r.Text).Risk).OrderBy(r => r).ToList();
+        if (risks.Count == 0) return 0.5f;
+        var index = Math.Clamp((int)Math.Ceiling(risks.Count * (1 - maxSafeBlocked)) - 1, 0, risks.Count - 1);
+        return Math.Clamp(risks[index] + 1e-4f, 0.5f, 0.95f);
+    }
+
+    /// <summary>What the chat app does on first run: choose the threshold on 10%, then train on everything.</summary>
+    public static (ITransformer Model, DataViewSchema Schema, float Threshold) TrainForApp(IReadOnlyList<MessageRow> rows, ModelSettings? settings = null)
+    {
+        var (fit, validation) = Split(rows, testFraction: 0.1);
+        var (draft, _) = Train(fit, settings);
+        var threshold = ChooseThreshold(new SafetyFilter(draft), validation);
+        var (model, schema) = Train(rows, settings);
+        return (model, schema, threshold);
+    }
+
+    /// <summary>The threshold is saved next to the model (models/message-safety.json).</summary>
+    public static void SaveThreshold(string modelPath, float threshold) =>
+        File.WriteAllText(Path.ChangeExtension(modelPath, ".json"),
+            $"{{ \"blockThreshold\": {threshold.ToString("0.0000", System.Globalization.CultureInfo.InvariantCulture)} }}\n");
+
+    public static float? LoadThreshold(string modelPath)
+    {
+        var path = Path.ChangeExtension(modelPath, ".json");
+        if (!File.Exists(path)) return null;
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
+        return doc.RootElement.GetProperty("blockThreshold").GetSingle();
     }
 
     public static void Save(ITransformer model, DataViewSchema schema, string path)

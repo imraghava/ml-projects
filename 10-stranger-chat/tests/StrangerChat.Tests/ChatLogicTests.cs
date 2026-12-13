@@ -90,6 +90,18 @@ public class PrivacyGuardTests
     }
 }
 
+public class TextCleanerTests
+{
+    [Theory]
+    [InlineData("hey! Toronto 🇨🇦 you?", "hey! Toronto you?")]
+    [InlineData("lol 😂😂 nice", "lol nice")]
+    [InlineData("see www.example.com and mail a.b@example.org", "see and mail")]
+    [InlineData("call 312-555-0199 now", "call now")]
+    [InlineData("  lots   of   space ", "lots of space")]
+    public void Removes_what_the_model_should_not_judge(string input, string expected) =>
+        Assert.Equal(expected, TextCleaner.ForModel(input));
+}
+
 public class MessageDataTests
 {
     [Fact]
