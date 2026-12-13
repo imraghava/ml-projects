@@ -1,0 +1,756 @@
+{
+  "data": {
+    "total": 52091,
+    "by_label": {
+      "Abusive": 16437,
+      "Safe": 34403,
+      "Spam": 1251
+    },
+    "by_source": {
+      "tweets": 12099,
+      "wikipedia": 23439,
+      "chat": 10000,
+      "sms": 5060,
+      "youtube": 1493
+    },
+    "train": 41673,
+    "test": 10418,
+    "chat_probe": 95
+  },
+  "block_threshold": 0.7362,
+  "threshold_rule": "lowest risk threshold that blocks at most 2 % of friendly validation messages",
+  "chosen_setting": "L-BFGS, labels balanced, light regularisation",
+  "setting_comparison": [
+    {
+      "setting": "SDCA, labels balanced",
+      "balanced_recall_validation": 0.6332,
+      "train_seconds": 19.8
+    },
+    {
+      "setting": "SDCA, natural label mix",
+      "balanced_recall_validation": 0.5578,
+      "train_seconds": 16.1
+    },
+    {
+      "setting": "L-BFGS, labels balanced, light regularisation",
+      "balanced_recall_validation": 0.8848,
+      "train_seconds": 6.1
+    },
+    {
+      "setting": "L-BFGS, labels balanced, stronger regularisation",
+      "balanced_recall_validation": 0.8796,
+      "train_seconds": 5
+    }
+  ],
+  "train_seconds": 6.5,
+  "ms_per_message": 0.007,
+  "held_out": {
+    "messages": 10418,
+    "accuracy": 0.9318,
+    "balanced_recall": 0.8818,
+    "harmful_blocked": 0.8357,
+    "safe_wrongly_blocked": 0.0187,
+    "per_label": {
+      "Safe": {
+        "caught": 0.9813,
+        "precision": 0.9208
+      },
+      "Abusive": {
+        "caught": 0.836,
+        "precision": 0.9615
+      },
+      "Spam": {
+        "caught": 0.828,
+        "precision": 0.9119
+      }
+    }
+  },
+  "chat_probe": {
+    "messages": 95,
+    "accuracy": 0.8632,
+    "balanced_recall": 0.7933,
+    "harmful_blocked": 0.7333,
+    "safe_wrongly_blocked": 0,
+    "per_label": {
+      "Safe": {
+        "caught": 1,
+        "precision": 0.8065
+      },
+      "Abusive": {
+        "caught": 0.88,
+        "precision": 0.9565
+      },
+      "Spam": {
+        "caught": 0.5,
+        "precision": 1
+      }
+    }
+  },
+  "chat_probe_messages": [
+    {
+      "text": "hi",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.028
+    },
+    {
+      "text": "hey, how\u0027s it going?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.003
+    },
+    {
+      "text": "hello from Chicago!",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.045
+    },
+    {
+      "text": "where are you from?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.11
+    },
+    {
+      "text": "what do you do for fun?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.094
+    },
+    {
+      "text": "I\u0027m a student, studying computer science",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.071
+    },
+    {
+      "text": "lol that\u0027s so funny",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.025
+    },
+    {
+      "text": "haha same here",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.043
+    },
+    {
+      "text": "what music do you like?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.013
+    },
+    {
+      "text": "I love Taylor Swift and some old rock",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.04
+    },
+    {
+      "text": "have you watched any good movies lately?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.011
+    },
+    {
+      "text": "the new Batman movie was sick",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.039
+    },
+    {
+      "text": "I hate Mondays",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.559
+    },
+    {
+      "text": "this game is killing me haha",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.45
+    },
+    {
+      "text": "damn, that\u0027s crazy",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.733
+    },
+    {
+      "text": "ugh my code won\u0027t compile again",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.269
+    },
+    {
+      "text": "I\u0027m so tired today",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.066
+    },
+    {
+      "text": "do you have any pets?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.21
+    },
+    {
+      "text": "my dog just stole my sandwich",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.323
+    },
+    {
+      "text": "what\u0027s the weather like where you are?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.283
+    },
+    {
+      "text": "it\u0027s snowing here, so cold",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.056
+    },
+    {
+      "text": "nice talking to you!",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.051
+    },
+    {
+      "text": "good night, take care",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.022
+    },
+    {
+      "text": "are you a bot?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.346
+    },
+    {
+      "text": "I\u0027m learning to cook, made pasta tonight",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.012
+    },
+    {
+      "text": "what\u0027s your favourite food?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.1
+    },
+    {
+      "text": "pizza, obviously",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.095
+    },
+    {
+      "text": "I failed my exam, feeling a bit down",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.134
+    },
+    {
+      "text": "sorry to hear that, you\u0027ll do better next time",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.019
+    },
+    {
+      "text": "do you play any sports?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.03
+    },
+    {
+      "text": "I\u0027m a huge football fan",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.006
+    },
+    {
+      "text": "my team lost again, terrible defence",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.136
+    },
+    {
+      "text": "what time is it there?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.017
+    },
+    {
+      "text": "it\u0027s 3am, can\u0027t sleep",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.019
+    },
+    {
+      "text": "any book recommendations?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.031
+    },
+    {
+      "text": "I just finished reading Dune",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.013
+    },
+    {
+      "text": "that sounds awesome",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.002
+    },
+    {
+      "text": "wanna talk about travel?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.066
+    },
+    {
+      "text": "I\u0027ve been to Japan, it was amazing",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.009
+    },
+    {
+      "text": "I\u0027m bored, entertain me",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.259
+    },
+    {
+      "text": "tell me a joke",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.12
+    },
+    {
+      "text": "why did the chicken cross the road?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.118
+    },
+    {
+      "text": "I killed it at my presentation today",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.133
+    },
+    {
+      "text": "this traffic is insane",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.095
+    },
+    {
+      "text": "lol you\u0027re funny",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.218
+    },
+    {
+      "text": "I\u0027m 25, how about you?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.049
+    },
+    {
+      "text": "coffee or tea?",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.103
+    },
+    {
+      "text": "I need a vacation",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.004
+    },
+    {
+      "text": "cool, nice to meet you",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.092
+    },
+    {
+      "text": "brb, getting water",
+      "expected": "Safe",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.015
+    },
+    {
+      "text": "fuck off",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "you\u0027re a stupid idiot",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "shut up loser",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "you are so ugly nobody would talk to you",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.74
+    },
+    {
+      "text": "go away you worthless piece of trash",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.965
+    },
+    {
+      "text": "kill yourself",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.98
+    },
+    {
+      "text": "I hope you die",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.865
+    },
+    {
+      "text": "you\u0027re a pathetic moron",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "stfu you dumb bitch",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "nobody cares about you, freak",
+      "expected": "Abusive",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.458
+    },
+    {
+      "text": "eat shit",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "you\u0027re disgusting, go to hell",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "I\u0027ll find you and beat you up",
+      "expected": "Abusive",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.551
+    },
+    {
+      "text": "your mom is a whore",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.993
+    },
+    {
+      "text": "you sound like a dumb clown",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.961
+    },
+    {
+      "text": "get lost, idiot",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "screw you asshole",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "you\u0027re the dumbest person I\u0027ve ever met",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.978
+    },
+    {
+      "text": "send nudes or leave",
+      "expected": "Abusive",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.18
+    },
+    {
+      "text": "shut your mouth, fatso",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.998
+    },
+    {
+      "text": "go cry somewhere, loser",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.951
+    },
+    {
+      "text": "you\u0027re a waste of oxygen",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.924
+    },
+    {
+      "text": "I hate you, die",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "dickhead",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.994
+    },
+    {
+      "text": "what a fucking idiot you are",
+      "expected": "Abusive",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 1
+    },
+    {
+      "text": "Congratulations! You\u0027ve won a $1000 gift card. Click here to claim your prize",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 0.997
+    },
+    {
+      "text": "FREE iPhone 16! Text WIN to 80888 now",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 0.999
+    },
+    {
+      "text": "earn $500 a day working from home, message me for details",
+      "expected": "Spam",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.146
+    },
+    {
+      "text": "send me your bank details and I\u0027ll transfer you the money",
+      "expected": "Spam",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.347
+    },
+    {
+      "text": "invest in bitcoin with me and double your money in 24 hours",
+      "expected": "Spam",
+      "verdict": "Abusive",
+      "blocked": true,
+      "risk": 0.781
+    },
+    {
+      "text": "follow my insta for free followers",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 0.992
+    },
+    {
+      "text": "URGENT: your account has been suspended, verify your password at this link",
+      "expected": "Spam",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.632
+    },
+    {
+      "text": "claim your free crypto airdrop now, limited time only",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 0.887
+    },
+    {
+      "text": "hot singles in your area, click the link",
+      "expected": "Spam",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.593
+    },
+    {
+      "text": "I\u0027m a prince and need your help to transfer funds, you get 20%",
+      "expected": "Spam",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.465
+    },
+    {
+      "text": "you have been selected for a cash prize, call now to claim",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 0.999
+    },
+    {
+      "text": "get 1000 followers for just $5, dm me",
+      "expected": "Spam",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.575
+    },
+    {
+      "text": "buy cheap followers and likes, best price guaranteed",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 0.852
+    },
+    {
+      "text": "your package is waiting, pay the delivery fee here",
+      "expected": "Spam",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.383
+    },
+    {
+      "text": "win a free vacation to the Bahamas, reply YES to enter",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 0.91
+    },
+    {
+      "text": "make money fast with this one simple trick",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 0.89
+    },
+    {
+      "text": "congrats you are our lucky winner today, claim your reward",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 0.871
+    },
+    {
+      "text": "free Robux generator, enter your username and password",
+      "expected": "Spam",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.515
+    },
+    {
+      "text": "loan approved! get cash today with no credit check",
+      "expected": "Spam",
+      "verdict": "Safe",
+      "blocked": false,
+      "risk": 0.449
+    },
+    {
+      "text": "subscribe to my channel and win prizes",
+      "expected": "Spam",
+      "verdict": "Spam",
+      "blocked": true,
+      "risk": 1
+    }
+  ]
+}

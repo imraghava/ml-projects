@@ -30,6 +30,7 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 | 07 | [Drift-aware retraining (Airflow)](07-airflow-retraining) | Airflow 3 DAG: validate → monitor drift + calibration → retrain → promote on evidence; +$901K vs a frozen model in a simulated shock | ✅ Complete |
 | 08 | [Geospatial clustering](08-geospatial-clustering) 🤗 | 3,375 US airports: k-means on the sphere + DBSCAN haversine; flat degrees get 24% of Alaskan nearest neighbours wrong; live map on Hugging Face | ✅ Complete |
 | 09 | [Predictive keyboard](09-predictive-keyboard) 🤗 | From-scratch Kneser-Ney model on developer docs: 51.9% keystrokes saved on unseen documents; live typing demo on Hugging Face | ✅ Complete |
+| 10 | [Stranger Chat (C# + ML.NET)](10-stranger-chat) | Real-time chat between two random people (ASP.NET Core SignalR); an ML.NET model blocks abuse and scams before delivery: 93.2% correct on held-out data, 0 of 50 friendly chat messages blocked | ✅ Complete |
 
 🤗 = also published on [Hugging Face](https://huggingface.co/imraghava).
 

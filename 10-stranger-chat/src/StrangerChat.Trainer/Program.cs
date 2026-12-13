@@ -88,7 +88,7 @@ var metrics = new
         chat_probe = probe.Count,
     },
     block_threshold = Math.Round(filter.BlockThreshold, 4),
-    threshold_rule = $"lowest risk threshold that blocks at most {ModelTrainer.MaxSafeBlocked:P0} of friendly validation messages",
+    threshold_rule = $"lowest risk threshold that blocks at most {Pct(ModelTrainer.MaxSafeBlocked, 0)} of friendly validation messages",
     chosen_setting = best.Name,
     setting_comparison = comparison.Select(c => new { setting = c.Settings.Name, balanced_recall_validation = Math.Round(c.BalancedRecall, 4), train_seconds = Math.Round(c.Seconds, 1) }),
     train_seconds = Math.Round(trainSeconds, 1),
