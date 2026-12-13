@@ -62,9 +62,25 @@ The model has to map synonyms ("vehicle finance" → `auto`, "freelancer" → `s
 
 ## Results
 
-Measured by CI on 200 held-out notes per test set. The numbers come straight from [`reports/RESULTS.md`](reports/RESULTS.md), which the training workflow regenerates on every run.
+Measured by GitHub Actions on 200 held-out notes per test set (run 1: 500 steps in 118 minutes on CPU). The numbers are copied from [`reports/RESULTS.md`](reports/RESULTS.md), which the training workflow regenerates on every run.
+
+| Model | Valid JSON | Field accuracy (seen styles) | Exact match (seen) | Field accuracy (**unseen** styles) | Exact match (unseen) |
+|---|---:|---:|---:|---:|---:|
+| Base, zero-shot | 47.0% | 29.1% | 1.0% | 8.8% | 0.0% |
+| Base, one-shot example | 88.5% | 36.6% | 0.0% | 25.5% | 0.0% |
+| **Base + LoRA** | **100.0%** | **99.9%** | **99.5%** | **84.5%** | **38.0%** |
+
+LoRA trained **4.9M of 134.5M parameters (3.6%)**.
 
 ![Accuracy](reports/figures/accuracy.png)
+
+### What the numbers say (honestly)
+
+- **On familiar formats the task is solved:** 99.9% field accuracy and 99.5% of notes extracted perfectly, versus 29% and 1% for the base model. A worked example (one-shot) teaches the base model to *output JSON* (88.5% valid) but not to *extract correctly* (36.6%).
+- **On formats it never saw, it learned the task, not just the templates.** Field accuracy rises from 8.8% to **84.5%**. Categorical fields transfer perfectly: loan type and employment type are 100%, credit score 100%, amount 97%, days past due 91.5%.
+- **But there's a real generalisation gap:** only 38% of unseen notes are perfect. The weak fields are `term_months` (48%), `outstanding_balance` (61.5%) and `interest_rate` (78%). The unseen styles phrase them differently ("Term 12 months @ 15.76 percent", "Remaining balance … of an original …"), and the model sometimes swaps balance and amount. The fix is more diverse phrasings in training, or constrained decoding with field validation; the experiment measures exactly where to invest.
+
+![Training curve](reports/figures/training_curve.png)
 
 ## How it works
 

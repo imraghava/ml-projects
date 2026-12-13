@@ -68,12 +68,12 @@ SCENES = [
     ("06_curve", figure_scene("TRAINING", f"{T['steps']} steps on a CPU in {T['seconds'] / 60:.0f} minutes",
                               [os.path.join(FIG, "training_curve.png")],
                               f"Only {P['trainable_lora']:,} of {P['total']:,} parameters trained "
-                              f"({P['trainable_pct']}%)", 420), 6),
+                              f"({P['trainable_pct']:.1f}%)", 420), 6),
     ("07_stats", stats_scene("HEADLINE", "Small model, specialised by a small add-on", [
         (f"{L['seen']['valid_json_pct']:.0f}%", "valid JSON\n(seen styles)", GREEN),
-        (f"{L['seen']['field_accuracy_pct']:.0f}%", "field accuracy\n(seen styles)", GREEN),
-        (f"{L['unseen']['field_accuracy_pct']:.0f}%", "field accuracy\n(unseen styles)", BLUE),
-        (f"{P['trainable_pct']}%", "of parameters\ntrained", AMBER),
+        (f"{L['seen']['field_accuracy_pct']:.1f}%", "field accuracy\n(seen styles)", GREEN),
+        (f"{L['unseen']['field_accuracy_pct']:.1f}%", "field accuracy\n(unseen styles)", BLUE),
+        (f"{P['trainable_pct']:.1f}%", "of parameters\ntrained", AMBER),
     ], "Trained and evaluated by GitHub Actions; adapter on the Hugging Face Hub."), 6),
     ("08_stack", chips_scene("TECH", "How it's built", [
         ("PyTorch", BLUE), ("Transformers", BLUE), ("PEFT · LoRA", BLUE), ("SmolLM2-135M", BLUE),
