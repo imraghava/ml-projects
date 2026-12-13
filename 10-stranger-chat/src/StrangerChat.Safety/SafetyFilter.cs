@@ -35,7 +35,7 @@ public sealed class SafetyFilter
     public static SafetyFilter Load(string modelPath, float? thresholdOverride = null) =>
         new(new MLContext().Model.Load(modelPath, out _), thresholdOverride ?? ModelTrainer.LoadThreshold(modelPath) ?? 0.5f);
 
-    /// <summary>Loads the saved model, or trains and saves one first if there isn't one yet (under a minute).</summary>
+    /// <summary>Loads the saved model, or trains and saves one first if there isn't one yet (a minute or two).</summary>
     public static SafetyFilter LoadOrTrain(string modelPath, string dataPath, Action<string>? log = null, float? thresholdOverride = null)
     {
         if (!File.Exists(modelPath))

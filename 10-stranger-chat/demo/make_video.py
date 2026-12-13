@@ -83,7 +83,7 @@ SCENES = [
                                "Balanced recall: share caught, averaged over Safe, Abusive and Spam",
                                cmp_rows, lambda v: f"{v * 100:.1f}%", 1.0,
                                callout=(f"+{(cmp_rows[2][1] - cmp_rows[0][1]) * 100:.0f} pts",
-                                        "L-BFGS vs SDCA,", f"trains in {M['train_seconds']:.0f} s")), 7),
+                                        "L-BFGS vs SDCA,", "on the validation set")), 7),
     ("06_results", stats_scene("RESULTS", "Measured on messages it never trained on", [
         (f"{HELD['accuracy'] * 100:.1f}%", f"correct label on\n{HELD['messages']:,} held-out messages", GREEN),
         (f"{CHAT['per_label']['Abusive']['caught'] * 100:.0f}%", "of abusive chat\nmessages blocked", GREEN),

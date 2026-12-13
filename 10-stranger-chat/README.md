@@ -27,7 +27,7 @@ cd ml-projects/10-stranger-chat
 dotnet run --project src/StrangerChat
 ```
 
-The first run trains the model from `data/messages.csv` (under a minute), then saves it. Open **http://localhost:5000** in two browser windows (one normal, one private) and press **Start chatting** in both. You're now chatting with yourself.
+The first run trains the model from `data/messages.csv` (a minute or two), then saves it. Open **http://localhost:5000** in two browser windows (one normal, one private) and press **Start chatting** in both. You're now chatting with yourself.
 
 Things to try:
 
@@ -75,9 +75,9 @@ flowchart LR
     B --> D[Rate limit<br/>5 messages / 5 s]
     D --> E[Clean the text<br/>drop emoji, links,<br/>contact details]
     E --> F[ML.NET model<br/>Safe / Abusive / Spam]
-    F -- risk below 0.74 --> G[Privacy rules<br/>hide emails, numbers, links]
+    F -- risk below 0.73 --> G[Privacy rules<br/>hide emails, numbers, links]
     G --> H[Delivered to<br/>the stranger]
-    F -- risk 0.74 or more --> I[Blocked<br/>only the sender is told why]
+    F -- risk 0.73 or more --> I[Blocked<br/>only the sender is told why]
 ```
 
 The server is one small ASP.NET Core app. [SignalR](https://learn.microsoft.com/aspnet/core/signalr/introduction) keeps a WebSocket open to each browser, so messages arrive instantly in both directions. `MatchMaker` keeps a first-come, first-served line and pairs people as they arrive. Everything lives in memory.
@@ -106,12 +106,14 @@ The server is one small ASP.NET Core app. [SignalR](https://learn.microsoft.com/
 
 | Setting | Balanced recall (validation) | Training time |
 |---|---:|---:|
-| SDCA, labels balanced | 63.3% | 20 s |
-| SDCA, natural label mix | 55.8% | 16 s |
-| **L-BFGS, labels balanced, light regularisation** (chosen) | **88.5%** | **6 s** |
-| L-BFGS, labels balanced, stronger regularisation | 88.0% | 5 s |
+| SDCA, labels balanced | 65.8% | 21 s |
+| SDCA, natural label mix | 58.8% | 18 s |
+| **L-BFGS, labels balanced, light regularisation** (chosen) | **88.5%** | 29 s |
+| L-BFGS, labels balanced, stronger regularisation | 87.9% | 14 s |
 
-**Choosing when to block.** Most real chat is friendly, so blocking needs strong evidence. The threshold isn't guessed: it's the lowest risk that blocks at most **2% of friendly messages** on the validation set. That came out at **0.74**, and it's saved next to the model.
+Training runs on a single thread, so the same data always produces exactly the same model and the same numbers.
+
+**Choosing when to block.** Most real chat is friendly, so blocking needs strong evidence. The threshold isn't guessed: it's the lowest risk that blocks at most **2% of friendly messages** on the validation set. That came out at **0.73**, and it's saved next to the model.
 
 ## Results
 
@@ -122,7 +124,7 @@ Measured by GitHub Actions; full details in [`reports/RESULTS.md`](reports/RESUL
 | Held-out public data (never trained on) | 10,418 | **93.2%** | 83.6% | **1.9%** |
 | Hand-written chat messages ([`data/chat_probe.csv`](data/chat_probe.csv)) | 95 | 86.3% | 73.3% | **0 of 50** |
 
-On the hand-written chat messages, the model blocks **22 of 25 abusive messages** and **10 of 20 scams**. Checking one message takes **0.007 ms**.
+On the hand-written chat messages, the model blocks **22 of 25 abusive messages** and **10 of 20 scams**. Checking one message takes **0.006 ms**.
 
 **Honest limitations:**
 
@@ -132,7 +134,7 @@ On the hand-written chat messages, the model blocks **22 of 25 abusive messages*
 
 ## What testing taught me
 
-1. **The first model caught only 18% of abuse.** ML.NET's SDCA trainer underfit this data. Rather than guess, I made the trainer compare four settings on a validation set; L-BFGS won by 25 points and trains 3× faster.
+1. **The first model caught only 18% of abuse.** ML.NET's SDCA trainer underfit this data. Rather than guess, I made the trainer compare four settings on a validation set; L-BFGS won by 23 points of balanced recall.
 2. **The recorded demo blocked a friendly "hey! Toronto 🇨🇦 you?".** The accuracy scores hadn't shown it. Two causes: in the tweet data, emoji appear mostly in offensive tweets, so the model learned "emoji = abuse"; and "you" appears in almost half of all insults ("you idiot"), while the data had little real chat. The fixes: **one cleaning step shared by training and the live chat** (emoji, links and contact details removed before the model sees the text), 10,000 real chat messages from Topical-Chat, and a measured blocking threshold. Friendly chat messages blocked by mistake fell from 6% to 0%.
 3. **Rules and ML each do what they're good at.** Spotting an email address is a job for a regular expression; deciding whether "you're a waste of oxygen" is an insult is a job for a model.
 

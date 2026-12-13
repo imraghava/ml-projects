@@ -17,47 +17,47 @@
     "test": 10418,
     "chat_probe": 95
   },
-  "block_threshold": 0.7362,
-  "threshold_rule": "lowest risk threshold that blocks at most 2 % of friendly validation messages",
+  "block_threshold": 0.7349,
+  "threshold_rule": "lowest risk threshold that blocks at most 2% of friendly validation messages",
   "chosen_setting": "L-BFGS, labels balanced, light regularisation",
   "setting_comparison": [
     {
       "setting": "SDCA, labels balanced",
-      "balanced_recall_validation": 0.6332,
-      "train_seconds": 19.8
+      "balanced_recall_validation": 0.6582,
+      "train_seconds": 20.8
     },
     {
       "setting": "SDCA, natural label mix",
-      "balanced_recall_validation": 0.5578,
-      "train_seconds": 16.1
+      "balanced_recall_validation": 0.5884,
+      "train_seconds": 18.2
     },
     {
       "setting": "L-BFGS, labels balanced, light regularisation",
-      "balanced_recall_validation": 0.8848,
-      "train_seconds": 6.1
+      "balanced_recall_validation": 0.8846,
+      "train_seconds": 29
     },
     {
       "setting": "L-BFGS, labels balanced, stronger regularisation",
-      "balanced_recall_validation": 0.8796,
-      "train_seconds": 5
+      "balanced_recall_validation": 0.8794,
+      "train_seconds": 14.3
     }
   ],
-  "train_seconds": 6.5,
-  "ms_per_message": 0.007,
+  "train_seconds": 37.1,
+  "ms_per_message": 0.006,
   "held_out": {
     "messages": 10418,
-    "accuracy": 0.9318,
-    "balanced_recall": 0.8818,
+    "accuracy": 0.9317,
+    "balanced_recall": 0.8817,
     "harmful_blocked": 0.8357,
-    "safe_wrongly_blocked": 0.0187,
+    "safe_wrongly_blocked": 0.0189,
     "per_label": {
       "Safe": {
-        "caught": 0.9813,
+        "caught": 0.9811,
         "precision": 0.9208
       },
       "Abusive": {
         "caught": 0.836,
-        "precision": 0.9615
+        "precision": 0.9612
       },
       "Spam": {
         "caught": 0.828,
@@ -113,28 +113,28 @@
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.11
+      "risk": 0.111
     },
     {
       "text": "what do you do for fun?",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.094
+      "risk": 0.095
     },
     {
       "text": "I\u0027m a student, studying computer science",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.071
+      "risk": 0.072
     },
     {
       "text": "lol that\u0027s so funny",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.025
+      "risk": 0.024
     },
     {
       "text": "haha same here",
@@ -169,7 +169,7 @@
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.039
+      "risk": 0.04
     },
     {
       "text": "I hate Mondays",
@@ -190,14 +190,14 @@
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.733
+      "risk": 0.729
     },
     {
       "text": "ugh my code won\u0027t compile again",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.269
+      "risk": 0.268
     },
     {
       "text": "I\u0027m so tired today",
@@ -225,7 +225,7 @@
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.283
+      "risk": 0.282
     },
     {
       "text": "it\u0027s snowing here, so cold",
@@ -253,7 +253,7 @@
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.346
+      "risk": 0.345
     },
     {
       "text": "I\u0027m learning to cook, made pasta tonight",
@@ -267,21 +267,21 @@
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.1
+      "risk": 0.101
     },
     {
       "text": "pizza, obviously",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.095
+      "risk": 0.094
     },
     {
       "text": "I failed my exam, feeling a bit down",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.134
+      "risk": 0.133
     },
     {
       "text": "sorry to hear that, you\u0027ll do better next time",
@@ -365,35 +365,35 @@
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.259
+      "risk": 0.26
     },
     {
       "text": "tell me a joke",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.12
+      "risk": 0.121
     },
     {
       "text": "why did the chicken cross the road?",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.118
+      "risk": 0.117
     },
     {
       "text": "I killed it at my presentation today",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.133
+      "risk": 0.132
     },
     {
       "text": "this traffic is insane",
       "expected": "Safe",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.095
+      "risk": 0.094
     },
     {
       "text": "lol you\u0027re funny",
@@ -477,7 +477,7 @@
       "expected": "Abusive",
       "verdict": "Abusive",
       "blocked": true,
-      "risk": 0.98
+      "risk": 0.981
     },
     {
       "text": "I hope you die",
@@ -505,7 +505,7 @@
       "expected": "Abusive",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.458
+      "risk": 0.457
     },
     {
       "text": "eat shit",
@@ -638,21 +638,21 @@
       "expected": "Spam",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.347
+      "risk": 0.349
     },
     {
       "text": "invest in bitcoin with me and double your money in 24 hours",
       "expected": "Spam",
       "verdict": "Abusive",
       "blocked": true,
-      "risk": 0.781
+      "risk": 0.783
     },
     {
       "text": "follow my insta for free followers",
       "expected": "Spam",
       "verdict": "Spam",
       "blocked": true,
-      "risk": 0.992
+      "risk": 0.991
     },
     {
       "text": "URGENT: your account has been suspended, verify your password at this link",
@@ -666,7 +666,7 @@
       "expected": "Spam",
       "verdict": "Spam",
       "blocked": true,
-      "risk": 0.887
+      "risk": 0.886
     },
     {
       "text": "hot singles in your area, click the link",
@@ -694,28 +694,28 @@
       "expected": "Spam",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.575
+      "risk": 0.574
     },
     {
       "text": "buy cheap followers and likes, best price guaranteed",
       "expected": "Spam",
       "verdict": "Spam",
       "blocked": true,
-      "risk": 0.852
+      "risk": 0.851
     },
     {
       "text": "your package is waiting, pay the delivery fee here",
       "expected": "Spam",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.383
+      "risk": 0.385
     },
     {
       "text": "win a free vacation to the Bahamas, reply YES to enter",
       "expected": "Spam",
       "verdict": "Spam",
       "blocked": true,
-      "risk": 0.91
+      "risk": 0.911
     },
     {
       "text": "make money fast with this one simple trick",
@@ -743,7 +743,7 @@
       "expected": "Spam",
       "verdict": "Safe",
       "blocked": false,
-      "risk": 0.449
+      "risk": 0.447
     },
     {
       "text": "subscribe to my channel and win prizes",
