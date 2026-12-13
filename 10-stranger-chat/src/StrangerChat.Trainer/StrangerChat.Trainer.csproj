@@ -3,6 +3,9 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxConverter" Version="0.24.0" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../StrangerChat.Safety/StrangerChat.Safety.csproj" />
   </ItemGroup>
 </Project>

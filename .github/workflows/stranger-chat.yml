@@ -81,6 +81,7 @@ jobs:
           mkdir -p "$out/demo" "$out/data"
           cp -r demo/frames "$out/demo/" 2>/dev/null || true
           cp data/messages.csv "$out/data/" 2>/dev/null || true
+          mkdir -p "$out/models" && cp models/*.onnx models/*.json "$out/models/" 2>/dev/null || true
           echo "${GITHUB_SHA}" > "$out/SOURCE_COMMIT"
           cd "$out"
           git init -q -b ci/stranger-chat
