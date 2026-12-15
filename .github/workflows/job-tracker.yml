@@ -1,0 +1,46 @@
+name: JobPilot job tracker (project 11)
+
+on:
+  push:
+    branches: [main]
+    paths: ["11-job-tracker/**", ".github/workflows/job-tracker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: job-tracker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-train-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: 11-job-tracker
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Prepare O*NET training data (only if it isn't in the repo yet)
+        run: |
+          mkdir -p ci-logs
+          if [ ! -f data/training.csv ]; then python data/prepare_data.py 2>&1 | tee ci-logs/data.log; fi
+
+      - name: Publish results to the ci/job-tracker branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out=$(mktemp -d)
+          cp -r ci-logs "$out/" 2>/dev/null || true
+          mkdir -p "$out/data" && cp data/*.csv "$out/data/" 2>/dev/null || true
+          echo "${GITHUB_SHA}" > "$out/SOURCE_COMMIT"
+          cd "$out" && git init -q -b ci/job-tracker && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "CI outputs for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/job-tracker

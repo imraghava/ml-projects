@@ -32,3 +32,13 @@ demo/list.txt
 10-stranger-chat/hf-space/scorer/
 10-stranger-chat/hf-model/
 10-stranger-chat/**/__pycache__/
+11-job-tracker/**/bin/
+11-job-tracker/**/obj/
+11-job-tracker/models/
+11-job-tracker/ci-logs/
+11-job-tracker/demo/frames/
+11-job-tracker/demo/composed/
+11-job-tracker/hf-space/scorer/
+11-job-tracker/hf-space/wwwroot/
+11-job-tracker/hf-model/
+11-job-tracker/**/__pycache__/
