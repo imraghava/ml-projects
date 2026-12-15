@@ -1,0 +1,17 @@
+  Determining projects to restore...
+  Restored /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Scorer/JobPilot.Scorer.csproj (in 951 ms).
+  Restored /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Web/JobPilot.Web.csproj (in 940 ms).
+  Restored /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Trainer/JobPilot.Trainer.csproj (in 953 ms).
+  Restored /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Core/JobPilot.Core.csproj (in 3 ms).
+  Restored /home/runner/work/ml-projects/ml-projects/11-job-tracker/tests/JobPilot.Tests/JobPilot.Tests.csproj (in 1.1 sec).
+  JobPilot.Core -> /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Core/bin/Release/net10.0/JobPilot.Core.dll
+  JobPilot.Scorer -> /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Scorer/bin/Release/net10.0/JobPilot.Scorer.dll
+  JobPilot.Trainer -> /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Trainer/bin/Release/net10.0/JobPilot.Trainer.dll
+  JobPilot.Web -> /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Web/bin/Release/net10.0/JobPilot.Web.dll
+  JobPilot.Tests -> /home/runner/work/ml-projects/ml-projects/11-job-tracker/tests/JobPilot.Tests/bin/Release/net10.0/JobPilot.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.54

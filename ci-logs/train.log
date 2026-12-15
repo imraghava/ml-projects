@@ -1,0 +1,14 @@
+Loaded 70,988 O*NET rows in 22 families; 47 hand-written postings
+Trained on 56,789 rows in 129 s
+Held-out titles: { rows = 10242, accuracy = 0.8199, top3 = 0.9528 }
+Held-out tasks:  { rows = 3957, accuracy = 0.6189, top3 = 0.8539 }
+Hand-written postings: family by title 97.9%, by posting 78.7%, both 97.9%
+Analyzer on postings: family 46/47, exact occupation 41/47, pay found 18/18, 2.7 ms per posting
+  Substance Abuse Counselor: expected 21 21-1018, got 21 21-1011.00 (Substance Abuse and Behavioral Disorder Counselors)
+  Line Cook: expected 35 35-2014, got 35 35-2015.00 (Cooks, Short Order)
+  Landscaping Crew Member: expected 37 37-3011, got 37 37-1012.00 (First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers)
+  Hair Stylist: expected 39 39-5012, got 39 39-5011.00 (Barbers)
+  Account Executive: expected 41 41-3091, got 11 11-2011.00 (Advertising and Promotions Managers)
+  Warehouse Associate: expected 53 53-7062, got 53 53-7121.00 (Tank Car, Truck, and Ship Loaders)
+Final model trained in 157 s and saved (14.2 MB) to /home/runner/work/ml-projects/ml-projects/11-job-tracker/models/job-family.zip
+Wrote /home/runner/work/ml-projects/ml-projects/11-job-tracker/reports/metrics.json and RESULTS.md

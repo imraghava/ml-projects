@@ -1,0 +1,6 @@
+  Determining projects to restore...
+  Restored /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Core/JobPilot.Core.csproj (in 1.09 sec).
+  Restored /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Scorer/JobPilot.Scorer.csproj (in 1.09 sec).
+  JobPilot.Core -> /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Core/bin/Release/net10.0/JobPilot.Core.dll
+  JobPilot.Scorer -> /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Scorer/bin/Release/net10.0/linux-x64/JobPilot.Scorer.dll
+  JobPilot.Scorer -> /home/runner/work/ml-projects/ml-projects/11-job-tracker/hf-space/scorer/

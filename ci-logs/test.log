@@ -1,0 +1,70 @@
+Test run for /home/runner/work/ml-projects/ml-projects/11-job-tracker/tests/JobPilot.Tests/bin/Release/net10.0/JobPilot.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.05]   Discovering: JobPilot.Tests
+[xUnit.net 00:00:00.10]   Discovered:  JobPilot.Tests
+[xUnit.net 00:00:00.12]   Starting:    JobPilot.Tests
+  Passed JobPilot.Tests.PostingRuleTests.Seniority_from_title(title: "Staff Engineer", expected: "Lead") [5 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Seniority_from_title(title: "Senior Software Engineer", expected: "Senior") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Seniority_from_title(title: "Staff Accountant", expected: null) [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Seniority_from_title(title: "Registered Nurse", expected: null) [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Seniority_from_title(title: "Operations Manager", expected: "Manager") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Seniority_from_title(title: "Marketing Director", expected: "Director or above") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Seniority_from_title(title: "Summer Intern - Finance", expected: "Intern") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Seniority_from_title(title: "Junior Data Analyst", expected: "Entry level") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Work_mode(text: "This is not a remote position.", expected: "On-site") [3 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Work_mode(text: "Hybrid, 3 days a week in our Boston office.", expected: "Hybrid") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Work_mode(text: "On-site in Dallas, TX.", expected: "On-site") [2 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Work_mode(text: "Full-time, remote within the US.", expected: "Remote") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Work_mode(text: "Great team and benefits.", expected: null) [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Employment_type(text: "Part-time, 25 hours per week.", expected: "Part-time") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Employment_type(text: "Full-time with benefits.", expected: "Full-time") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Employment_type(text: "Advise on contracts and governance.", expected: null) [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Employment_type(text: "Seasonal, full-time.", expected: "Seasonal") [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Employment_type(text: "Contract, remote.", expected: "Contract") [< 1 ms]
+  Passed JobPilot.Tests.SkillTests.Longer_names_win_over_shorter_ones [14 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Years_of_experience(text: "2-4 years of FP&A experience", expected: 2) [3 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Years_of_experience(text: "7+ years of experience, including 3 years managing"···, expected: 7) [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Years_of_experience(text: "Trips of 2-3 weeks at sea.", expected: null) [< 1 ms]
+  Passed JobPilot.Tests.PostingRuleTests.Years_of_experience(text: "10 years in B2B marketing", expected: 10) [< 1 ms]
+  Passed JobPilot.Tests.SkillTests.Finds_software_skills_with_symbols [6 ms]
+  Passed JobPilot.Tests.SkillTests.Works_for_non_tech_jobs [< 1 ms]
+  Passed JobPilot.Tests.SkillTests.Does_not_match_inside_other_words [< 1 ms]
+  Passed JobPilot.Tests.TfIdfTests.Similar_titles_score_higher_than_different_ones [5 ms]
+  Passed JobPilot.Tests.SalaryTests.Finds_pay(text: "CompTIA A+ preferred. $22-$26/hour.", min: 22, max: 26, period: "hour") [6 ms]
+  Passed JobPilot.Tests.SalaryTests.Finds_pay(text: "$105,000 - $125,000 per year. On-site.", min: 105000, max: 125000, period: "year") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Finds_pay(text: "Evening shift. $16.50/hour.", min: 16.5, max: 16.5, period: "hour") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Finds_pay(text: "OTE $140k", min: 140000, max: 140000, period: "year") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Finds_pay(text: "$4,500 a month", min: 4500, max: 4500, period: "month") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Finds_pay(text: "Pay: $30 to $40 per hour", min: 30, max: 40, period: "hour") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Finds_pay(text: "$0.65 per mile, sign-on bonus", min: 0.65000000000000002, max: 0.65000000000000002, period: "mile") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Finds_pay(text: "Full-time, remote. $80k-$95k.", min: 80000, max: 95000, period: "year") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Ignores_money_that_is_not_pay(text: "No pay mentioned here.") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Ignores_money_that_is_not_pay(text: "Manage a $2M budget and report to the CMO.") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Ignores_money_that_is_not_pay(text: "A $5 billion company.") [< 1 ms]
+  Passed JobPilot.Tests.SalaryTests.Estimates_yearly_pay_from_hourly [2 ms]
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/runner/work/ml-projects/ml-projects/11-job-tracker/src/JobPilot.Web
+  Passed JobPilot.Tests.AnalyzerTests.Family_probabilities_are_ranked [43 ms]
+  Passed JobPilot.Tests.AnalyzerTests.Finds_the_family_and_the_occupation(title: "Software Developer", posting: "Build web applications in C# and JavaScript.", family: "15", occupation: "15-1252") [13 ms]
+  Passed JobPilot.Tests.AnalyzerTests.Finds_the_family_and_the_occupation(title: "Paralegal", posting: "Draft pleadings and organize discovery for a litig"···, family: "23", occupation: "23-2011") [3 ms]
+  Passed JobPilot.Tests.AnalyzerTests.Finds_the_family_and_the_occupation(title: "CDL-A Truck Driver", posting: "Drive regional routes and deliver freight. Class A"···, family: "53", occupation: "53-3032") [4 ms]
+  Passed JobPilot.Tests.AnalyzerTests.Finds_the_family_and_the_occupation(title: "Registered Nurse", posting: "Provide direct patient care on a med/surg unit. Ac"···, family: "29", occupation: "29-1141") [4 ms]
+  Passed JobPilot.Tests.AnalyzerTests.Compares_the_posting_with_a_resume [11 ms]
+  Passed JobPilot.Tests.AnalyzerTests.Empty_input_gives_an_empty_analysis [< 1 ms]
+  Passed JobPilot.Tests.AnalyzerTests.Reads_the_practical_details [5 ms]
+  Passed JobPilot.Tests.ApiTests.Serves_the_tracker_page [2 s]
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:02.40]   Finished:    JobPilot.Tests
+  Passed JobPilot.Tests.ApiTests.Empty_request_is_rejected [18 ms]
+  Passed JobPilot.Tests.ApiTests.Analyze_endpoint_returns_the_analysis_as_json [17 ms]
+
+Test Run Successful.
+Total tests: 50
+     Passed: 50
+ Total time: 2.6965 Seconds

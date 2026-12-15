@@ -1,0 +1,72 @@
+[
+  {
+    "frame": 0,
+    "caption": "A new user: nothing saved yet, no sign-up",
+    "hold": 5
+  },
+  {
+    "frame": 1,
+    "caption": "Three example jobs, each analyzed by the ML.NET model",
+    "hold": 6
+  },
+  {
+    "frame": 2,
+    "caption": "Add a job: type the title\u2026",
+    "hold": 1
+  },
+  {
+    "frame": 3,
+    "caption": "Add a job: type the title\u2026",
+    "hold": 1
+  },
+  {
+    "frame": 4,
+    "caption": "Add a job: type the title\u2026",
+    "hold": 1
+  },
+  {
+    "frame": 5,
+    "caption": "\u2026and paste the posting",
+    "hold": 4
+  },
+  {
+    "frame": 6,
+    "caption": "ML.NET finds the job family; O*NET gives the exact occupation",
+    "hold": 9
+  },
+  {
+    "frame": 7,
+    "caption": "Pay, work mode, job type, experience and skills, read from the text",
+    "hold": 7
+  },
+  {
+    "frame": 8,
+    "caption": "Saved to the board, in this browser only",
+    "hold": 4
+  },
+  {
+    "frame": 9,
+    "caption": "Paste a resume once\u2026",
+    "hold": 4
+  },
+  {
+    "frame": 10,
+    "caption": "\u2026and every job shows how well it matches, plus skills to add next",
+    "hold": 8
+  },
+  {
+    "frame": 11,
+    "caption": "Drag a card when you apply: the stats update",
+    "hold": 6
+  },
+  {
+    "frame": 12,
+    "caption": "An offer! The nurse application shows 'Follow up' after 7 quiet days",
+    "hold": 8
+  },
+  {
+    "frame": 13,
+    "caption": "Open any job to see its full analysis again",
+    "hold": 6
+  }
+]

@@ -1,0 +1,816 @@
+{
+  "data": {
+    "rows": 70988,
+    "train": 56789,
+    "test": 14199,
+    "families": 22,
+    "occupations": 997,
+    "postings": 47
+  },
+  "train_seconds": 128.9,
+  "ms_per_posting": 2.67,
+  "held_out": {
+    "title": {
+      "rows": 10242,
+      "accuracy": 0.8199,
+      "top3": 0.9528
+    },
+    "task": {
+      "rows": 3957,
+      "accuracy": 0.6189,
+      "top3": 0.8539
+    }
+  },
+  "postings_family": {
+    "by_title": 0.9787,
+    "by_posting": 0.7872,
+    "both": 0.9787
+  },
+  "postings_analyzer": {
+    "family": 46,
+    "occupation": 41,
+    "pay_found": 18,
+    "with_pay": 18,
+    "total": 47
+  },
+  "postings": [
+    {
+      "title": "Operations Manager",
+      "expected_family": "11",
+      "expected_occupation": "11-1021",
+      "family": "11",
+      "confidence": 0.966,
+      "occupation": "11-1021.00",
+      "occupation_title": "General and Operations Managers",
+      "preparation": "4",
+      "salary": "$105,000 - $125,000 per year",
+      "work_mode": "On-site",
+      "skills": [
+        "Budgeting",
+        "People management"
+      ]
+    },
+    {
+      "title": "Marketing Director",
+      "expected_family": "11",
+      "expected_occupation": "11-2021",
+      "family": "11",
+      "confidence": 0.734,
+      "occupation": "11-2021.00",
+      "occupation_title": "Marketing Managers",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": "Hybrid",
+      "skills": [
+        "B2B sales",
+        "Budgeting",
+        "People management",
+        "Marketing strategy"
+      ]
+    },
+    {
+      "title": "Financial Analyst",
+      "expected_family": "13",
+      "expected_occupation": "13-2051",
+      "family": "13",
+      "confidence": 0.722,
+      "occupation": "13-2051.00",
+      "occupation_title": "Financial and Investment Analysts",
+      "preparation": "4",
+      "salary": "$80k-$95k",
+      "work_mode": "Remote",
+      "skills": [
+        "SQL",
+        "Excel",
+        "Financial modeling"
+      ]
+    },
+    {
+      "title": "Human Resources Specialist",
+      "expected_family": "13",
+      "expected_occupation": "13-1071",
+      "family": "13",
+      "confidence": 0.378,
+      "occupation": "13-1071.00",
+      "occupation_title": "Human Resources Specialists",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Workday",
+        "Recruiting",
+        "Onboarding",
+        "SHRM certification"
+      ]
+    },
+    {
+      "title": "Staff Accountant",
+      "expected_family": "13",
+      "expected_occupation": "13-2011",
+      "family": "13",
+      "confidence": 0.678,
+      "occupation": "13-2011.00",
+      "occupation_title": "Accountants and Auditors",
+      "preparation": "4",
+      "salary": "$62,000-$70,000",
+      "work_mode": null,
+      "skills": [
+        "QuickBooks",
+        "NetSuite",
+        "Accounting",
+        "CPA"
+      ]
+    },
+    {
+      "title": "Senior Software Engineer",
+      "expected_family": "15",
+      "expected_occupation": "15-1252",
+      "family": "15",
+      "confidence": 0.866,
+      "occupation": "15-1252.00",
+      "occupation_title": "Software Developers",
+      "preparation": "4",
+      "salary": "$150,000 - $180,000",
+      "work_mode": "Remote",
+      "skills": [
+        "C#",
+        ".NET",
+        "Docker",
+        "Kubernetes",
+        "Azure",
+        "SQL Server",
+        "People management"
+      ]
+    },
+    {
+      "title": "Data Scientist",
+      "expected_family": "15",
+      "expected_occupation": "15-2051",
+      "family": "15",
+      "confidence": 0.811,
+      "occupation": "15-2051.00",
+      "occupation_title": "Data Scientists",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": "Hybrid",
+      "skills": [
+        "Python",
+        "SQL",
+        "pandas",
+        "scikit-learn",
+        "Machine learning",
+        "Statistics"
+      ]
+    },
+    {
+      "title": "IT Support Specialist",
+      "expected_family": "15",
+      "expected_occupation": "15-1232",
+      "family": "15",
+      "confidence": 0.766,
+      "occupation": "15-1232.00",
+      "occupation_title": "Computer User Support Specialists",
+      "preparation": "3",
+      "salary": "$22-$26/hour",
+      "work_mode": null,
+      "skills": [
+        "ServiceNow",
+        "Microsoft 365"
+      ]
+    },
+    {
+      "title": "Mechanical Engineer",
+      "expected_family": "17",
+      "expected_occupation": "17-2141",
+      "family": "17",
+      "confidence": 0.986,
+      "occupation": "17-2141.00",
+      "occupation_title": "Mechanical Engineers",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": "On-site",
+      "skills": [
+        "SolidWorks",
+        "FEA"
+      ]
+    },
+    {
+      "title": "Civil Engineer",
+      "expected_family": "17",
+      "expected_occupation": "17-2051",
+      "family": "17",
+      "confidence": 0.886,
+      "occupation": "17-2051.00",
+      "occupation_title": "Civil Engineers",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "AutoCAD",
+        "PE license"
+      ]
+    },
+    {
+      "title": "Research Chemist",
+      "expected_family": "19",
+      "expected_occupation": "19-2031",
+      "family": "19",
+      "confidence": 0.98,
+      "occupation": "19-2031.00",
+      "occupation_title": "Chemists",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": null,
+      "skills": []
+    },
+    {
+      "title": "Clinical Psychologist",
+      "expected_family": "19",
+      "expected_occupation": "19-3033",
+      "family": "19",
+      "confidence": 0.728,
+      "occupation": "19-3033.00",
+      "occupation_title": "Clinical and Counseling Psychologists",
+      "preparation": "5",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Counseling"
+      ]
+    },
+    {
+      "title": "Social Worker",
+      "expected_family": "21",
+      "expected_occupation": "21-1021",
+      "family": "21",
+      "confidence": 0.992,
+      "occupation": "21-1021.00",
+      "occupation_title": "Child, Family, and School Social Workers",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Clean driving record",
+        "Case management"
+      ]
+    },
+    {
+      "title": "Substance Abuse Counselor",
+      "expected_family": "21",
+      "expected_occupation": "21-1018",
+      "family": "21",
+      "confidence": 0.835,
+      "occupation": "21-1011.00",
+      "occupation_title": "Substance Abuse and Behavioral Disorder Counselors",
+      "preparation": "5",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Counseling"
+      ]
+    },
+    {
+      "title": "Paralegal",
+      "expected_family": "23",
+      "expected_occupation": "23-2011",
+      "family": "23",
+      "confidence": 0.967,
+      "occupation": "23-2011.00",
+      "occupation_title": "Paralegals and Legal Assistants",
+      "preparation": "3",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Legal research"
+      ]
+    },
+    {
+      "title": "Corporate Attorney",
+      "expected_family": "23",
+      "expected_occupation": "23-1011",
+      "family": "23",
+      "confidence": 0.838,
+      "occupation": "23-1011.00",
+      "occupation_title": "Lawyers",
+      "preparation": "5",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Contracts",
+        "Bar admission"
+      ]
+    },
+    {
+      "title": "High School Math Teacher",
+      "expected_family": "25",
+      "expected_occupation": "25-2031",
+      "family": "25",
+      "confidence": 0.951,
+      "occupation": "25-2031.00",
+      "occupation_title": "Secondary School Teachers, Except Special and Career/Technical Education",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Teaching",
+        "Teaching certification",
+        "Communication"
+      ]
+    },
+    {
+      "title": "Librarian",
+      "expected_family": "25",
+      "expected_occupation": "25-4022",
+      "family": "25",
+      "confidence": 0.95,
+      "occupation": "25-4022.00",
+      "occupation_title": "Librarians and Media Collections Specialists",
+      "preparation": "5",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Child care",
+        "Library science"
+      ]
+    },
+    {
+      "title": "Graphic Designer",
+      "expected_family": "27",
+      "expected_occupation": "27-1024",
+      "family": "27",
+      "confidence": 0.948,
+      "occupation": "27-1024.00",
+      "occupation_title": "Graphic Designers",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": "Remote",
+      "skills": [
+        "Social media",
+        "Adobe Photoshop",
+        "Adobe Illustrator",
+        "Adobe InDesign",
+        "Figma",
+        "Portfolio"
+      ]
+    },
+    {
+      "title": "Video Editor",
+      "expected_family": "27",
+      "expected_occupation": "27-4032",
+      "family": "27",
+      "confidence": 0.985,
+      "occupation": "27-4032.00",
+      "occupation_title": "Film and Video Editors",
+      "preparation": "4",
+      "salary": "$30-$40 per hour",
+      "work_mode": null,
+      "skills": [
+        "Social media",
+        "Adobe Premiere Pro",
+        "Adobe After Effects",
+        "Video editing"
+      ]
+    },
+    {
+      "title": "Registered Nurse - Medical/Surgical",
+      "expected_family": "29",
+      "expected_occupation": "29-1141",
+      "family": "29",
+      "confidence": 0.976,
+      "occupation": "29-1141.00",
+      "occupation_title": "Registered Nurses",
+      "preparation": "4",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Patient care",
+        "Medication administration",
+        "EHR/Epic",
+        "RN license",
+        "BLS/CPR"
+      ]
+    },
+    {
+      "title": "Pharmacist",
+      "expected_family": "29",
+      "expected_occupation": "29-1051",
+      "family": "29",
+      "confidence": 0.851,
+      "occupation": "29-1051.00",
+      "occupation_title": "Pharmacists",
+      "preparation": "5",
+      "salary": "$60/hour",
+      "work_mode": null,
+      "skills": [
+        "Patient care",
+        "Pharmacy"
+      ]
+    },
+    {
+      "title": "Radiologic Technologist",
+      "expected_family": "29",
+      "expected_occupation": "29-2034",
+      "family": "29",
+      "confidence": 0.944,
+      "occupation": "29-2034.00",
+      "occupation_title": "Radiologic Technologists and Technicians",
+      "preparation": "3",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Patient care",
+        "ARRT certification"
+      ]
+    },
+    {
+      "title": "Certified Nursing Assistant",
+      "expected_family": "31",
+      "expected_occupation": "31-1131",
+      "family": "31",
+      "confidence": 0.695,
+      "occupation": "31-1131.00",
+      "occupation_title": "Nursing Assistants",
+      "preparation": "3",
+      "salary": "$18-$21/hour",
+      "work_mode": null,
+      "skills": [
+        "Vital signs",
+        "BLS/CPR",
+        "CNA certification"
+      ]
+    },
+    {
+      "title": "Medical Assistant",
+      "expected_family": "31",
+      "expected_occupation": "31-9092",
+      "family": "31",
+      "confidence": 0.921,
+      "occupation": "31-9092.00",
+      "occupation_title": "Medical Assistants",
+      "preparation": "3",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Patient care",
+        "Vital signs",
+        "Medication administration",
+        "EHR/Epic",
+        "CMA certification"
+      ]
+    },
+    {
+      "title": "Security Officer",
+      "expected_family": "33",
+      "expected_occupation": "33-9032",
+      "family": "33",
+      "confidence": 0.963,
+      "occupation": "33-9032.00",
+      "occupation_title": "Security Guards",
+      "preparation": "2",
+      "salary": "$19/hour",
+      "work_mode": null,
+      "skills": [
+        "Security monitoring",
+        "Guard card"
+      ]
+    },
+    {
+      "title": "Firefighter/EMT",
+      "expected_family": "33",
+      "expected_occupation": "33-2011",
+      "family": "33",
+      "confidence": 0.865,
+      "occupation": "33-2011.00",
+      "occupation_title": "Firefighters",
+      "preparation": "2",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "EMT certification"
+      ]
+    },
+    {
+      "title": "Line Cook",
+      "expected_family": "35",
+      "expected_occupation": "35-2014",
+      "family": "35",
+      "confidence": 0.999,
+      "occupation": "35-2015.00",
+      "occupation_title": "Cooks, Short Order",
+      "preparation": "2",
+      "salary": "$17-$20 per hour",
+      "work_mode": null,
+      "skills": [
+        "Food safety",
+        "Cooking"
+      ]
+    },
+    {
+      "title": "Barista",
+      "expected_family": "35",
+      "expected_occupation": "35-3023",
+      "family": "35",
+      "confidence": 0.857,
+      "occupation": "35-3023.00",
+      "occupation_title": "Fast Food and Counter Workers",
+      "preparation": "2",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Espresso"
+      ]
+    },
+    {
+      "title": "Janitor",
+      "expected_family": "37",
+      "expected_occupation": "37-2011",
+      "family": "37",
+      "confidence": 0.749,
+      "occupation": "37-2011.00",
+      "occupation_title": "Janitors and Cleaners, Except Maids and Housekeeping Cleaners",
+      "preparation": "3",
+      "salary": "$16.50/hour",
+      "work_mode": null,
+      "skills": [
+        "Cleaning"
+      ]
+    },
+    {
+      "title": "Landscaping Crew Member",
+      "expected_family": "37",
+      "expected_occupation": "37-3011",
+      "family": "37",
+      "confidence": 0.712,
+      "occupation": "37-1012.00",
+      "occupation_title": "First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",
+      "preparation": "3",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Carpentry",
+        "Heavy lifting",
+        "Landscaping"
+      ]
+    },
+    {
+      "title": "Hair Stylist",
+      "expected_family": "39",
+      "expected_occupation": "39-5012",
+      "family": "39",
+      "confidence": 0.83,
+      "occupation": "39-5011.00",
+      "occupation_title": "Barbers",
+      "preparation": "3",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Cosmetology license",
+        "Hair cutting and color"
+      ]
+    },
+    {
+      "title": "Personal Trainer",
+      "expected_family": "39",
+      "expected_occupation": "39-9031",
+      "family": "39",
+      "confidence": 0.419,
+      "occupation": "39-9031.00",
+      "occupation_title": "Exercise Trainers and Group Fitness Instructors",
+      "preparation": "3",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Fitness coaching",
+        "NASM/ACE certification"
+      ]
+    },
+    {
+      "title": "Retail Sales Associate",
+      "expected_family": "41",
+      "expected_occupation": "41-2031",
+      "family": "41",
+      "confidence": 0.725,
+      "occupation": "41-2031.00",
+      "occupation_title": "Retail Salespersons",
+      "preparation": "2",
+      "salary": "$15/hour",
+      "work_mode": null,
+      "skills": [
+        "Point of sale",
+        "Cleaning"
+      ]
+    },
+    {
+      "title": "Account Executive",
+      "expected_family": "41",
+      "expected_occupation": "41-3091",
+      "family": "11",
+      "confidence": 0.545,
+      "occupation": "11-2011.00",
+      "occupation_title": "Advertising and Promotions Managers",
+      "preparation": "4",
+      "salary": "$140k",
+      "work_mode": null,
+      "skills": [
+        "Salesforce",
+        "B2B sales"
+      ]
+    },
+    {
+      "title": "Customer Service Representative",
+      "expected_family": "43",
+      "expected_occupation": "43-4051",
+      "family": "43",
+      "confidence": 0.575,
+      "occupation": "43-4051.00",
+      "occupation_title": "Customer Service Representatives",
+      "preparation": "2",
+      "salary": "$17/hour",
+      "work_mode": "Remote",
+      "skills": [
+        "Customer service",
+        "Zendesk",
+        "Data entry"
+      ]
+    },
+    {
+      "title": "Administrative Assistant",
+      "expected_family": "43",
+      "expected_occupation": "43-6014|43-6011",
+      "family": "43",
+      "confidence": 0.948,
+      "occupation": "43-6011.00",
+      "occupation_title": "Executive Secretaries and Executive Administrative Assistants",
+      "preparation": "3",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Excel",
+        "Microsoft 365",
+        "Scheduling",
+        "People management"
+      ]
+    },
+    {
+      "title": "Farmworker",
+      "expected_family": "45",
+      "expected_occupation": "45-2092",
+      "family": "45",
+      "confidence": 0.948,
+      "occupation": "45-2092.00",
+      "occupation_title": "Farmworkers and Laborers, Crop, Nursery, and Greenhouse",
+      "preparation": "2",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Tractors and farm equipment"
+      ]
+    },
+    {
+      "title": "Fishing Deckhand",
+      "expected_family": "45",
+      "expected_occupation": "45-3031",
+      "family": "45",
+      "confidence": 0.703,
+      "occupation": "45-3031.00",
+      "occupation_title": "Fishing and Hunting Workers",
+      "preparation": "2",
+      "salary": null,
+      "work_mode": null,
+      "skills": []
+    },
+    {
+      "title": "Electrician",
+      "expected_family": "47",
+      "expected_occupation": "47-2111",
+      "family": "47",
+      "confidence": 0.867,
+      "occupation": "47-2111.00",
+      "occupation_title": "Electricians",
+      "preparation": "3",
+      "salary": "$38/hour",
+      "work_mode": null,
+      "skills": [
+        "Blueprint reading",
+        "National Electrical Code",
+        "Journeyman license"
+      ]
+    },
+    {
+      "title": "Carpenter",
+      "expected_family": "47",
+      "expected_occupation": "47-2031",
+      "family": "47",
+      "confidence": 0.839,
+      "occupation": "47-2031.00",
+      "occupation_title": "Carpenters",
+      "preparation": "2",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Carpentry",
+        "Power tools"
+      ]
+    },
+    {
+      "title": "Automotive Technician",
+      "expected_family": "49",
+      "expected_occupation": "49-3023",
+      "family": "49",
+      "confidence": 0.517,
+      "occupation": "49-3023.00",
+      "occupation_title": "Automotive Service Technicians and Mechanics",
+      "preparation": "3",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "ASE certification",
+        "Auto repair",
+        "Power tools"
+      ]
+    },
+    {
+      "title": "HVAC Technician",
+      "expected_family": "49",
+      "expected_occupation": "49-9021",
+      "family": "49",
+      "confidence": 0.869,
+      "occupation": "49-9021.00",
+      "occupation_title": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+      "preparation": "3",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "HVAC",
+        "EPA 608"
+      ]
+    },
+    {
+      "title": "CNC Machinist",
+      "expected_family": "51",
+      "expected_occupation": "51-4041|51-9161",
+      "family": "51",
+      "confidence": 0.793,
+      "occupation": "51-4041.00",
+      "occupation_title": "Machinists",
+      "preparation": "3",
+      "salary": "$26/hour",
+      "work_mode": null,
+      "skills": [
+        "Blueprint reading",
+        "CNC",
+        "Precision measuring"
+      ]
+    },
+    {
+      "title": "Welder",
+      "expected_family": "51",
+      "expected_occupation": "51-4121",
+      "family": "51",
+      "confidence": 0.855,
+      "occupation": "51-4121.00",
+      "occupation_title": "Welders, Cutters, Solderers, and Brazers",
+      "preparation": "2",
+      "salary": null,
+      "work_mode": null,
+      "skills": [
+        "Blueprint reading",
+        "Welding",
+        "AWS welding certification"
+      ]
+    },
+    {
+      "title": "CDL-A Truck Driver",
+      "expected_family": "53",
+      "expected_occupation": "53-3032",
+      "family": "53",
+      "confidence": 0.785,
+      "occupation": "53-3032.00",
+      "occupation_title": "Heavy and Tractor-Trailer Truck Drivers",
+      "preparation": "2",
+      "salary": "$0.65 per mile",
+      "work_mode": null,
+      "skills": [
+        "CDL",
+        "Clean driving record"
+      ]
+    },
+    {
+      "title": "Warehouse Associate",
+      "expected_family": "53",
+      "expected_occupation": "53-7062",
+      "family": "53",
+      "confidence": 0.816,
+      "occupation": "53-7121.00",
+      "occupation_title": "Tank Car, Truck, and Ship Loaders",
+      "preparation": "2",
+      "salary": "$18/hour",
+      "work_mode": null,
+      "skills": [
+        "Forklift",
+        "Pick and pack",
+        "Heavy lifting"
+      ]
+    }
+  ]
+}
