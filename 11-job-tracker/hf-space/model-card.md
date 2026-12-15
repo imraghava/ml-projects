@@ -48,9 +48,19 @@ O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Adm
 used under the CC BY 4.0 license. Raghava Mahankali has modified all or some of this information.
 USDOL/ETA has not approved, endorsed, or tested these modifications. O*NET® is a trademark of USDOL/ETA.
 
-## Results and limitations
+## Results
 
-See `RESULTS.md` for held-out accuracy and every hand-written test posting. Titles carry most of the
+| Test | Items | Right family | Right family in top 3 |
+|---|---:|---:|---:|
+| Held-out O*NET job titles | 10,242 | 82.0% | 95.3% |
+| Held-out O*NET task statements | 3,957 | 61.9% | 85.3% |
+| Hand-written job postings (title 70% + text 30%) | 47 | 97.9% | |
+
+On the postings, the title alone scores 97.9% and the posting text alone 78.7%. See `RESULTS.md` for every posting.
+
+## Limitations
+
+Ambiguous titles: "Account Executive" in SaaS sales is read as advertising, because O*NET lists that title there. Titles carry most of the
 signal; a vague title ("Associate") with little posting text is the hardest case. U.S. occupations and
 English only.
 
