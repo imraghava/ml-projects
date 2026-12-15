@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/JobPilot.Core/JobPilot.Core.csproj" />
+    <Project Path="src/JobPilot.Scorer/JobPilot.Scorer.csproj" />
+    <Project Path="src/JobPilot.Trainer/JobPilot.Trainer.csproj" />
+    <Project Path="src/JobPilot.Web/JobPilot.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JobPilot.Tests/JobPilot.Tests.csproj" />
+  </Folder>
+</Solution>

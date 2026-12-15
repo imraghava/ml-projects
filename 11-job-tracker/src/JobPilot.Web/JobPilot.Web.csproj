@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../JobPilot.Core/JobPilot.Core.csproj" />
+  </ItemGroup>
+</Project>

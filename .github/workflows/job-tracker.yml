@@ -1,9 +1,15 @@
 name: JobPilot job tracker (project 11)
 
+# Builds the C# solution, trains and evaluates the ML.NET job family model, runs the tests,
+# starts the app and records the demo, then tests the Python host against the C# results
+# and deploys the Space and the model to Hugging Face.
+
 on:
   push:
     branches: [main]
     paths: ["11-job-tracker/**", ".github/workflows/job-tracker.yml"]
+  pull_request:
+    paths: ["11-job-tracker/**"]
   workflow_dispatch:
 
 permissions:
@@ -16,13 +22,18 @@ concurrency:
 jobs:
   build-train-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     defaults:
       run:
         shell: bash
         working-directory: 11-job-tracker
     steps:
       - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -32,6 +43,61 @@ jobs:
           mkdir -p ci-logs
           if [ ! -f data/training.csv ]; then python data/prepare_data.py 2>&1 | tee ci-logs/data.log; fi
 
+      - name: Build
+        run: dotnet build JobPilot.slnx -c Release 2>&1 | tee ci-logs/build.log
+
+      - name: Train and evaluate the ML.NET model
+        run: dotnet run -c Release --no-build --project src/JobPilot.Trainer 2>&1 | tee ci-logs/train.log
+
+      - name: Test
+        run: dotnet test JobPilot.slnx -c Release --no-build --logger "console;verbosity=normal" 2>&1 | tee ci-logs/test.log
+
+      - name: Start the app
+        run: |
+          nohup dotnet run -c Release --no-build --project src/JobPilot.Web --urls http://127.0.0.1:5000 > ci-logs/app.log 2>&1 &
+          for i in $(seq 120); do curl -sf http://127.0.0.1:5000/health && exit 0; sleep 2; done
+          echo "app did not start"; cat ci-logs/app.log; exit 1
+
+      - name: Try the API
+        run: |
+          curl -s -X POST http://127.0.0.1:5000/api/analyze -H "content-type: application/json" \
+            -d '{"title":"Certified Nursing Assistant","posting":"Help residents with bathing and meals, take vital signs. CNA certification and CPR required. $18-$21/hour, day shift."}' \
+            | tee ci-logs/api.log; echo
+
+      - name: Record the demo
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          python demo/capture_frames.py 2>&1 | tee ci-logs/demo.log
+
+      - name: Build the scorer and the Hugging Face folder
+        run: |
+          dotnet publish src/JobPilot.Scorer -c Release -r linux-x64 --self-contained -o hf-space/scorer 2>&1 | tee ci-logs/publish.log
+          mkdir -p hf-space/scorer/data hf-space/scorer/models
+          cp data/training.csv data/occupations.csv data/families.csv data/job_zones.csv data/skills.csv hf-space/scorer/data/
+          cp models/job-family.zip hf-space/scorer/models/
+          rm -rf hf-space/wwwroot && cp -r src/JobPilot.Web/wwwroot hf-space/wwwroot
+
+      - name: Test the Python host, including exact parity with the C# app
+        run: |
+          pip install -q pytest httpx gradio==6.33.0
+          cd hf-space
+          JOBPILOT_SCORER=scorer/JobPilot.Scorer JOBPILOT_WWW=wwwroot JOBPILOT_PARITY=../models/parity_reference.json \
+            python -m pytest -q -p no:warnings tests 2>&1 | tee ../ci-logs/space-tests.log
+
+      - name: Prepare the Hugging Face model folder
+        run: |
+          mkdir -p hf-model
+          cp models/job-family.zip reports/metrics.json reports/RESULTS.md hf-model/
+          cp hf-space/model-card.md hf-model/README.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: huggingface
+          path: |
+            11-job-tracker/hf-space
+            11-job-tracker/hf-model
+
       - name: Publish results to the ci/job-tracker branch
         if: always()
         env:
@@ -39,8 +105,32 @@ jobs:
         run: |
           out=$(mktemp -d)
           cp -r ci-logs "$out/" 2>/dev/null || true
-          mkdir -p "$out/data" && cp data/*.csv "$out/data/" 2>/dev/null || true
+          cp -r reports "$out/" 2>/dev/null || true
+          mkdir -p "$out/data" "$out/demo" && cp data/*.csv "$out/data/" 2>/dev/null || true
+          cp -r demo/frames "$out/demo/" 2>/dev/null || true
           echo "${GITHUB_SHA}" > "$out/SOURCE_COMMIT"
           cd "$out" && git init -q -b ci/job-tracker && git add -A
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "CI outputs for ${GITHUB_SHA}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/job-tracker
+
+  deploy-huggingface:
+    needs: build-train-test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: huggingface
+          path: hf
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Publish the Space and the model
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          python hf/hf-space/deploy.py hf/hf-space hf/hf-model

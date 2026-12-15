@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobPilot · job application tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🧭</span>
+      <div>
+        <h1>JobPilot</h1>
+        <p>Your job search, organized, with an ML.NET assistant</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="resume-btn" class="ghost">📄 My resume</button>
+      <button id="export-btn" class="ghost">⬇ Export</button>
+      <label class="ghost file">⬆ Import<input id="import-file" type="file" accept="application/json"></label>
+      <button id="add-btn" class="primary">+ Add job</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Your progress"></section>
+  <section class="insight" id="insight" hidden></section>
+
+  <main class="board" id="board" aria-label="Applications by stage"></main>
+
+  <section class="empty" id="empty" hidden>
+    <h2>Track every application in one place</h2>
+    <p>Paste a job posting and JobPilot's ML.NET model tells you the job family, the matching official occupation,
+      the pay, the skills it asks for, and how well your resume matches.</p>
+    <div class="empty-actions">
+      <button id="empty-add" class="primary">+ Add your first job</button>
+      <button id="examples-btn" class="ghost">Try 3 example jobs</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>🔒 Your jobs and resume are saved only in this browser. Postings are sent to the server for analysis and are never stored.
+      Use <b>Export</b> to keep a backup.</p>
+    <p>Occupation data: O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> license.
+      · <a href="https://github.com/imraghava/ml-projects/tree/main/11-job-tracker" target="_blank" rel="noopener">Source code</a></p>
+  </footer>
+
+  <dialog id="job-dialog">
+    <form method="dialog" id="job-form" class="sheet">
+      <header class="sheet-head">
+        <h2 id="job-dialog-title">Add a job</h2>
+        <button type="button" class="icon" data-close aria-label="Close">✕</button>
+      </header>
+      <div class="sheet-body">
+        <div class="cols">
+          <div class="fields">
+            <label>Job title <input name="title" required placeholder="e.g. Registered Nurse"></label>
+            <label>Company <input name="company" placeholder="e.g. City Hospital"></label>
+            <div class="row2">
+              <label>Stage
+                <select name="status">
+                  <option>Saved</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Rejected</option>
+                </select>
+              </label>
+              <label>Applied on <input name="appliedOn" type="date"></label>
+            </div>
+            <div class="row2">
+              <label>Location <input name="location" placeholder="City, or Remote"></label>
+              <label>Pay <input name="salaryText" placeholder="Filled in by Analyze"></label>
+            </div>
+            <label>Link to the posting <input name="url" type="url" placeholder="https://"></label>
+            <label>Job posting text <textarea name="posting" rows="8" placeholder="Paste the full job description here, then press Analyze."></textarea></label>
+            <label>Notes <textarea name="notes" rows="3" placeholder="Recruiter name, interview dates, questions to ask…"></textarea></label>
+          </div>
+          <aside class="analysis">
+            <button type="button" id="analyze-btn" class="primary wide">✨ Analyze with ML.NET</button>
+            <div id="analysis-panel" class="analysis-panel">
+              <p class="muted">Paste the posting and press <b>Analyze</b>. The ML.NET model reads the title and text and fills in what it finds.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+      <footer class="sheet-foot">
+        <button type="button" id="delete-btn" class="danger" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="ghost" data-close>Cancel</button>
+        <button type="submit" class="primary">Save job</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="resume-dialog">
+    <form method="dialog" id="resume-form" class="sheet narrow">
+      <header class="sheet-head">
+        <h2>My resume</h2>
+        <button type="button" class="icon" data-close aria-label="Close">✕</button>
+      </header>
+      <div class="sheet-body">
+        <p class="muted">Paste your resume as plain text. JobPilot compares its skills with each posting and shows what's missing.
+          It stays in this browser.</p>
+        <textarea name="resume" rows="14" placeholder="Paste your resume here"></textarea>
+      </div>
+      <footer class="sheet-foot">
+        <span class="spacer"></span>
+        <button type="button" class="ghost" data-close>Cancel</button>
+        <button type="submit" class="primary">Save and update matches</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
