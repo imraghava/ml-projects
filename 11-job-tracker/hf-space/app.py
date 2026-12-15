@@ -68,7 +68,9 @@ with gr.Blocks(title="JobPilot quick analyzer") as demo:
     out = gr.Code(language="json", label="Analysis")
     gr.Button("Analyze with ML.NET", variant="primary").click(quick, [t, p], out)
 
-app = gr.mount_gradio_app(app, demo, path="/gradio")
+# ssr_mode=False: on Spaces, Gradio's server-side rendering would start its own Node server on port 7860,
+# the port this app's uvicorn server needs.
+app = gr.mount_gradio_app(app, demo, path="/gradio", ssr_mode=False)
 app.mount("/", StaticFiles(directory=WWW, html=True), name="tracker")
 
 if __name__ == "__main__":
