@@ -1,0 +1,387 @@
+{
+  "tournaments": {
+    "0": [
+      {
+        "id": "grudger",
+        "name": "Grudger",
+        "emoji": "🧊",
+        "points": 2.555888888888889
+      },
+      {
+        "id": "tft",
+        "name": "Tit for Tat",
+        "emoji": "🪞",
+        "points": 2.4679444444444445
+      },
+      {
+        "id": "tf2t",
+        "name": "Tit for Two Tats",
+        "emoji": "🐢",
+        "points": 2.4269999999999996
+      },
+      {
+        "id": "gtft",
+        "name": "Generous Tit for Tat",
+        "emoji": "🤝",
+        "points": 2.3682777777777777
+      },
+      {
+        "id": "pavlov",
+        "name": "Win-Stay, Lose-Shift",
+        "emoji": "🔁",
+        "points": 2.359166666666667
+      },
+      {
+        "id": "allc",
+        "name": "Always Trust",
+        "emoji": "😇",
+        "points": 2.1758333333333333
+      },
+      {
+        "id": "alld",
+        "name": "Always Betray",
+        "emoji": "😈",
+        "points": 2.0553333333333335
+      },
+      {
+        "id": "ai",
+        "name": "AI (Q-learning)",
+        "emoji": "🤖",
+        "points": 2.044888888888889
+      },
+      {
+        "id": "random",
+        "name": "Coin Flip",
+        "emoji": "🎲",
+        "points": 2.0258611111111113
+      }
+    ],
+    "0.05": [
+      {
+        "id": "alld",
+        "name": "Always Betray",
+        "emoji": "😈",
+        "points": 2.1578611111111115
+      },
+      {
+        "id": "ai",
+        "name": "AI (Q-learning)",
+        "emoji": "🤖",
+        "points": 2.155777777777778
+      },
+      {
+        "id": "grudger",
+        "name": "Grudger",
+        "emoji": "🧊",
+        "points": 2.143555555555556
+      },
+      {
+        "id": "tft",
+        "name": "Tit for Tat",
+        "emoji": "🪞",
+        "points": 2.1119722222222226
+      },
+      {
+        "id": "tf2t",
+        "name": "Tit for Two Tats",
+        "emoji": "🐢",
+        "points": 2.0907222222222224
+      },
+      {
+        "id": "pavlov",
+        "name": "Win-Stay, Lose-Shift",
+        "emoji": "🔁",
+        "points": 2.0901944444444442
+      },
+      {
+        "id": "random",
+        "name": "Coin Flip",
+        "emoji": "🎲",
+        "points": 2.0652222222222227
+      },
+      {
+        "id": "gtft",
+        "name": "Generous Tit for Tat",
+        "emoji": "🤝",
+        "points": 2.0500555555555553
+      },
+      {
+        "id": "allc",
+        "name": "Always Trust",
+        "emoji": "😇",
+        "points": 1.7409444444444442
+      }
+    ]
+  },
+  "evolution": {
+    "0": [
+      {
+        "name": "Grudger",
+        "share": 0.2312050841167426
+      },
+      {
+        "name": "Tit for Tat",
+        "share": 0.18928185752122864
+      },
+      {
+        "name": "Tit for Two Tats",
+        "share": 0.17225477071048037
+      },
+      {
+        "name": "Generous Tit for Tat",
+        "share": 0.1536834832978281
+      },
+      {
+        "name": "Win-Stay, Lose-Shift",
+        "share": 0.1522252197519125
+      },
+      {
+        "name": "Always Trust",
+        "share": 0.10134958460180782
+      },
+      {
+        "name": "Coin Flip",
+        "share": 1.9891755106403887e-25
+      },
+      {
+        "name": "AI (Q-learning)",
+        "share": 5.187375063449692e-39
+      },
+      {
+        "name": "Always Betray",
+        "share": 2.4756772799821206e-39
+      }
+    ],
+    "0.05": [
+      {
+        "name": "Generous Tit for Tat",
+        "share": 0.7404179010711612
+      },
+      {
+        "name": "Tit for Two Tats",
+        "share": 0.208862037583379
+      },
+      {
+        "name": "Tit for Tat",
+        "share": 0.04458945166580987
+      },
+      {
+        "name": "Coin Flip",
+        "share": 0.005768274693954467
+      },
+      {
+        "name": "Win-Stay, Lose-Shift",
+        "share": 0.00021093718148691265
+      },
+      {
+        "name": "Always Trust",
+        "share": 0.00015139780420841154
+      },
+      {
+        "name": "Grudger",
+        "share": 2.8122365488969687e-22
+      },
+      {
+        "name": "AI (Q-learning)",
+        "share": 1.1928640043713501e-23
+      },
+      {
+        "name": "Always Betray",
+        "share": 8.804941883188664e-24
+      }
+    ]
+  },
+  "perOpponent": [
+    {
+      "opponent": "Tit for Tat",
+      "emoji": "🪞",
+      "policy": {
+        "start": "C",
+        "CC": "C",
+        "CD": "C",
+        "DC": "D",
+        "DD": "C"
+      },
+      "seen": {
+        "start": true,
+        "CC": true,
+        "CD": true,
+        "DC": true,
+        "DD": true
+      },
+      "pointsPerRound": 3,
+      "firstCurve": 2.419,
+      "lastCurve": 2.9800000000000004,
+      "trusts": 4
+    },
+    {
+      "opponent": "Generous Tit for Tat",
+      "emoji": "🤝",
+      "policy": {
+        "start": "C",
+        "CC": "D",
+        "CD": "D",
+        "DC": "C",
+        "DD": "C"
+      },
+      "seen": {
+        "start": true,
+        "CC": true,
+        "CD": true,
+        "DC": true,
+        "DD": true
+      },
+      "pointsPerRound": 3.0159999999999996,
+      "firstCurve": 2.8353333333333337,
+      "lastCurve": 3.033333333333332,
+      "trusts": 3
+    },
+    {
+      "opponent": "Tit for Two Tats",
+      "emoji": "🐢",
+      "policy": {
+        "start": "D",
+        "CC": "D",
+        "CD": "D",
+        "DC": "C",
+        "DD": "C"
+      },
+      "seen": {
+        "start": true,
+        "CC": true,
+        "CD": true,
+        "DC": true,
+        "DD": true
+      },
+      "pointsPerRound": 4,
+      "firstCurve": 3.3686666666666656,
+      "lastCurve": 3.9589999999999996,
+      "trusts": 2
+    },
+    {
+      "opponent": "Win-Stay, Lose-Shift",
+      "emoji": "🔁",
+      "policy": {
+        "start": "C",
+        "CC": "D",
+        "CD": "D",
+        "DC": "D",
+        "DD": "D"
+      },
+      "seen": {
+        "start": true,
+        "CC": true,
+        "CD": true,
+        "DC": true,
+        "DD": true
+      },
+      "pointsPerRound": 3.0200000000000014,
+      "firstCurve": 2.818666666666668,
+      "lastCurve": 3.0213333333333314,
+      "trusts": 1
+    },
+    {
+      "opponent": "Grudger",
+      "emoji": "🧊",
+      "policy": {
+        "start": "C",
+        "CC": "C",
+        "CD": "D",
+        "DC": "D",
+        "DD": "D"
+      },
+      "seen": {
+        "start": true,
+        "CC": true,
+        "CD": true,
+        "DC": true,
+        "DD": true
+      },
+      "pointsPerRound": 3,
+      "firstCurve": 0.9546666666666666,
+      "lastCurve": 2.774666666666667,
+      "trusts": 2
+    },
+    {
+      "opponent": "Always Trust",
+      "emoji": "😇",
+      "policy": {
+        "start": "D",
+        "CC": "D",
+        "CD": "C",
+        "DC": "D",
+        "DD": "C"
+      },
+      "seen": {
+        "start": true,
+        "CC": true,
+        "CD": false,
+        "DC": true,
+        "DD": false
+      },
+      "pointsPerRound": 5,
+      "firstCurve": 4.42466666666667,
+      "lastCurve": 4.9686666666666675,
+      "trusts": 2
+    },
+    {
+      "opponent": "Always Betray",
+      "emoji": "😈",
+      "policy": {
+        "start": "D",
+        "CC": "C",
+        "CD": "D",
+        "DC": "C",
+        "DD": "D"
+      },
+      "seen": {
+        "start": true,
+        "CC": false,
+        "CD": true,
+        "DC": false,
+        "DD": true
+      },
+      "pointsPerRound": 1,
+      "firstCurve": 0.8336666666666664,
+      "lastCurve": 0.995,
+      "trusts": 2
+    },
+    {
+      "opponent": "Coin Flip",
+      "emoji": "🎲",
+      "policy": {
+        "start": "D",
+        "CC": "D",
+        "CD": "D",
+        "DC": "D",
+        "DD": "D"
+      },
+      "seen": {
+        "start": true,
+        "CC": true,
+        "CD": true,
+        "DC": true,
+        "DD": true
+      },
+      "pointsPerRound": 2.9780000000000006,
+      "firstCurve": 2.547333333333333,
+      "lastCurve": 2.958333333333334,
+      "trusts": 0
+    }
+  ],
+  "aiPolicy": {
+    "start": "D",
+    "CC": "D",
+    "CD": "D",
+    "DC": "D",
+    "DD": "D"
+  },
+  "detector": {
+    "correct": 0.5,
+    "tiedCorrect": 0.984375,
+    "games": 320
+  },
+  "sanity": {
+    "byIdWorks": "Tit for Tat"
+  }
+}

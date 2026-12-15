@@ -32,6 +32,7 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 | 09 | [Predictive keyboard](09-predictive-keyboard) 🤗 | From-scratch Kneser-Ney model on developer docs: 51.9% keystrokes saved on unseen documents; live typing demo on Hugging Face | ✅ Complete |
 | 10 | [Stranger Chat (C# + ML.NET)](10-stranger-chat) 🤗 | Real-time chat between two random people (ASP.NET Core SignalR); an ML.NET model blocks abuse and scams before delivery: 93.2% correct on held-out data, 0 of 50 friendly chat messages blocked; [live on Hugging Face](https://huggingface.co/spaces/imraghava/stranger-chat) | ✅ Complete |
 | 11 | [JobPilot job tracker (C# + ML.NET)](11-job-tracker) 🤗 | A free job application board for anyone; an ML.NET model trained on 71K U.S. Dept. of Labor O*NET rows classifies postings into 22 job families (46 of 47 right) and finds the exact occupation, pay, skills and resume match; [live on Hugging Face](https://huggingface.co/spaces/imraghava/job-tracker) | ✅ Complete |
+| 12 | [Trust Arena (TypeScript + AI)](12-trust-arena) 🤗 | Game theory you can play: the trust game vs 8 classic strategies, Axelrod's tournament, evolution over 200 generations, a Bayesian detector of your strategy and a Q-learning AI that learns when trust pays; [live on Hugging Face](https://huggingface.co/spaces/imraghava/trust-arena) | ✅ Complete |
 
 🤗 = also published on [Hugging Face](https://huggingface.co/imraghava).
 

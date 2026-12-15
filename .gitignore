@@ -42,3 +42,7 @@ demo/list.txt
 11-job-tracker/hf-space/wwwroot/
 11-job-tracker/hf-model/
 11-job-tracker/**/__pycache__/
+12-trust-arena/node_modules/
+12-trust-arena/dist/
+12-trust-arena/demo/frames/
+12-trust-arena/demo/composed/

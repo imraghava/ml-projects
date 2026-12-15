@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trust Arena · game theory you can play</title>
+  <meta name="description" content="Play the trust game against classic strategies and an AI that learns. Game theory in your browser.">
+</head>
+<body>
+  <header class="top">
+    <p class="kicker">Human behaviour, decoded</p>
+    <h1>Trust Arena</h1>
+    <p class="lede">Would you trust a stranger you'll meet again? Play the world's most famous game-theory game,
+      watch strategies compete and evolve, and see an AI learn when trust pays.</p>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="play" aria-selected="true">🎮 Play</button>
+      <button role="tab" data-tab="tournament">🏆 Tournament</button>
+      <button role="tab" data-tab="evolution">🧬 Evolution</button>
+      <button role="tab" data-tab="learn">🤖 AI learns</button>
+      <button role="tab" data-tab="about">📖 How it works</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="play" class="panel"></section>
+    <section id="tournament" class="panel" hidden></section>
+    <section id="evolution" class="panel" hidden></section>
+    <section id="learn" class="panel" hidden></section>
+    <section id="about" class="panel" hidden></section>
+  </main>
+
+  <footer class="foot">
+    Built with TypeScript · runs entirely in your browser ·
+    <a href="https://github.com/imraghava/ml-projects/tree/main/12-trust-arena" target="_blank" rel="noopener">source code</a>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+name: Trust Arena (project 12)
+
+# Type-checks, tests and builds the TypeScript app, re-runs the experiments,
+# and publishes the static site to a free Hugging Face Space.
+
+on:
+  push:
+    branches: [main]
+    paths: ["12-trust-arena/**", ".github/workflows/trust-arena.yml"]
+  pull_request:
+    paths: ["12-trust-arena/**"]
+  workflow_dispatch:
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 12-trust-arena
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: 12-trust-arena/package-lock.json
+      - run: npm ci
+      - name: Type-check, test and build
+        run: |
+          npm test
+          npm run build
+      - name: Re-run the experiments and check the README numbers still hold
+        run: |
+          npm run experiments > /dev/null
+          git diff --exit-code reports/ || (echo "::error::reports/ changed: re-run npm run experiments and commit"; exit 1)
+      - uses: actions/setup-python@v6
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          python-version: "3.12"
+      - name: Publish to Hugging Face
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          cp hf/space-README.md dist/README.md
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          repo = "imraghava/trust-arena"
+          api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)
+          api.upload_folder(folder_path="dist", repo_id=repo, repo_type="space",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
+          print(f"Published: https://huggingface.co/spaces/{repo}")
+          PY
