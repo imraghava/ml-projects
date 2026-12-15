@@ -86,16 +86,23 @@ function renderStats() {
   ];
   $("stats").replaceChildren(...items.map(([v, label, alert]) => el("div", { class: alert ? "stat alert" : "stat" }, el("b", { text: String(v) }), el("span", { text: label }))));
 
-  // Which missing skills would unlock the most of the jobs you're still pursuing?
+  // Which missing skills would unlock the most of the jobs you're still pursuing? A skill counts only
+  // when at least two open jobs ask for it; otherwise show the best match and what it still needs.
   const open = jobs.filter((j) => j.status !== "Rejected" && j.analysis?.match);
   const tally = {};
   for (const j of open) for (const s of j.analysis.match.missing) tally[s] = (tally[s] || 0) + 1;
-  const top = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const repeated = Object.entries(tally).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const insight = $("insight");
-  insight.hidden = top.length === 0;
-  if (top.length) {
+  insight.hidden = open.length === 0;
+  if (repeated.length) {
     insight.replaceChildren(el("b", { text: "💡 Skills to add next:" }),
-      top.map(([s, n], i) => `${i ? " · " : ""}${s} (asked by ${n} of your ${open.length} open jobs)`).join(""));
+      repeated.map(([s, n], i) => `${i ? " · " : ""}${s} (asked by ${n} of your ${open.length} open jobs)`).join(""));
+  } else if (open.length) {
+    const best = open.reduce((a, b) => (b.analysis.match.score > a.analysis.match.score ? b : a));
+    const m = best.analysis.match;
+    insight.replaceChildren(el("b", { text: "💡 Best match so far:" }),
+      `${best.title}${best.company ? " at " + best.company : ""} (${pct(m.score)} of its skills). `,
+      m.missing.length ? `To close the gap, add: ${m.missing.join(", ")}.` : "Your resume covers every skill it asks for.");
   }
 }
 

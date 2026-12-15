@@ -73,7 +73,9 @@ bool OccupationOk(ProbePosting p, JobAnalysis a) =>
 var familyOk = results.Count(r => r.Analysis.Family?.Code == r.Posting.Family);
 var occupationOk = results.Count(r => OccupationOk(r.Posting, r.Analysis));
 var salaryFound = results.Count(r => r.Analysis.Salary is not null);
-var withPay = probe.Count(p => p.Posting.Contains('$'));
+// Postings that state pay: a "$" amount that isn't a budget in millions or billions ("$2M budget").
+var payPattern = new System.Text.RegularExpressions.Regex(@"\$\s?\d[\d,.]*\s?[kK]?(?![\d.,]|\s?(?:[MmBb]\b|million|billion))");
+var withPay = probe.Count(p => payPattern.IsMatch(p.Posting));
 
 foreach (var p in probe.Take(5)) analyzer.Analyze(p.Title, p.Posting);   // warm-up
 clock.Restart();
