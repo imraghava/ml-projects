@@ -72,4 +72,11 @@ app = gr.mount_gradio_app(app, demo, path="/gradio")
 app.mount("/", StaticFiles(directory=WWW, html=True), name="tracker")
 
 if __name__ == "__main__":
+    # On ZeroGPU, an app that starts its own server (instead of demo.launch) must tell the ZeroGPU
+    # client first; without this the Space fails at startup with "address already in use".
+    if "spaces" in globals():
+        try:
+            spaces.zero.startup()
+        except Exception as exc:  # not running on ZeroGPU (e.g. locally): nothing to start
+            print(f"ZeroGPU startup skipped: {exc}")
     uvicorn.run(app, host=os.environ.get("HOST", "0.0.0.0"), port=int(os.environ.get("PORT", "7860")))
