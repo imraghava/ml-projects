@@ -19,8 +19,9 @@ PARITY = os.environ.get("JOBPILOT_PARITY")
 
 
 def test_serves_the_tracker_page():
-    r = client.get("/")
-    assert r.status_code == 200 and "JobPilot" in r.text
+    r = client.get("/tracker/")
+    assert r.status_code == 200 and "JobPilot" in r.text and "app.js" in r.text
+    assert client.get("/tracker/app.js").status_code == 200
 
 
 def test_analyze_endpoint_matches_the_csharp_contract():
@@ -36,8 +37,10 @@ def test_empty_request_is_rejected():
     assert client.post("/api/analyze", json={"title": " "}).status_code == 400
 
 
-def test_quick_analyzer_page_is_mounted():
-    assert client.get("/gradio/").status_code == 200
+def test_gradio_page_at_the_root_shows_the_tracker():
+    r = client.get("/")
+    assert r.status_code == 200
+    assert client.get("/health").json() == {"status": "ok"}   # API routes still win over Gradio
 
 
 @pytest.mark.skipif(not PARITY, reason="set JOBPILOT_PARITY to the C# reference results")

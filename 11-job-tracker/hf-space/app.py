@@ -1,8 +1,8 @@
 """JobPilot on Hugging Face: the same tracker page and the same ML.NET model as the C# app.
 
-  /              the tracker (wwwroot/, copied from src/JobPilot.Web/wwwroot at deploy time)
+  /              a Gradio page that shows the tracker full-size, plus a quick analyzer
+  /tracker/      the tracker itself (wwwroot/, copied from src/JobPilot.Web/wwwroot at deploy time)
   /api/analyze   POST {title, posting, resume} -> analysis, answered by the C# scorer
-  /gradio        a quick analyzer without the tracker
 """
 
 from __future__ import annotations
@@ -10,6 +10,11 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+
+try:  # import spaces first: on ZeroGPU it patches Gradio and must see the GPU function at import time
+    import spaces
+except ImportError:
+    spaces = None
 
 import gradio as gr
 import uvicorn
@@ -19,18 +24,19 @@ from pydantic import BaseModel
 
 from scorer_client import Scorer
 
-try:  # ZeroGPU Spaces must declare a GPU function. JobPilot needs no GPU: the model runs on CPU in milliseconds.
-    import spaces
-
-    @spaces.GPU(duration=5)
-    def _gpu_not_needed() -> bool:
-        return True
-except ImportError:
-    pass
-
 HERE = Path(__file__).resolve().parent
 WWW = Path(os.environ.get("JOBPILOT_WWW", HERE / "wwwroot"))
 MAX_LENGTH = 20_000
+
+
+def gpu_probe() -> str:
+    """JobPilot needs no GPU: the ML.NET model runs on CPU in milliseconds. ZeroGPU Spaces must still
+    declare a GPU function wired to a Gradio event, so this one sits behind a hidden button."""
+    return "ok"
+
+
+if spaces is not None:
+    gpu_probe = spaces.GPU(duration=5)(gpu_probe)
 
 scorer = Scorer()
 app = FastAPI(title="JobPilot", docs_url=None, redoc_url=None)
@@ -55,30 +61,33 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+app.mount("/tracker", StaticFiles(directory=WWW, html=True), name="tracker")
+
+
 def quick(title: str, posting: str) -> str:
     if not (title.strip() or posting.strip()):
         return "Type a job title or paste a posting."
     return json.dumps(scorer.analyze(title, posting), indent=2)
 
 
-with gr.Blocks(title="JobPilot quick analyzer") as demo:
-    gr.Markdown("# 🧭 JobPilot quick analyzer\nThe full tracker is at [the main page](../). This page shows the raw analysis.")
-    t = gr.Textbox(label="Job title")
-    p = gr.Textbox(label="Job posting", lines=8)
-    out = gr.Code(language="json", label="Analysis")
-    gr.Button("Analyze with ML.NET", variant="primary").click(quick, [t, p], out)
+TRACKER = ('<iframe src="/tracker/" title="JobPilot job tracker" '
+           'style="width:100%;height:1000px;border:0;border-radius:12px;background:#f5f6fa"></iframe>'
+           '<p style="font-size:13px;margin:6px 2px">Prefer a full page? Open '
+           '<a href="/tracker/" target="_blank">the tracker in its own tab</a>.</p>')
 
-# ssr_mode=False: on Spaces, Gradio's server-side rendering would start its own Node server on port 7860,
-# the port this app's uvicorn server needs.
-app = gr.mount_gradio_app(app, demo, path="/gradio", ssr_mode=False)
-app.mount("/", StaticFiles(directory=WWW, html=True), name="tracker")
+with gr.Blocks(title="JobPilot job tracker") as demo:
+    gr.HTML(TRACKER)
+    with gr.Accordion("Quick analyzer: see the raw ML.NET result", open=False):
+        t = gr.Textbox(label="Job title")
+        p = gr.Textbox(label="Job posting", lines=6)
+        out = gr.Code(language="json", label="Analysis")
+        gr.Button("Analyze with ML.NET", variant="primary").click(quick, [t, p], out)
+    probe = gr.Button(visible=False)
+    probe.click(gpu_probe, outputs=gr.Textbox(visible=False))
+
+# Gradio is the main app at "/" (what ZeroGPU expects); the API and tracker routes above are matched first.
+# ssr_mode=False: Gradio's server-side rendering would start its own Node server on port 7860.
+app = gr.mount_gradio_app(app, demo, path="/", ssr_mode=False)
 
 if __name__ == "__main__":
-    # On ZeroGPU, an app that starts its own server (instead of demo.launch) must tell the ZeroGPU
-    # client first; without this the Space fails at startup with "address already in use".
-    if "spaces" in globals():
-        try:
-            spaces.zero.startup()
-        except Exception as exc:  # not running on ZeroGPU (e.g. locally): nothing to start
-            print(f"ZeroGPU startup skipped: {exc}")
     uvicorn.run(app, host=os.environ.get("HOST", "0.0.0.0"), port=int(os.environ.get("PORT", "7860")))

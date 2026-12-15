@@ -60,7 +60,8 @@ function needsFollowUp(job) {
 
 // ---------- the API ----------
 async function analyze(title, posting) {
-  const response = await fetch("api/analyze", {
+  // An absolute path: the page is served at "/" by ASP.NET Core and at "/tracker/" on Hugging Face.
+  const response = await fetch("/api/analyze", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ title, posting, resume: state.resume || "" }),
