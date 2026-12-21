@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Salary Negotiation Simulator</title>
+  <meta name="description" content="Practise asking for a raise or a better offer against an AI boss with a hidden walk-away number. A Bayesian coach, written in Python, reads the boss as you go." />
+  <meta name="theme-color" content="#0f3d3a" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Negotiate" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">💼</span>
+      <div>
+        <h1>Salary Negotiation Simulator</h1>
+        <p class="tag">Ask for more against an AI boss with a hidden limit. A Bayesian coach reads the boss as you go.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="play" role="tab">🤝 Negotiate</button>
+      <button class="tab" data-tab="lab" role="tab">🧪 Strategy lab</button>
+      <button class="tab" data-tab="how" role="tab">❓ How it works</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p><b>Starting Python in your browser…</b></p>
+      <p class="muted" id="loading-detail">The first visit downloads about 13 MB. After that it works offline.</p>
+    </div>
+
+    <section id="tab-play" class="panel-tab" hidden>
+      <div class="scenarios" id="scenarios"></div>
+
+      <div class="grid">
+        <div class="card chat-card">
+          <div class="chat-head">
+            <div>
+              <div class="who" id="boss-name"></div>
+              <div class="muted small" id="scenario-line"></div>
+            </div>
+            <div class="round" id="round"></div>
+          </div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+
+          <div class="controls" id="controls">
+            <label class="ask-label" for="ask-range">Your ask</label>
+            <div class="ask-row">
+              <input type="range" id="ask-range" />
+              <input type="text" id="ask-input" inputmode="numeric" aria-label="Your ask in dollars" />
+            </div>
+            <div class="preview" id="preview"></div>
+            <div class="buttons">
+              <button class="btn primary" id="btn-ask">Ask</button>
+              <button class="btn" id="btn-accept">Accept</button>
+              <button class="btn ghost" id="btn-decline" hidden>Decline</button>
+            </div>
+          </div>
+          <div class="reveal" id="reveal" hidden></div>
+        </div>
+
+        <div class="card coach-card" id="coach-card">
+          <div class="coach-head">
+            <h2>🧠 Bayesian coach</h2>
+            <label class="switch"><input type="checkbox" id="coach-on" checked /> <span>Show</span></label>
+          </div>
+          <div id="coach-body">
+            <p class="estimate" id="estimate"></p>
+            <svg id="hist" viewBox="0 0 360 170" role="img" aria-label="The coach's belief about the boss's limit"></svg>
+            <div class="legend">
+              <span><i class="sw offer"></i>Their offer</span>
+              <span><i class="sw ask"></i>Your ask</span>
+              <span><i class="sw tip"></i>Coach's tip</span>
+            </div>
+            <div class="advice" id="advice"></div>
+            <div class="styles" id="styles"></div>
+          </div>
+          <p class="muted small" id="coach-off" hidden>Coach hidden. Practise on your own, then turn it back on to compare.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-lab" class="panel-tab" hidden>
+      <div class="card">
+        <h2>Which negotiating style earns the most?</h2>
+        <p>Five simulated negotiators face the <b>same</b> AI bosses, in all four scenarios. Each boss has its own hidden limit and style.
+          The score is the share of the boss's limit you end up with (if the boss walks away, you get your fallback).</p>
+        <div class="lab-run">
+          <button class="btn primary" id="btn-lab">▶ Run 80 new bosses</button>
+          <span class="muted small" id="lab-status"></span>
+        </div>
+        <div id="lab-chart"></div>
+        <h3>From the full experiment (1,000 bosses per strategy)</h3>
+        <div id="lab-full"></div>
+        <p class="muted small">Re-create these numbers with <code>negotiate experiments</code>. The code is on
+          <a href="https://github.com/imraghava/ml-projects/tree/main/13-salary-negotiation" target="_blank" rel="noopener">GitHub</a>.</p>
+      </div>
+    </section>
+
+    <section id="tab-how" class="panel-tab" hidden>
+      <div class="card prose">
+        <h2>How it works</h2>
+        <h3>The AI boss</h3>
+        <p>Every boss has a <b>hidden limit</b>: the most it can pay. It opens low (82–92% of the limit for a new job, 92–97% for a raise), then concedes a little each round.
+          A <i>tough</i> boss barely moves until the end, a <i>flexible</i> one moves early. After five counter-offers it makes a final, take-it-or-leave-it offer.</p>
+        <p>If you ask for something it can pay, it says yes as soon as its plan reaches your number, and in the last round it stretches to meet you.
+          If you ask for <b>more than its limit</b>, it tells you so, and it may walk away: 15% of the time when you are just over, and always when you are 15% over.</p>
+        <h3>The Bayesian coach</h3>
+        <p>The coach doesn't know the limit, but it knows how bosses behave. It keeps a probability for 2,415 possible bosses (161 limits × 3 styles × 5 ceilings)
+          and updates them with <b>Bayes' rule</b> after every move:</p>
+        <p class="formula">belief(boss) ∝ prior × P(what we saw | boss)</p>
+        <ul>
+          <li><b>The first offer</b> narrows the limit to a band: a $100K opening for a new job means a limit of about $109K–$122K.</li>
+          <li><b>Each counter-offer's size</b> reveals the boss's style and how far it will go.</li>
+          <li><b>The words count too.</b> "That's above our budget" means the limit is below your ask; "let me see what I can do" means it's above.</li>
+        </ul>
+        <p>For every ask you consider, the coach adds up the money over all the bosses it still believes in: what you get if they can pay it,
+          and what you risk if they walk. Its tip is the ask with the best average.</p>
+        <h3>Why it matters</h3>
+        <p>Negotiation is a game of <b>incomplete information</b> (game theory #16 on the <i>"Game Theory: human behaviour, decoded"</i> list).
+          Asking too little leaves money on the table; asking too much ends the talk. The trick is to read the other side, and that's exactly what Bayes' rule does.</p>
+        <p class="muted small">The salary ranges are made-up practice numbers, not market data, and the boss follows simple rules. Real people are messier!
+          Everything runs in your browser: Python via <a href="https://pyodide.org" target="_blank" rel="noopener">Pyodide</a>, no server, nothing sent anywhere.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Built by Raghava Mahankali · <a href="https://github.com/imraghava/ml-projects/tree/main/13-salary-negotiation" target="_blank" rel="noopener">Source on GitHub</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

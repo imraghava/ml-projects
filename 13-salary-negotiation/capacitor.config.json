@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.imraghava.negotiate",
+  "appName": "Salary Negotiation",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#f5f3ee" }
+}

@@ -1,0 +1,97 @@
+{
+  "scenarios": [
+    "swe-offer",
+    "analyst-raise",
+    "nurse-offer",
+    "marketing-offer"
+  ],
+  "games_per_scenario": 250,
+  "strategies": [
+    {
+      "strategy": "accept_first",
+      "label": "Accept the first offer",
+      "games": 1000,
+      "share_of_limit": 0.8812,
+      "avg_gain_vs_first_offer": 0,
+      "walk_away_rate": 0.0,
+      "within_3pct_of_limit": 0.0
+    },
+    {
+      "strategy": "ten_percent",
+      "label": "Ask for 10% more",
+      "games": 1000,
+      "share_of_limit": 0.9226,
+      "avg_gain_vs_first_offer": 4836,
+      "walk_away_rate": 0.253,
+      "within_3pct_of_limit": 0.203
+    },
+    {
+      "strategy": "split",
+      "label": "Split the difference",
+      "games": 1000,
+      "share_of_limit": 0.85,
+      "avg_gain_vs_first_offer": -3166,
+      "walk_away_rate": 0.503,
+      "within_3pct_of_limit": 0.028
+    },
+    {
+      "strategy": "anchor_high",
+      "label": "Anchor 25% high",
+      "games": 1000,
+      "share_of_limit": 0.7473,
+      "avg_gain_vs_first_offer": -14419,
+      "walk_away_rate": 0.979,
+      "within_3pct_of_limit": 0.012
+    },
+    {
+      "strategy": "coach",
+      "label": "Follow the Bayesian coach",
+      "games": 1000,
+      "share_of_limit": 0.9797,
+      "avg_gain_vs_first_offer": 10296,
+      "walk_away_rate": 0.019,
+      "within_3pct_of_limit": 0.82
+    }
+  ],
+  "coach": {
+    "rule_of_thumb_error_pct": 4.22,
+    "rounds": [
+      {
+        "counter_offers_seen": 0,
+        "games": 1000,
+        "mean_abs_error_pct": 2.07,
+        "range80_coverage": 0.797,
+        "range80_width_pct": 7.02
+      },
+      {
+        "counter_offers_seen": 1,
+        "games": 447,
+        "mean_abs_error_pct": 1.37,
+        "range80_coverage": 0.89,
+        "range80_width_pct": 5.22
+      },
+      {
+        "counter_offers_seen": 2,
+        "games": 434,
+        "mean_abs_error_pct": 1.15,
+        "range80_coverage": 0.839,
+        "range80_width_pct": 4.14
+      },
+      {
+        "counter_offers_seen": 3,
+        "games": 306,
+        "mean_abs_error_pct": 1.12,
+        "range80_coverage": 0.82,
+        "range80_width_pct": 4.22
+      },
+      {
+        "counter_offers_seen": 4,
+        "games": 53,
+        "mean_abs_error_pct": 0.74,
+        "range80_coverage": 0.585,
+        "range80_width_pct": 2.24
+      }
+    ],
+    "max_rounds": 5
+  }
+}

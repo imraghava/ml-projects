@@ -1,0 +1,19 @@
+{
+  "name": "salary-negotiation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Salary Negotiation Simulator: Pyodide for the web app, Capacitor for the Android APK.",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 scripts/build_site.py",
+    "serve": "python3 -m http.server -d dist 8000"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "pyodide": "314.0.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}

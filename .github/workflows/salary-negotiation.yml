@@ -1,0 +1,121 @@
+name: Salary Negotiation (project 13)
+
+# Tests the Python package, checks it runs inside Pyodide, re-runs the experiments,
+# publishes the static site to a free Hugging Face Space, and builds an Android APK.
+
+on:
+  push:
+    branches: [main]
+    paths: ["13-salary-negotiation/**", ".github/workflows/salary-negotiation.yml"]
+  pull_request:
+    paths: ["13-salary-negotiation/**"]
+  workflow_dispatch:
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 13-salary-negotiation
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 13-salary-negotiation/package-lock.json
+      - name: Lint and test
+        run: |
+          pip install -q -e ".[dev]"
+          ruff check .
+          pytest -q -p no:warnings
+      - name: Re-run the experiments and check the README numbers still hold
+        run: |
+          negotiate experiments > /dev/null
+          git diff --exit-code reports/ || (echo "::error::reports/ changed: re-run negotiate experiments and commit"; exit 1)
+      - name: Build the site and run the Python inside Pyodide
+        run: |
+          npm ci
+          python scripts/build_site.py
+          node scripts/pyodide_smoke.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salary-negotiation-site
+          path: 13-salary-negotiation/dist
+      - name: Publish to Hugging Face
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          cp hf/space-README.md dist/README.md
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          repo = "imraghava/salary-negotiation"
+          api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)
+          api.upload_folder(folder_path="dist", repo_id=repo, repo_type="space",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
+          print(f"Published: https://huggingface.co/spaces/{repo}")
+          PY
+
+  android-apk:
+    needs: test-build-deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: 13-salary-negotiation
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 13-salary-negotiation/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build the web app and wrap it as an Android app (Capacitor)
+        run: |
+          npm ci
+          python scripts/build_site.py
+          npx cap add android
+          npx cap sync android
+          # our icon instead of Capacitor's default
+          res=android/app/src/main/res
+          rm -f $res/mipmap-anydpi-v26/ic_launcher.xml $res/mipmap-anydpi-v26/ic_launcher_round.xml
+          for d in $res/mipmap-*; do
+            [ -f "$d/ic_launcher.png" ] && cp web/icons/icon-192.png "$d/ic_launcher.png"
+            [ -f "$d/ic_launcher_round.png" ] && cp web/icons/icon-192.png "$d/ic_launcher_round.png"
+          done
+          true
+      - name: Build the APK
+        working-directory: 13-salary-negotiation/android
+        run: ./gradlew assembleDebug --no-daemon -q
+      - name: Attach the APK to a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk salary-negotiation.apk
+          ls -la salary-negotiation.apk
+          tag=salary-negotiation-v1
+          notes="Android app for project 13, the Salary Negotiation Simulator. Download salary-negotiation.apk on your phone, open it and allow installing from this source. Built from ${GITHUB_SHA::7}."
+          if gh release view $tag >/dev/null 2>&1; then
+            gh release upload $tag salary-negotiation.apk --clobber
+            gh release edit $tag --notes "$notes"
+          else
+            gh release create $tag salary-negotiation.apk --title "Salary Negotiation Simulator: Android app" --notes "$notes"
+          fi
