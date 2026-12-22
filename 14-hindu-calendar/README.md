@@ -54,7 +54,7 @@ Astronomers know *which* rhythms cause the wobbles: combinations of four angles 
 
 *(′ = arcminute, 1/60 of a degree.)* With all 52, the Moon is placed to within half an arcminute over 25 future years, so a tithi's end time is off by **about 20 seconds typically and under 3 minutes at worst** (Sun error included).
 
-The model rediscovered physics: its three largest learned wobbles are **6.2888°, 1.2740° and 0.6583°**, the "equation of the centre", "evection" and "variation" that astronomers worked out over 2,000 years (published values 6.2888°, 1.2740°, 0.6583°).
+The model rediscovered physics: its three largest learned wobbles are **6.2888°, 1.2740° and 0.6583°**, the "equation of the centre", "evection" and "variation" that astronomers from Hipparchus to Tycho Brahe took about 1,700 years to find (published values 6.2888°, 1.2740°, 0.6583°).
 
 **Two lessons from training it** (both kept as comments in the script):
 1. **Collinear features break extrapolation.** One candidate term had exactly the same frequency as another, and the regression gave them huge, cancelling weights. Training error was fine; error on future years was 11′. Removing the duplicate fixed it.
