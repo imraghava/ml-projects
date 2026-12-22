@@ -64,36 +64,51 @@ public final class Panchang {
         return KARANA_MOVING[(half - 1) % 7];
     }
 
-    /** The lunar month at a moment: index 0-11 (Chaitra = 0) and whether it is an extra (adhika) month. */
+    /**
+     * The lunar month at a moment: index 0-11 (Chaitra = 0), and whether it is an extra (adhika) month
+     * or a rare dropped (kshaya) month that stands for two months at once.
+     */
     public static final class Month {
         public final int index;
         public final boolean adhika;
+        public final boolean kshaya;
         public final double startJd;
         public final double endJd;
 
-        Month(int index, boolean adhika, double startJd, double endJd) {
+        Month(int index, boolean adhika, boolean kshaya, double startJd, double endJd) {
             this.index = index;
             this.adhika = adhika;
+            this.kshaya = kshaya;
             this.startJd = startJd;
             this.endJd = endJd;
         }
 
         public String name() {
+            if (kshaya) {
+                return MONTH[index] + "-" + MONTH[(index + 1) % 12] + " (Kshaya)";
+            }
             return (adhika ? "Adhika " : "") + MONTH[index];
+        }
+
+        /** The month whose festivals fall on this tithi: in a kshaya month, the waning half counts as the second month. */
+        public int festivalMonth(int tithi) {
+            return kshaya && tithi > 15 ? (index + 1) % 12 : index;
         }
     }
 
     /**
      * Amanta month: named after the sign the Sun is in at the new moon that begins it
      * (Sun in Meena at that new moon = Chaitra). If the Sun does not change sign before the
-     * next new moon, no solar month ends inside it, so it is an extra (adhika) month.
+     * next new moon, no solar month ends inside it, so it is an extra (adhika) month. If the Sun
+     * changes sign twice, two months are squeezed into one: a kshaya month (1963, 1983, next 2124).
      */
     public static Month monthAt(double jd) {
         double start = Astro.previousTime(Astro.ELONGATION, 0.0, jd, Astro.ELONGATION_RATE);
         double end = Astro.nextTime(Astro.ELONGATION, 0.0, start + 1.0, Astro.ELONGATION_RATE);
         int rashiStart = (int) Math.floor(Astro.siderealSun(start) / 30.0);
         int rashiEnd = (int) Math.floor(Astro.siderealSun(end) / 30.0);
-        return new Month((rashiStart + 1) % 12, rashiStart == rashiEnd, start, end);
+        int signChanges = (rashiEnd - rashiStart + 12) % 12;
+        return new Month((rashiStart + 1) % 12, signChanges == 0, signChanges >= 2, start, end);
     }
 
     /** Day of the week, 0 = Sunday, for a Gregorian date. */
@@ -134,7 +149,7 @@ public final class Panchang {
          * An Adhika month is the same new-moon-to-new-moon span in both systems, so it keeps its name.
          */
         public String purnimantaMonth() {
-            if (lunarMonth.adhika) {
+            if (lunarMonth.adhika || lunarMonth.kshaya) {
                 return lunarMonth.name();
             }
             int idx = tithi > 15 ? (lunarMonth.index + 1) % 12 : lunarMonth.index;

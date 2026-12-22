@@ -99,6 +99,37 @@ class PanchangTest {
     }
 
     @Test
+    void adhikaMonthsFrom2023To2037MatchThePublishedList() {
+        String[][] expected = {
+            {"2023-08-01", "Adhika Shravana"}, {"2026-06-01", "Adhika Jyeshtha"}, {"2029-04-01", "Adhika Chaitra"},
+            {"2031-09-01", "Adhika Bhadrapada"}, {"2034-07-01", "Adhika Ashadha"}, {"2037-06-01", "Adhika Jyeshtha"},
+        };
+        for (String[] e : expected) {
+            int y = Integer.parseInt(e[0].substring(0, 4));
+            int m = Integer.parseInt(e[0].substring(5, 7));
+            Panchang.Month month = Panchang.monthAt(Astro.jd(Validate.delhiMidnight(y, m, 1)));
+            assertEquals(e[1], month.name(), e[0]);
+        }
+    }
+
+    @Test
+    void rareKshayaMonthOf1983IsNamedForBothMonths() {
+        Panchang.Month m = Panchang.monthAt(Astro.jd(Validate.delhiMidnight(1983, 1, 20)));
+        assertTrue(m.kshaya);
+        assertEquals("Pausha-Magha (Kshaya)", m.name());
+        assertEquals(9, m.festivalMonth(5)); // waxing half: Pausha
+        assertEquals(10, m.festivalMonth(20)); // waning half: Magha
+        // none between 2000 and 2040
+        double jd = Astro.jd(Validate.delhiMidnight(2000, 1, 1));
+        double end = Astro.jd(Validate.delhiMidnight(2041, 1, 1));
+        while (jd < end) {
+            Panchang.Month month = Panchang.monthAt(jd);
+            assertFalse(month.kshaya, "unexpected kshaya at JD " + jd);
+            jd = month.endJd + 1.0;
+        }
+    }
+
+    @Test
     void tithiNumbersAndNames() {
         assertEquals("Pratipada", Panchang.tithiName(1));
         assertEquals("Purnima", Panchang.tithiName(15));

@@ -33,6 +33,7 @@ public final class Api {
         field(sb, "month", today.lunarMonth.name()).append(',');
         field(sb, "monthPurnimanta", today.purnimantaMonth()).append(',');
         sb.append("\"adhika\":").append(today.lunarMonth.adhika).append(',');
+        sb.append("\"kshaya\":").append(today.lunarMonth.kshaya).append(',');
         field(sb, "moonRashi", Panchang.RASHI[today.moonRashi]).append(',');
         field(sb, "sunRashi", Panchang.RASHI[today.sunRashi]).append(',');
         num(sb, "vikramSamvat", today.vikramSamvat).append(',');

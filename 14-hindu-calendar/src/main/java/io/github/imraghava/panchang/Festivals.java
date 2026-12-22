@@ -135,7 +135,7 @@ public final class Festivals {
                 continue;
             }
             Panchang.Month m = Panchang.monthAt(shortTithi ? midpoint(r.tithi, now - 1.0) : now);
-            if (m.index == r.month && !m.adhika) {
+            if (m.festivalMonth(r.tithi) == r.month && !m.adhika) {
                 out.add(r.name);
             }
         }

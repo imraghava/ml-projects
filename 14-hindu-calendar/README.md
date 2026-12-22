@@ -18,7 +18,7 @@ A Hindu calendar day is described by five limbs (*panch anga*), read at **local 
 | **Karana** | Half a tithi | Elongation ÷ 6° |
 | **Vara** | The weekday | |
 
-It also shows the **lunar month** (amanta and the North Indian purnimanta name), **Adhika** (extra) months, **Vikram and Shaka Samvat** years, sunrise and sunset, the Moon's sign, when each limb ends, a month grid with Moon phases, and the next six months of festivals. There are 17 cities, or you can use your own location.
+It also shows the **lunar month** (amanta and the North Indian purnimanta name), **Adhika** (extra) months, and the very rare **Kshaya** (dropped) month, **Vikram and Shaka Samvat** years, sunrise and sunset, the Moon's sign, when each limb ends, a month grid with Moon phases, and the next six months of festivals. There are 17 cities, or you can use your own location.
 
 ## Try it yourself
 
@@ -31,7 +31,7 @@ It also shows the **lunar month** (amanta and the North Indian purnimanta name),
 ```bash
 git clone https://github.com/imraghava/ml-projects.git
 cd ml-projects/14-hindu-calendar
-mvn package                       # 11 tests, then compiles Java to JavaScript (target/web/js/panchang.js)
+mvn package                       # 13 tests, then compiles Java to JavaScript (target/web/js/panchang.js)
 java -cp target/classes io.github.imraghava.panchang.Validate   # festival dates vs a published calendar
 python3 scripts/build_site.py && python3 -m http.server -d dist 8000   # open http://localhost:8000
 ```
@@ -59,6 +59,12 @@ The model rediscovered physics: its three largest learned wobbles are **6.2888°
 **Two lessons from training it** (both kept as comments in the script):
 1. **Collinear features break extrapolation.** One candidate term had exactly the same frequency as another, and the regression gave them huge, cancelling weights. Training error was fine; error on future years was 11′. Removing the duplicate fixed it.
 2. **A very slow rhythm looks like a trend.** Venus's nudge on the Moon has a 273-year period, so over 26 years of data it's almost a straight line. It got tangled with the trend term, and the error grew to 3′ by 2050. Fixing its size from the published value, instead of learning it, brought future error down to 0.14′. A T² term made it far worse (10′), which is a good reminder that adding flexibility is not the same as adding knowledge.
+
+## Adhik Maas and Kshaya Maas
+
+The app finds every extra (Adhika) month by itself: the Sun doesn't change sign between two new moons. From 2000 to 2040 it finds 15, and they match the published list (for example Adhika Shravana 2023, **Adhika Jyeshtha 17 May - 15 June 2026**, Adhika Chaitra 2029). Festivals skip the Adhika month and fall in the regular (nija) month after it.
+
+It also handles the rare **Kshaya** month, when the Sun changes sign twice and two months squeeze into one. It finds exactly 1963, 1983 and the next one in 2123-24, and names it for both months (for example "Pausha-Magha (Kshaya)" in 1983), with the waning half's festivals counted in the second month.
 
 ## Festival dates: checked against a published calendar
 
@@ -94,7 +100,7 @@ web/                      the page (HTML, CSS, a little JavaScript for drawing a
 
 **Java in the browser.** TeaVM compiles the Java bytecode to plain JavaScript. The page asks it for one day at a time; the JavaScript only draws and converts time zones with the browser's built-in time zone data.
 
-**CI.** GitHub Actions runs the 11 JUnit tests, compiles to JavaScript, checks the festival report hasn't changed, publishes the site to Hugging Face, and builds an Android APK with Capacitor.
+**CI.** GitHub Actions runs the 13 JUnit tests, compiles to JavaScript, checks the festival report hasn't changed, publishes the site to Hugging Face, and builds an Android APK with Capacitor.
 
 ## Tech
 
