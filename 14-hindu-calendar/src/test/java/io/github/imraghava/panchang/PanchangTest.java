@@ -91,6 +91,8 @@ class PanchangTest {
         Panchang.Month m = Panchang.monthAt(Astro.jd(Validate.delhiMidnight(2026, 6, 1)));
         assertTrue(m.adhika);
         assertEquals("Adhika Jyeshtha", m.name());
+        Panchang.Day krishnaOfAdhika = Panchang.compute(2026, 6, 1, Validate.delhiMidnight(2026, 6, 1), 28.6, 77.2);
+        assertEquals("Adhika Jyeshtha", krishnaOfAdhika.purnimantaMonth());
         Panchang.Month nija = Panchang.monthAt(Astro.jd(Validate.delhiMidnight(2026, 6, 25)));
         assertFalse(nija.adhika);
         assertEquals("Jyeshtha", nija.name());

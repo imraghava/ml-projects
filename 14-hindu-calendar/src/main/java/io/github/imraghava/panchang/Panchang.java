@@ -129,10 +129,16 @@ public final class Panchang {
             return tithi <= 15 ? "Shukla" : "Krishna";
         }
 
-        /** North Indian (purnimanta) month: the Krishna fortnight belongs to the next month. */
+        /**
+         * North Indian (purnimanta) month: the Krishna fortnight belongs to the next month.
+         * An Adhika month is the same new-moon-to-new-moon span in both systems, so it keeps its name.
+         */
         public String purnimantaMonth() {
+            if (lunarMonth.adhika) {
+                return lunarMonth.name();
+            }
             int idx = tithi > 15 ? (lunarMonth.index + 1) % 12 : lunarMonth.index;
-            return (lunarMonth.adhika ? "Adhika " : "") + MONTH[idx];
+            return MONTH[idx];
         }
     }
 
