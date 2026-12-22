@@ -1,0 +1,111 @@
+{
+  "train_years": "2000-2025",
+  "test_years": "2026-2050",
+  "train_samples": 12000,
+  "test_samples": 4000,
+  "candidate_terms": 52,
+  "learning_curve": [
+    {
+      "terms": 0,
+      "train_rms_arcmin": 272.965,
+      "test_rms_arcmin": 273.645,
+      "test_max_arcmin": 473.788
+    },
+    {
+      "terms": 1,
+      "train_rms_arcmin": 61.997,
+      "test_rms_arcmin": 62.174,
+      "test_max_arcmin": 148.586
+    },
+    {
+      "terms": 2,
+      "train_rms_arcmin": 31.307,
+      "test_rms_arcmin": 30.808,
+      "test_max_arcmin": 82.397
+    },
+    {
+      "terms": 4,
+      "train_rms_arcmin": 10.671,
+      "test_rms_arcmin": 10.602,
+      "test_max_arcmin": 35.874
+    },
+    {
+      "terms": 8,
+      "train_rms_arcmin": 4.193,
+      "test_rms_arcmin": 4.159,
+      "test_max_arcmin": 14.879
+    },
+    {
+      "terms": 16,
+      "train_rms_arcmin": 1.01,
+      "test_rms_arcmin": 0.999,
+      "test_max_arcmin": 4.154
+    },
+    {
+      "terms": 32,
+      "train_rms_arcmin": 0.239,
+      "test_rms_arcmin": 0.25,
+      "test_max_arcmin": 1.152
+    },
+    {
+      "terms": 52,
+      "train_rms_arcmin": 0.059,
+      "test_rms_arcmin": 0.142,
+      "test_max_arcmin": 0.498
+    }
+  ],
+  "sun_formula_test_rms_arcmin": 0.32,
+  "sun_formula_test_max_arcmin": 0.867,
+  "tithi_timing_error_minutes_typical": 0.28,
+  "tithi_timing_error_minutes_worst": 2.69,
+  "top_terms": [
+    {
+      "arg": "(0, 0, 1, 0)",
+      "amplitude_deg": 6.288841
+    },
+    {
+      "arg": "(2, 0, -1, 0)",
+      "amplitude_deg": 1.274022
+    },
+    {
+      "arg": "(2, 0, 0, 0)",
+      "amplitude_deg": 0.65831
+    },
+    {
+      "arg": "(0, 0, 2, 0)",
+      "amplitude_deg": 0.213645
+    },
+    {
+      "arg": "(0, 1, 0, 0)",
+      "amplitude_deg": 0.185043
+    },
+    {
+      "arg": "(0, 0, 0, 2)",
+      "amplitude_deg": 0.11429
+    },
+    {
+      "arg": "(2, 0, -2, 0)",
+      "amplitude_deg": 0.058757
+    },
+    {
+      "arg": "(2, -1, -1, 0)",
+      "amplitude_deg": 0.05704
+    },
+    {
+      "arg": "(2, 0, 1, 0)",
+      "amplitude_deg": 0.053332
+    },
+    {
+      "arg": "(2, -1, 0, 0)",
+      "amplitude_deg": 0.045737
+    },
+    {
+      "arg": "(0, 1, -1, 0)",
+      "amplitude_deg": 0.04091
+    },
+    {
+      "arg": "(1, 0, 0, 0)",
+      "amplitude_deg": 0.034715
+    }
+  ]
+}

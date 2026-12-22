@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.imraghava.panchang",
+  "appName": "Hindu Calendar",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#fbf6ee" }
+}

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Hindu Calendar · Panchang</title>
+  <meta name="description" content="A simple Hindu calendar (Panchang): tithi, nakshatra, yoga, karana, lunar month, sunrise and festivals for your city. Written in Java, runs in your browser." />
+  <meta name="theme-color" content="#7a1f1f" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Panchang" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" class="logo" />
+        <div>
+          <h1>Hindu Calendar</h1>
+          <p class="tag">Panchang for your city · tithi, nakshatra, festivals</p>
+        </div>
+      </div>
+      <label class="place">
+        <span>City</span>
+        <select id="city"></select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <div id="loading" class="loading"><div class="spinner"></div><p>Working out the Sun and Moon…</p></div>
+
+    <div id="app" hidden>
+      <section class="today card" id="today"></section>
+
+      <section class="card month">
+        <div class="month-head">
+          <button class="nav" id="prev" aria-label="Previous month">‹</button>
+          <div class="month-title">
+            <h2 id="month-title"></h2>
+            <div class="muted small" id="month-sub"></div>
+          </div>
+          <button class="nav" id="next" aria-label="Next month">›</button>
+        </div>
+        <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <div class="grid" id="grid"></div>
+        <div class="legend muted small">
+          <span><i class="dot fest"></i>Festival</span>
+          <span><i class="dot ek"></i>Ekadashi</span>
+          <span>🌕 Purnima</span><span>🌑 Amavasya</span>
+          <button class="link" id="go-today">Today</button>
+        </div>
+      </section>
+
+      <section class="card upcoming">
+        <h2>Coming up</h2>
+        <ol id="upcoming"></ol>
+        <p class="muted small" id="upcoming-note"></p>
+      </section>
+
+      <section class="card how">
+        <h2>How it works</h2>
+        <p>A Hindu calendar day is described by five limbs (<i>panch anga</i>), read at <b>local sunrise</b>:</p>
+        <ul>
+          <li><b>Tithi:</b> the lunar day. Every 12° the Moon moves ahead of the Sun is one tithi, so a month has 30.</li>
+          <li><b>Nakshatra:</b> which of 27 star segments the Moon is in.</li>
+          <li><b>Yoga:</b> the Sun's and Moon's positions added together, in 27 steps.</li>
+          <li><b>Karana:</b> half a tithi.</li>
+          <li><b>Vara:</b> the weekday.</li>
+        </ul>
+        <p>Months run from new moon to new moon and take their name from the Sun's sign at the new moon. When the Sun doesn't change sign during a month, it's an extra <b>Adhika</b> month (2026 has an Adhika Jyeshtha).</p>
+        <p>The Moon's position comes from a model that <b>learned</b> 52 periodic terms by least-squares regression on 26 years of positions. On 25 later years it never saw, it's off by 0.14 arcminutes on average, so tithi end times are within about 3 minutes.
+          Festival dates matched a published calendar for 25 of 25 festivals in New Delhi 2026 and 23 of 25 in California 2025.</p>
+        <p class="muted small">Months are shown amanta (new moon to new moon, as in South and West India) with the North Indian purnimanta name alongside. Traditions differ by region; for rituals, check your local temple or panchang.
+          The engine is written in Java and compiled to JavaScript with TeaVM: no server, nothing sent anywhere.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">Built by Raghava Mahankali · <a href="https://github.com/imraghava/ml-projects/tree/main/14-hindu-calendar" target="_blank" rel="noopener">Source on GitHub</a></footer>
+
+  <script src="app.js"></script>
+  <script src="js/panchang.js" onload="startJava()"></script>
+</body>
+</html>
