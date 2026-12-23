@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.imraghava.resolution",
+  "appName": "Resolution Keeper",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0f1a33" }
+}

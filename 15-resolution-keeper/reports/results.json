@@ -1,0 +1,255 @@
+{
+  "data": {
+    "synthetic": true,
+    "train": 8000,
+    "test": 4000,
+    "shift": 4000,
+    "label": "habit done on at least 5 of days 64-70",
+    "base_rate_train": 0.3654,
+    "base_rate_test": 0.3698,
+    "base_rate_shift": 0.2405
+  },
+  "checkpoints": [
+    {
+      "day": 7,
+      "l2": 0.1,
+      "test": {
+        "model": {
+          "auc": 0.8282,
+          "accuracy": 0.7668,
+          "brier": 0.1601,
+          "log_loss": 0.4863
+        },
+        "rate_rule": {
+          "threshold_days": 6,
+          "auc": 0.8079,
+          "accuracy": 0.7472
+        },
+        "majority": {
+          "accuracy": 0.6302
+        },
+        "base_rate_brier": 0.2331
+      },
+      "shift": {
+        "model": {
+          "auc": 0.8207,
+          "accuracy": 0.7985,
+          "brier": 0.141,
+          "log_loss": 0.4357
+        },
+        "rate_rule": {
+          "threshold_days": 6,
+          "auc": 0.7994,
+          "accuracy": 0.774
+        },
+        "majority": {
+          "accuracy": 0.7595
+        },
+        "base_rate_brier": 0.1983
+      },
+      "coefficients": {
+        "rate": 0.72,
+        "lastWeek": 0.72,
+        "trend": 0.0,
+        "streak": 0.2504,
+        "longest": -0.117,
+        "doubleMiss": 0.1314,
+        "weekendGap": -0.0559,
+        "committed": 0.4556
+      }
+    },
+    {
+      "day": 14,
+      "l2": 1.0,
+      "test": {
+        "model": {
+          "auc": 0.869,
+          "accuracy": 0.791,
+          "brier": 0.1413,
+          "log_loss": 0.4339
+        },
+        "rate_rule": {
+          "threshold_days": 12,
+          "auc": 0.8528,
+          "accuracy": 0.781
+        },
+        "majority": {
+          "accuracy": 0.6302
+        },
+        "base_rate_brier": 0.2331
+      },
+      "shift": {
+        "model": {
+          "auc": 0.8661,
+          "accuracy": 0.8362,
+          "brier": 0.1191,
+          "log_loss": 0.3773
+        },
+        "rate_rule": {
+          "threshold_days": 12,
+          "auc": 0.8512,
+          "accuracy": 0.8255
+        },
+        "majority": {
+          "accuracy": 0.7595
+        },
+        "base_rate_brier": 0.1983
+      },
+      "coefficients": {
+        "rate": 0.9276,
+        "lastWeek": 0.8249,
+        "trend": -0.0373,
+        "streak": 0.2516,
+        "longest": -0.0684,
+        "doubleMiss": 0.0769,
+        "weekendGap": -0.0596,
+        "committed": 0.4164
+      }
+    },
+    {
+      "day": 21,
+      "l2": 1.0,
+      "test": {
+        "model": {
+          "auc": 0.8958,
+          "accuracy": 0.813,
+          "brier": 0.1252,
+          "log_loss": 0.3904
+        },
+        "rate_rule": {
+          "threshold_days": 17,
+          "auc": 0.8798,
+          "accuracy": 0.8022
+        },
+        "majority": {
+          "accuracy": 0.6302
+        },
+        "base_rate_brier": 0.2331
+      },
+      "shift": {
+        "model": {
+          "auc": 0.8993,
+          "accuracy": 0.8522,
+          "brier": 0.1046,
+          "log_loss": 0.3375
+        },
+        "rate_rule": {
+          "threshold_days": 17,
+          "auc": 0.8836,
+          "accuracy": 0.843
+        },
+        "majority": {
+          "accuracy": 0.7595
+        },
+        "base_rate_brier": 0.1983
+      },
+      "coefficients": {
+        "rate": 1.1604,
+        "lastWeek": 0.17,
+        "trend": 0.2398,
+        "streak": 0.4914,
+        "longest": -0.0717,
+        "doubleMiss": -0.3509,
+        "weekendGap": -0.0235,
+        "committed": 0.4023
+      }
+    },
+    {
+      "day": 28,
+      "l2": 10.0,
+      "test": {
+        "model": {
+          "auc": 0.917,
+          "accuracy": 0.8428,
+          "brier": 0.1108,
+          "log_loss": 0.3507
+        },
+        "rate_rule": {
+          "threshold_days": 22,
+          "auc": 0.8999,
+          "accuracy": 0.8258
+        },
+        "majority": {
+          "accuracy": 0.6302
+        },
+        "base_rate_brier": 0.2331
+      },
+      "shift": {
+        "model": {
+          "auc": 0.9244,
+          "accuracy": 0.8778,
+          "brier": 0.0915,
+          "log_loss": 0.3017
+        },
+        "rate_rule": {
+          "threshold_days": 22,
+          "auc": 0.9067,
+          "accuracy": 0.8618
+        },
+        "majority": {
+          "accuracy": 0.7595
+        },
+        "base_rate_brier": 0.1983
+      },
+      "coefficients": {
+        "rate": 0.5502,
+        "lastWeek": 0.6668,
+        "trend": 0.2476,
+        "streak": 0.4558,
+        "longest": 0.1331,
+        "doubleMiss": -0.5538,
+        "weekendGap": -0.0117,
+        "committed": 0.3749
+      }
+    }
+  ],
+  "calibration_day21": [
+    {
+      "from": 0.0,
+      "to": 0.2,
+      "n": 1767,
+      "predicted": 0.0562,
+      "actual": 0.056
+    },
+    {
+      "from": 0.2,
+      "to": 0.4,
+      "n": 526,
+      "predicted": 0.2993,
+      "actual": 0.308
+    },
+    {
+      "from": 0.4,
+      "to": 0.6,
+      "n": 476,
+      "predicted": 0.4973,
+      "actual": 0.4853
+    },
+    {
+      "from": 0.6,
+      "to": 0.8,
+      "n": 456,
+      "predicted": 0.7018,
+      "actual": 0.6974
+    },
+    {
+      "from": 0.8,
+      "to": 1.0,
+      "n": 775,
+      "predicted": 0.8597,
+      "actual": 0.8632
+    }
+  ],
+  "commitment_effect": {
+    "people": 4000,
+    "stake": 0.25,
+    "stuck_as_simulated": 0.3698,
+    "stuck_no_one_committed": 0.2968,
+    "stuck_everyone_committed": 0.588
+  },
+  "smoke": {
+    "history": "11011101110110",
+    "chance": 0.297,
+    "simulate_did": "1111111011111111111101111111110111111110011011111111111011111111111101"
+  }
+}

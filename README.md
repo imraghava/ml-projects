@@ -35,8 +35,11 @@ A default-risk model plus a cost-aware decision engine that recovers **43.6% mor
 | 12 | [Trust Arena (TypeScript + AI)](12-trust-arena) 🤗 | Game theory you can play: the trust game vs 8 classic strategies, Axelrod's tournament, evolution over 200 generations, a Bayesian detector of your strategy and a Q-learning AI that learns when trust pays; [live on Hugging Face](https://huggingface.co/spaces/imraghava/trust-arena) | ✅ Complete |
 | 13 | [Salary Negotiation Simulator (Python + Pyodide)](13-salary-negotiation) 🤗 | Practise asking for a raise against an AI boss with a hidden limit; a Bayesian coach reads the boss from offers and wording and gets **98.0%** of the limit in 1,000 simulated negotiations vs 92.3% for "ask for 10% more"; pure Python running in the browser, installable on your phone; [live on Hugging Face](https://huggingface.co/spaces/imraghava/salary-negotiation) | ✅ Complete |
 | 14 | [Hindu Calendar / Panchang (Java + TeaVM)](14-hindu-calendar) 🪔 | Tithi, nakshatra, yoga, karana, lunar month and festivals for 17 cities; Java compiled to JavaScript; a least-squares model learned the Moon's orbit to **0.14′** on 25 unseen years; festival dates match a published calendar on **23 of 25** in a held-out year; [live on Hugging Face](https://huggingface.co/spaces/imraghava/hindu-calendar) | ✅ Complete |
+| 15 | [Resolution Keeper (Kotlin/JS)](15-resolution-keeper) 🎯 | A New Year habit tracker with the game between today-you and future-you (present bias, commitment devices); a from-scratch logistic regression on streaks predicts which habits last to week 10: AUC **0.896** from 3 weeks of check-ins vs 0.880 for counting days done, on held-out simulated people; Kotlin compiled to JavaScript, installable on your phone; [live on Hugging Face](https://huggingface.co/spaces/imraghava/resolution-keeper) | ✅ Complete |
 
 🤗 = also published on [Hugging Face](https://huggingface.co/imraghava).
+
+Daily LeetCode practice (NeetCode 150, in each day's language): [leetcode/](leetcode).
 
 Projects 03 to 07 form one end-to-end ML system around the same loan model: **data → model → feature selection → challenger → package + API → automated retraining**.
 
