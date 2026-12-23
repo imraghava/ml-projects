@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!-- Offline compile check of the Blazor components (the real WebAssembly build needs NuGet, so it runs in CI). -->
+  <PropertyGroup>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <RootNamespace>InterviewCoach.Web</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../../src/Coach.Core/Coach.Core.csproj" />
+    <Compile Include="../../src/Coach.Web/Samples.cs" />
+    <RazorComponent Include="../../src/Coach.Web/App.razor" />
+    <RazorComponent Include="../../src/Coach.Web/_Imports.razor" />
+  </ItemGroup>
+</Project>

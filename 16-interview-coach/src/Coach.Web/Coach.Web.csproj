@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <!-- The page: Blazor WebAssembly runs the C# coach (Coach.Core) in the browser. Built in CI (it needs NuGet). -->
+  <PropertyGroup>
+    <RootNamespace>InterviewCoach.Web</RootNamespace>
+    <BlazorEnableCompression>false</BlazorEnableCompression>
+    <BlazorWebAssemblyLoadAllGlobalizationData>false</BlazorWebAssemblyLoadAllGlobalizationData>
+    <PublishTrimmed>true</PublishTrimmed>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="8.0.11" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="8.0.11" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Coach.Core/Coach.Core.csproj" />
+  </ItemGroup>
+</Project>

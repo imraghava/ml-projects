@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.imraghava.starcoach",
+  "appName": "STAR Coach",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0f1a33" }
+}

@@ -5,3 +5,4 @@ One problem a day, in that day's project language, in [NeetCode 150](https://nee
 | # | Problem | Topic | Language | Time | Space |
 |---|---------|-------|----------|------|-------|
 | 217 | [Contains Duplicate](217-contains-duplicate) | Arrays & Hashing | Kotlin | O(n) | O(n) |
+| 242 | [Valid Anagram](242-valid-anagram) | Arrays & Hashing | C# | O(n) | O(1) |

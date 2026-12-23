@@ -1,0 +1,194 @@
+@inject HttpClient Http
+
+<header class="top">
+    <div class="brand">
+        <img src="icons/icon-192.png" alt="" width="40" height="40" />
+        <div>
+            <h1>Interview Answer Coach</h1>
+            <p>Paste a behavioural interview answer. A model trained in C# labels every sentence as Situation, Task, Action or Result, then scores the structure.</p>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="card input">
+        <div class="samples">
+            <span class="muted">Try an example:</span>
+            @for (int i = 0; i < Samples.All.Length; i++)
+            {
+                int k = i;
+                <button class="chip @(k == sample ? "on" : "")" @onclick="() => Load(k)">@Samples.All[k].Name</button>
+            }
+            <button class="chip ghost" @onclick="Clear">Write my own</button>
+        </div>
+        @if (!string.IsNullOrEmpty(question))
+        {
+            <p class="question">Question: <em>@question</em></p>
+        }
+        <textarea id="answer" rows="8" placeholder="Type or paste your answer here. Tip: write it the way you'd say it out loud."
+                  value="@text" @oninput="OnInput"></textarea>
+        <p class="muted small">Everything runs in your browser. Nothing you type is sent anywhere.</p>
+    </section>
+
+    @if (report is { Sentences.Count: > 0 } r)
+    {
+        <section class="grid">
+            <div class="card score">
+                <svg viewBox="0 0 120 120" width="150" height="150" aria-label="STAR score @r.Score out of 100">
+                    <circle cx="60" cy="60" r="50" class="ring-bg" />
+                    <circle cx="60" cy="60" r="50" class="ring" style="stroke:@ScoreColor(r.Score); stroke-dasharray:@(Math.Round(314.16 * r.Score / 100, 1)) 314.16" />
+                    <text x="60" y="58" class="ring-num">@r.Score</text>
+                    <text x="60" y="78" class="ring-sub">out of 100</text>
+                </svg>
+                <div class="verdict">@Verdict(r.Score)</div>
+                <div class="bar" title="Share of your words in each part">
+                    @foreach (var p in new[] { Part.S, Part.T, Part.A, Part.R, Part.O })
+                    {
+                        double w = r.Words == 0 ? 0 : 100.0 * r.WordsPerPart[p] / r.Words;
+                        if (w > 0)
+                        {
+                            <span class="seg p@(p)" style="width:@(w.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture))%">@(w >= 9 ? p.ToString() : "")</span>
+                        }
+                    }
+                </div>
+                <div class="legend">
+                    @foreach (var p in new[] { Part.S, Part.T, Part.A, Part.R })
+                    {
+                        <span><i class="dot p@(p)"></i>@Parts.Names[(int)p] @(r.Words == 0 ? 0 : (int)Math.Round(100.0 * r.WordsPerPart[p] / r.Words))%</span>
+                    }
+                </div>
+                <p class="muted small">@r.Words words · about @Math.Max(1, (int)Math.Round(r.Words / 150.0 * 60)) seconds spoken</p>
+            </div>
+
+            <div class="card tips">
+                <h2>How to make it stronger</h2>
+                @if (!r.Tips.Any())
+                {
+                    <p class="good">This answer has every STAR part, a measured result and a clear "I". Nice work.</p>
+                }
+                <ul>
+                    @foreach (var t in r.Tips)
+                    {
+                        <li>@t</li>
+                    }
+                </ul>
+                <table class="checks">
+                    @foreach (var c in r.Checks)
+                    {
+                        <tr class="@(c.Points == c.Max ? "ok" : c.Points == 0 ? "bad" : "mid")">
+                            <td>@(c.Points == c.Max ? "✓" : c.Points == 0 ? "✗" : "◐")</td>
+                            <td>@c.Name</td>
+                            <td class="pts">@c.Points / @c.Max</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        </section>
+
+        <section class="card sentences">
+            <h2>Sentence by sentence</h2>
+            <ol>
+                @foreach (var s in r.Sentences)
+                {
+                    <li class="sent">
+                        <span class="tag p@(s.Part)">@Parts.Names[(int)s.Part]</span>
+                        <span class="txt">@s.Text</span>
+                        <span class="why">@((int)Math.Round(s.Confidence * 100))% sure@(s.Why.Count > 0 ? " · " + string.Join(", ", s.Why) : "")</span>
+                    </li>
+                }
+            </ol>
+        </section>
+    }
+    else
+    {
+        <section class="card empty"><p class="muted">Your score and tips will appear here as you type.</p></section>
+    }
+
+    <section class="card how">
+        <h2>How it works</h2>
+        <p><b>STAR</b> is the structure interviewers expect for "tell me about a time..." questions: the <b class="tS">Situation</b>, your <b class="tT">Task</b>, the <b class="tA">Actions</b> you took, and the <b class="tR">Result</b>.</p>
+        <p>The model is a softmax (multinomial logistic) regression written from scratch in C#. It looks at each sentence's words, word pairs, how it opens and where it sits, then a Viterbi pass uses the usual order of STAR parts to fix unlikely sequences. It was trained on @(trainAnswers) synthetic answers and tested on @(testAnswers) answers written by hand that it never saw.</p>
+        @if (rows.Count > 0)
+        {
+            <table class="results">
+                <thead><tr><th>Method</th><th>Sentences right</th><th>Macro-F1</th></tr></thead>
+                <tbody>
+                    @foreach (var row in rows)
+                    {
+                        <tr class="@(row.best ? "best" : "")"><td>@row.name</td><td>@row.acc</td><td>@row.f1</td></tr>
+                    }
+                </tbody>
+            </table>
+            <p class="muted small">On @(testSentences) hand-labelled sentences. The training answers are synthetic, so real answers in other styles may do worse.</p>
+        }
+        <p class="small"><a href="https://github.com/imraghava/ml-projects/tree/main/16-interview-coach" target="_blank" rel="noopener">Code, data and results on GitHub</a></p>
+    </section>
+</main>
+
+@code {
+    Coach coach = null!;
+    Report? report;
+    string text = "";
+    string question = "";
+    int sample = 0;
+    List<(string name, string acc, string f1, bool best)> rows = new();
+    int trainAnswers = 4000, testAnswers = 30, testSentences = 174;
+
+    protected override void OnInitialized()
+    {
+        coach = Coach.Default();
+        Load(0);
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(await Http.GetStringAsync("results.json"));
+            var root = doc.RootElement;
+            trainAnswers = root.GetProperty("data").GetProperty("train_answers").GetInt32();
+            testAnswers = root.GetProperty("data").GetProperty("test_answers").GetInt32();
+            testSentences = root.GetProperty("data").GetProperty("test_sentences").GetInt32();
+            var list = root.GetProperty("test").EnumerateArray().ToList();
+            for (int i = 0; i < list.Count; i++)
+            {
+                var e = list[i];
+                rows.Add((e.GetProperty("method").GetString() ?? "",
+                    (e.GetProperty("accuracy").GetDouble() * 100).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + "%",
+                    e.GetProperty("macro_f1_star").GetDouble().ToString("0.000", System.Globalization.CultureInfo.InvariantCulture),
+                    i == list.Count - 1));
+            }
+        }
+        catch (Exception)
+        {
+            // offline before the results were cached: the table is simply left out
+        }
+    }
+
+    void Load(int k)
+    {
+        sample = k;
+        question = Samples.All[k].Question;
+        text = Samples.All[k].Text;
+        report = coach.Analyze(text);
+    }
+
+    void Clear()
+    {
+        sample = -1;
+        question = "";
+        text = "";
+        report = null;
+    }
+
+    void OnInput(ChangeEventArgs e)
+    {
+        text = e.Value?.ToString() ?? "";
+        sample = -1;
+        report = string.IsNullOrWhiteSpace(text) ? null : coach.Analyze(text);
+    }
+
+    static string ScoreColor(int s) => s >= 80 ? "#22c55e" : s >= 60 ? "#f5b83d" : "#ef6461";
+
+    static string Verdict(int s) => s >= 90 ? "Excellent structure" : s >= 80 ? "Strong answer" : s >= 60 ? "Good start: a few gaps" : "Needs structure";
+}

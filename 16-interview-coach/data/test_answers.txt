@@ -1,0 +1,238 @@
+# Held-out TEST set: 30 interview answers, written by hand, one labelled sentence per line.
+# Labels: S = Situation, T = Task, A = Action, R = Result, O = other (filler, pleasantries, off-topic).
+# Written before the model and the synthetic generator existed, and never used for training or tuning.
+# The trainer reads it exactly once, for the final numbers.
+
+# t01 | software
+S| At my last company we had a checkout page that crashed for some customers during the holiday sale.
+T| I was the on-call engineer that weekend, so it was on me to get it stable again.
+A| I pulled the error logs and noticed every crash came from users with an old saved address format.
+A| I wrote a small patch that converted those addresses before they reached the payment form.
+A| Then I added a test with a few hundred real old addresses so it couldn't come back.
+R| The crashes stopped within an hour and we didn't lose the rest of the sale.
+R| Afterwards the team made address migration part of our release checklist.
+
+# t02 | nursing
+O| Okay, so this one is from the hospital.
+S| I was working nights on a busy surgical ward with two nurses out sick.
+S| One of my patients was a confused elderly man who kept trying to pull out his IV.
+T| I needed to keep him safe without ignoring my other six patients.
+A| I moved him to the bed closest to the nurses' station.
+A| I asked his daughter to call in and talk to him, which calmed him down a lot.
+A| I also asked the charge nurse for a sitter for the second half of the shift.
+R| He made it through the night with no falls and no lost line.
+R| His daughter wrote a thank-you card to the ward later that week.
+
+# t03 | retail
+S| When I managed a shoe store, our weekend sales had dropped for three months in a row.
+T| The regional manager asked me to figure out why and turn it around before summer.
+A| I spent two Saturdays just watching the floor and counting how many people walked out without help.
+A| I changed the schedule so our two strongest salespeople worked the busy afternoon hours.
+A| I also set up a simple greeting rule: everyone gets a hello within a minute.
+R| Weekend sales were up eighteen percent by June.
+R| I learned that the data was there all along, I just hadn't looked at it from the customer's side.
+
+# t04 | teacher
+S| In my second year of teaching, I had a ninth grade class where half the students were failing algebra.
+T| My goal was to get most of them passing by the end of the semester.
+A| I started giving a five-minute quiz at the start of every class so I could see exactly where they were stuck.
+A| I grouped students by the topics they were missing instead of by seat.
+A| On Fridays I ran a short catch-up session at lunch for anyone who wanted it.
+R| By the final exam, twenty-two of the twenty-six students passed.
+
+# t05 | warehouse, no result
+S| I worked in a warehouse where orders kept getting shipped to the wrong addresses.
+T| My supervisor put me in charge of finding the cause.
+A| I followed a batch of orders from picking to the truck.
+A| I found that two printers were swapping labels when they jammed.
+A| I asked IT to give each packing station its own printer.
+
+# t06 | sales
+O| Sure, I can give you an example of that.
+S| A big client told us they were moving to a competitor because our prices had gone up.
+T| As their account manager, I had about two weeks to keep them.
+A| I asked for a meeting with their operations lead instead of purchasing.
+A| I showed her how much time our tool saved her team each month, in hours and in dollars.
+A| I also offered to lock their price for two years if they signed a longer contract.
+R| They renewed for three years, which was worth about four hundred thousand dollars to us.
+O| So yeah, that's the one that comes to mind.
+
+# t07 | accounting
+S| During year-end close, our books were off by about thirty thousand dollars and nobody knew why.
+T| I was the junior accountant, and my manager asked me to track down the difference.
+A| I compared every bank transaction with the ledger, one week at a time.
+A| I found a refund that had been entered twice and a wire that had been coded to the wrong account.
+R| We closed on time and the auditors had no findings on that account.
+
+# t08 | customer support
+S| I was on a support team where customers waited almost two days for a first reply.
+A| I noticed that about a third of the tickets were the same password reset question.
+A| I wrote a clear help article and a saved reply, and I asked the product team to add a reset link to the login page.
+R| Within a month, password tickets fell by more than half.
+R| Our first-reply time went down to under six hours.
+
+# t09 | student project, no task
+S| In my final year of college I was in a group project with four other people.
+S| Two weeks before the deadline, one teammate stopped answering messages.
+A| I called him instead of texting, and it turned out he was dealing with a family emergency.
+A| We split his part between the rest of us and I took the database section.
+A| I kept a shared checklist so everyone could see what was left.
+R| We handed it in a day early and got an A.
+
+# t10 | restaurant
+O| That's a good question, let me think.
+S| I was a shift lead at a busy restaurant when our dishwasher broke on a Friday night.
+T| I had to keep the kitchen running without making guests wait.
+A| I moved one server to washing dishes by hand and covered her tables myself.
+A| I called the repair company's emergency line and got someone there by eight.
+R| We got through the rush with no complaints, and the machine was fixed before closing.
+
+# t11 | data analyst
+S| Our marketing team believed that email campaigns drove most of our sales.
+T| I was asked to measure how much revenue each channel really brought in.
+A| I joined the email data with the order database using customer IDs.
+A| I built a simple model that compared customers who got the emails with similar customers who didn't.
+A| I presented the results with one chart instead of twenty.
+R| It turned out email drove about twelve percent of sales, not the fifty percent people assumed.
+R| The team moved part of its budget to search ads the next quarter.
+
+# t12 | call center, conflict
+S| A coworker and I kept arguing over who should handle escalated calls.
+T| I wanted to fix it before it started affecting the rest of the team.
+A| I asked him to grab coffee and just listened to his side first.
+A| We agreed to alternate days and wrote it on the team calendar.
+R| The arguments stopped, and we actually ended up covering for each other on busy days.
+
+# t13 | construction
+S| On a school renovation project, the steel delivery was delayed by three weeks.
+T| As the assistant project manager, I needed to keep us from missing the opening date.
+A| I reworked the schedule so the interior crews started in the wing that didn't need steel.
+A| I called two other suppliers and found one that could deliver half the order sooner.
+R| The school opened on time, and the project came in two percent under budget.
+
+# t14 | HR, missing action
+S| Our company had a lot of new hires quitting in their first three months.
+T| I was asked to find out why and reduce early turnover.
+R| A year later, early turnover had dropped from thirty percent to fourteen percent.
+
+# t15 | product manager
+S| Our mobile app had great downloads but most people stopped using it after a week.
+T| I owned the onboarding experience, so I needed to improve retention.
+A| I watched recordings of twenty new users going through the first screens.
+A| I cut the signup form from nine fields to three.
+A| I worked with design to add a short tour that showed one useful feature on day one.
+R| Week-one retention went from twenty-one percent to thirty-four percent.
+O| I'm happy to go into more detail on any part of that.
+
+# t16 | volunteer
+S| I volunteer at a food bank that was running out of volunteers on weekday mornings.
+T| The coordinator asked me to help fill those shifts.
+A| I reached out to two nearby retirement communities and a college club.
+A| I made a one-page sign-up sheet with the shift times and parking information.
+R| Within a month every weekday shift had at least four people.
+
+# t17 | research lab
+S| In the lab, our experiments kept giving different results from one week to the next.
+T| My advisor asked me to find out whether it was the samples or the equipment.
+A| I ran the same sample on two machines every day for two weeks.
+A| I logged the room temperature alongside each run.
+A| The pattern pointed to one machine drifting when the room got warm, so I asked facilities to fix the air flow.
+R| After that our results matched within one percent.
+R| We were able to submit the paper that spring.
+
+# t18 | IT helpdesk
+O| Um, okay.
+S| Our office moved to a new building over a weekend.
+T| I was responsible for making sure all eighty computers worked on Monday morning.
+A| I labeled every machine and cable before the move.
+A| I came in Sunday afternoon and set up and tested each desk.
+R| Only two people had problems on Monday, and both were fixed before nine.
+
+# t19 | logistics, no situation
+T| I had to cut our shipping costs by ten percent without slowing down deliveries.
+A| I looked at every route we ran and found trucks that were leaving half empty.
+A| I combined those routes and moved some deliveries to a cheaper regional carrier.
+R| We saved about fourteen percent in the first quarter, and on-time delivery stayed the same.
+
+# t20 | bank teller
+S| A customer came to my window very upset because a fee had been charged twice.
+T| I wanted to solve it for her right there instead of sending her to another line.
+A| I checked her account history and confirmed the double charge.
+A| I reversed the extra fee and explained what had happened.
+A| I also showed her how to set up a low-balance alert.
+R| She thanked me, and she mentioned me by name in a customer survey.
+
+# t21 | consultant, long situation
+S| I was on a consulting team helping a regional hospital chain.
+S| They had just merged with another chain, so they had two billing systems.
+S| Every month some claims fell between the two systems and were never paid.
+T| My part was to measure how much money was being lost and suggest a fix.
+A| I pulled six months of claims from both systems and matched them.
+A| I found that most lost claims came from one clinic type that the new system didn't recognize.
+R| The client fixed the mapping, and they recovered about two million dollars in the first year.
+
+# t22 | game developer
+S| Our game was dropping frames on older phones, and reviews were getting worse.
+T| I was asked to get it running smoothly on phones from three years ago.
+A| I profiled the game on our oldest test phone.
+A| I found that the particle effects were the biggest problem, so I made a lighter version for low-end devices.
+A| I also cached some textures that were being loaded every frame.
+R| The frame rate on old phones doubled, and our rating went from three point six to four point three.
+
+# t23 | hotel
+O| Great question.
+S| I was working the front desk when a wedding party showed up and we had overbooked by five rooms.
+T| I needed to find rooms for everyone that night.
+A| I called nearby hotels and found five rooms at a partner hotel two blocks away.
+A| I offered those guests a free breakfast and paid for their taxi.
+R| None of them complained, and the bride's family booked with us again the next year.
+
+# t24 | pharmacy, missing result
+S| At the pharmacy, we kept running out of a common blood pressure medicine.
+T| My manager asked me to look at how we were ordering it.
+A| I went through three months of sales and saw that we always ran out on the same day of the week.
+A| I suggested moving our weekly order up by two days.
+
+# t25 | marketing
+S| Our company was launching a new product with a very small budget.
+T| I had to get it in front of small business owners for under five thousand dollars.
+A| I found ten online communities where our customers already hung out and joined the conversations.
+A| I partnered with three newsletters that wrote reviews instead of buying ads.
+R| We got about eleven hundred signups in the first month.
+R| That cost us around four dollars per signup, which was a quarter of what paid ads would have cost.
+
+# t26 | team leadership, filler heavy
+O| Honestly, I think about this one a lot.
+S| I took over a team of five developers who had missed their last three deadlines.
+T| My job was to get them delivering reliably again.
+A| I asked each person what was slowing them down.
+A| I cut our weekly meetings from four to one.
+A| I broke big tasks into pieces that could be finished in two or three days.
+R| We hit our next six deadlines in a row.
+O| Anyway, I hope that gives you a sense of how I work.
+
+# t27 | failure question
+S| Early in my career I promised a client a feature by a date I hadn't checked with my team.
+A| When I realized we couldn't make it, I told the client right away instead of waiting.
+A| I offered them a smaller version on the original date and the full feature two weeks later.
+R| They weren't happy at first, but they accepted the plan and stayed with us.
+R| Since then I always check estimates with the people doing the work before I commit.
+
+# t28 | airline
+S| I was a flight attendant on a flight where a passenger had a panic attack during takeoff.
+T| I had to calm her down while keeping the rest of the cabin calm too.
+A| I sat next to her once we were allowed and talked her through slow breathing.
+A| I asked a passenger to swap seats so she could sit by the window.
+R| She was calm within ten minutes and thanked the whole crew when we landed.
+
+# t29 | short answer
+S| Our website went down the night before a big product launch.
+A| I rolled back the last change and restarted the servers.
+R| The site was back up in twenty minutes.
+
+# t30 | finance analyst
+S| Our department's budget forecasts were usually off by more than fifteen percent.
+T| I was asked to make the next year's forecast more accurate.
+A| I talked to each team lead about their hiring plans instead of just copying last year's numbers.
+A| I built a spreadsheet that updated the forecast every month with actual spending.
+R| That year we finished within three percent of the forecast.

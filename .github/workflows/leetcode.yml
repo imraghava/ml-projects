@@ -16,6 +16,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -30,5 +33,12 @@ jobs:
           for d in leetcode/*/; do
             if [ -f "$d/SolutionTest.kt" ]; then
               (cd "$d" && kotlinc -nowarn Solution.kt SolutionTest.kt -include-runtime -d /tmp/test.jar && java -jar /tmp/test.jar)
+            fi
+          done
+      - name: C# solutions
+        run: |
+          for d in leetcode/*/; do
+            if [ -f "$d/SolutionTest.cs" ]; then
+              (cd "$d" && dotnet run)
             fi
           done

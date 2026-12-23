@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The coach itself: sentence splitting, features, the classifier, sequence decoding and the STAR score.
+       No NuGet packages, so it builds offline and runs the same on the server, in tests and in the browser. -->
+  <PropertyGroup>
+    <RootNamespace>InterviewCoach</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources/model.txt" LogicalName="InterviewCoach.model.txt" />
+  </ItemGroup>
+</Project>

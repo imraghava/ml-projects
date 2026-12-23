@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A tiny self-contained test runner (no xUnit), so the tests run offline too: dotnet run -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>InterviewCoach.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Coach.Core/Coach.Core.csproj" />
+  </ItemGroup>
+</Project>

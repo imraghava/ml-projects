@@ -1,0 +1,87 @@
+# DEV set: 12 hand-written interview answers used ONLY to choose the model's settings
+# (L2 penalty and how much the sentence-order model counts). Same format as test_answers.txt.
+
+# d01 | software
+S| Our nightly data import kept failing about once a week, and nobody trusted the reports.
+T| I volunteered to make it reliable because my team used those reports every morning.
+A| I added logging to every step so I could see where it broke.
+A| I found that a partner's file sometimes arrived late, so I made the job wait and retry.
+R| We went three months without a failed import.
+
+# d02 | nurse
+S| A patient's family was angry because they felt nobody was telling them anything.
+T| As the nurse on duty, I wanted them to feel informed.
+A| I set up a short call with the doctor and the family every afternoon.
+A| I wrote the plan for the day on the whiteboard in the room.
+R| The family calmed down and later said the communication was the best part of the stay.
+
+# d03 | retail, no task
+O| Sure.
+S| I was working at a grocery store during a big snowstorm and half the staff couldn't come in.
+A| I opened only the busiest checkout lanes and moved everyone else to restocking.
+A| I put up signs pointing people to the self-checkout machines.
+R| We stayed open the whole day and sold out of bread and milk by noon.
+
+# d04 | teacher
+S| A student in my class never turned in homework and seemed checked out.
+T| I wanted to find out what was going on before he failed the term.
+A| I talked to him after class and learned he was working evenings to help his family.
+A| I let him do the work during study hall and checked in with him twice a week.
+R| He passed the class and later told me it was the first time a teacher had asked.
+
+# d05 | analyst
+S| Our sales team was spending hours every week building the same report by hand.
+T| I wanted to give them that time back.
+A| I wrote a script that pulled the numbers from our database every Monday morning.
+A| I sent the report to the team automatically with a short summary at the top.
+R| It saved them about six hours a week.
+O| That was a fun one.
+
+# d06 | manager, missing result
+S| Two people on my team had very different ideas about how to design a new feature.
+T| I needed them to agree so we could start building.
+A| I asked each of them to write a one-page proposal.
+A| We met together and scored both ideas against what the customer had asked for.
+
+# d07 | customer service
+S| A customer called because his order had been lost twice.
+T| I needed to make it right and keep him as a customer.
+A| I shipped a replacement with overnight delivery at no charge.
+A| I called him the next day to confirm it arrived.
+R| He left a five-star review and placed another order that month.
+
+# d08 | engineer
+S| Our team's code reviews were taking almost a week, which slowed every release.
+A| I suggested a rule that every pull request gets a first review within one working day.
+A| I set up a small bot that reminded reviewers in our chat.
+R| Average review time dropped to under two days.
+
+# d09 | volunteer
+O| Let me think about that for a second.
+S| I coached a youth soccer team that lost every game in the first half of the season.
+T| I wanted the kids to enjoy playing again.
+A| I changed practice to more small games and fewer drills.
+A| I gave every player a turn as captain.
+R| We won three of our last five games, and almost everyone signed up again.
+
+# d10 | operations
+S| Our office kept running out of basic supplies like printer paper.
+T| I was asked to fix the ordering process.
+A| I made a simple shared list where anyone could note what was running low.
+A| I placed one order every Thursday based on that list.
+R| We didn't run out of anything for the rest of the year.
+
+# d11 | finance
+S| Our travel expenses had grown much faster than the rest of the budget.
+T| The CFO asked me to find savings without banning travel.
+A| I grouped every trip by purpose and found that many internal meetings could be video calls.
+A| I worked with the travel agency to get a company rate at three hotels we used often.
+R| Travel costs fell by twenty-two percent the next year.
+R| I learned that people accept a change more easily when they see the numbers behind it.
+
+# d12 | student
+S| In a hackathon, our team's idea stopped working six hours before the demo.
+T| I had to decide quickly whether to fix it or change direction.
+A| I suggested we keep the part that worked and drop the rest.
+A| I rebuilt the demo around that smaller feature.
+R| We placed second out of thirty teams.
