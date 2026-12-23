@@ -65,6 +65,18 @@ jobs:
                             commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
           print(f"Published: https://huggingface.co/spaces/{repo}")
           PY
+      - name: Check the live Space serves the new build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          space=https://imraghava-resolution-keeper.static.hf.space
+          want=$(grep -o 'resolution-[0-9a-f]\{12\}' dist/sw.js)
+          for i in $(seq 1 30); do
+            got=$(curl -sf "$space/sw.js" | grep -o 'resolution-[0-9a-f]\{12\}' || true)
+            page=$(curl -sf "$space/" | grep -c "Resolution Keeper" || true)
+            if [ "$got" = "$want" ] && [ "$page" -gt 0 ]; then echo "Live Space serves $want"; exit 0; fi
+            sleep 10
+          done
+          echo "::error::the Space did not serve $want (got '$got')"; exit 1
       - name: Keep a copy of the built site on a branch (for recording the demo)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
