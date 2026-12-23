@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(url)
     page.wait_for_selector(".ring-num", timeout=60_000)
-    first = page.inner_text(".ring-num")
+    first = page.text_content(".ring-num")
     tags = page.locator(".sent .tag").all_inner_texts()
     print(f"example answer: score {first}, parts {tags}")
     assert tags[:2] == ["Situation", "Situation"] and "Result" in tags, tags
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     assert "result" in tips.lower()
     page.fill("#answer", "I fixed the bug. Errors dropped by 40 percent.")
     page.wait_for_timeout(300)
-    print("typed answer: score", page.inner_text(".ring-num"))
+    print("typed answer: score", page.text_content(".ring-num"))
     page.wait_for_selector(".results tr.best", timeout=10_000)
     assert not errors, errors
     browser.close()
