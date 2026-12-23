@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Resolution Keeper: will your New Year habit stick?</title>
+  <meta name="description" content="A New Year habit tracker that predicts which habits will stick. Kotlin compiled to JavaScript, with a logistic regression trained on streaks. Works offline.">
+  <meta name="theme-color" content="#14213d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Resolutions">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="40" height="40">
+      <div>
+        <h1>Resolution Keeper</h1>
+        <p class="sub">Track your New Year habits. A model trained in Kotlin predicts which ones will stick.</p>
+      </div>
+    </div>
+    <nav>
+      <button class="tab active" data-tab="habits">My habits</button>
+      <button class="tab" data-tab="game">Today-you vs future-you</button>
+      <button class="tab" data-tab="how">How it works</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="loading">Loading the Kotlin engine…</div>
+
+    <section id="habits" class="panel" hidden>
+      <div class="today-line"><span id="todayLabel"></span><span id="sampleNote" class="muted"></span></div>
+      <div id="habitList"></div>
+      <form id="addForm" class="card add">
+        <h3>Add a habit</h3>
+        <input id="newName" placeholder="e.g. Walk 30 minutes" maxlength="40" required>
+        <label class="check"><input type="checkbox" id="newCommit"> I've made a commitment (told a friend, put money on it)</label>
+        <button type="submit" class="primary">Add habit</button>
+      </form>
+      <p class="muted small">Your habits stay in this browser only. Predictions start after 7 days and use your first 4 weeks.
+        The model was trained on simulated people, so treat it as a coach, not a fortune teller.</p>
+    </section>
+
+    <section id="game" class="panel" hidden>
+      <div class="card">
+        <h2>The game between today-you and future-you</h2>
+        <p>Future-you gets the benefit of the habit. Today-you pays the effort, and only counts part of that benefit:
+          economists call this <b>present bias</b>. Each day you do it, the habit gets easier (more automatic); skipping lets it fade.
+          A <b>commitment device</b> changes today-you's payoff, the way Ulysses had himself tied to the mast.</p>
+        <div class="sliders">
+          <label>How much today-you counts the future: <b id="betaOut"></b>
+            <input type="range" id="beta" min="0.3" max="1" step="0.05" value="0.6"></label>
+          <label>Commitment stake: <b id="stakeOut"></b>
+            <input type="range" id="stake" min="0" max="0.5" step="0.05" value="0"></label>
+          <button id="newPerson" class="ghost">Another person</button>
+        </div>
+        <div id="lifeStrip" class="strip"></div>
+        <svg id="lifeChart" viewBox="0 0 700 180" class="chart"></svg>
+        <p id="lifeVerdict" class="verdict"></p>
+      </div>
+      <div class="card">
+        <h3>Out of 300 simulated people: how many keep it to week 10?</h3>
+        <svg id="cohortChart" viewBox="0 0 700 260" class="chart"></svg>
+        <p class="muted small">Inside this simulator only: the rules are mine, so this shows the logic of commitment, not a measured effect on real people.</p>
+      </div>
+    </section>
+
+    <section id="how" class="panel" hidden>
+      <div class="card">
+        <h2>How the prediction works</h2>
+        <p>The model sees only your check-ins: share of days done, the last week, the trend, your current and longest streak,
+          how often you missed two days in a row, whether weekends slip, and whether you made a commitment.
+          A <b>logistic regression</b> (fitted by Newton's method, written in Kotlin) turns those into a chance that the habit is still going in
+          <b>week 10</b> (done on at least 5 of days 64-70). There's one model for each checkpoint: day 7, 14, 21 and 28.</p>
+        <p>It's trained on <span id="nTrain"></span> simulated people and tested on <span id="nTest"></span> others it never saw,
+          plus a <b>harder world</b> where the New Year buzz fades faster and life gets in the way more.</p>
+        <div id="resultsTable"></div>
+        <h3>Is "70%" really 70%?</h3>
+        <div id="calTable"></div>
+      </div>
+      <div class="card">
+        <h3>Re-train it in your browser</h3>
+        <p>This runs the same Kotlin code (compiled to JavaScript): simulate 4,000 new people, fit the day-21 model, test it on 2,000 more.</p>
+        <button id="retrain" class="primary">Re-train now</button>
+        <p id="retrainOut" class="verdict"></p>
+      </div>
+      <div class="card">
+        <h3>Be fair about it</h3>
+        <ul>
+          <li><b>All the people are simulated.</b> I wrote the rules (present bias, a fading New Year buzz, habit strength that builds on a curve, bad patches, weekends).
+            The model learns that world. Real habits are messier, and the real accuracy is unknown until it's tested on real check-ins.</li>
+          <li>The simple baseline, "how many days have you done so far", is already strong. The model adds a modest, consistent gain on top of it.</li>
+          <li>It's a chance, not a verdict. Use it as a nudge: the reasons show what would raise it.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Kotlin → JavaScript (Kotlin/JS) · runs in your browser, no server · <a href="https://github.com/imraghava/ml-projects/tree/main/15-resolution-keeper">source code</a> · Raghava Mahankali
+  </footer>
+
+  <script src="js/resolution.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
