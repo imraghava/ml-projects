@@ -6,3 +6,9 @@ node_modules/
 android/
 scripts/empty-feed/
 demo/out/
+demo/frames/
+demo/frames_mobile/
+demo/composed/
+demo/images/
+demo/reel.mp4
+demo/still_*
