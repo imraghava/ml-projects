@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.imraghava.giftfinder",
+  "appName": "Gift Finder",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#091a15" }
+}

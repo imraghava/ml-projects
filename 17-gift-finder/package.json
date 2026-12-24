@@ -1,0 +1,14 @@
+{
+  "name": "gift-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gift Finder: Capacitor wraps the Flutter web app as an Android APK.",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}

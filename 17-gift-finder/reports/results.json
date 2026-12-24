@@ -1,0 +1,239 @@
+{
+  "catalog_gifts": 150,
+  "train_gifts": 120,
+  "new_gifts": 30,
+  "new_gift_names": [
+    "Pasta-making class for two",
+    "Pizza stone and peel",
+    "Cocktail shaker set",
+    "Compact espresso machine",
+    "Coffee subscription, 3 months",
+    "E-reader",
+    "Old-library scented candle",
+    "Bookshop gift card",
+    "Cooperative board game",
+    "Wireless game controller",
+    "1,000-piece jigsaw puzzle",
+    "Escape-room night for four",
+    "Gaming headset",
+    "Wooden chess set",
+    "Massage gun",
+    "Resistance bands set",
+    "National parks annual pass",
+    "Universal travel adapter",
+    "Custom pet portrait",
+    "Paint-by-numbers kit",
+    "Bonsai starter kit",
+    "Houseplant subscription, 3 months",
+    "Raised garden bed",
+    "Terrarium kit",
+    "Fun patterned socks, 3 pairs",
+    "Illustrated canvas tote bag",
+    "Engraved pet tag and collar",
+    "Small cat tree",
+    "Custom photo book",
+    "\"Open when\" letters kit"
+  ],
+  "people": {
+    "train": 4000,
+    "dev": 600,
+    "test": 2000
+  },
+  "training_examples": 120000,
+  "training_positive_share": 0.0673,
+  "features": 345,
+  "l2_grid": [
+    {
+      "l2": 0.00001,
+      "dev_ndcg_at_10": 0.619
+    },
+    {
+      "l2": 0.0001,
+      "dev_ndcg_at_10": 0.6188
+    },
+    {
+      "l2": 0.001,
+      "dev_ndcg_at_10": 0.6125
+    },
+    {
+      "l2": 0.003,
+      "dev_ndcg_at_10": 0.6011
+    }
+  ],
+  "chosen_l2": 0.00001,
+  "beta_grid": [
+    {
+      "beta": 0.0,
+      "dev_ndcg_at_10": 0.619
+    },
+    {
+      "beta": 0.25,
+      "dev_ndcg_at_10": 0.6418
+    },
+    {
+      "beta": 0.5,
+      "dev_ndcg_at_10": 0.6472
+    },
+    {
+      "beta": 1.0,
+      "dev_ndcg_at_10": 0.645
+    },
+    {
+      "beta": 1.5,
+      "dev_ndcg_at_10": 0.6241
+    }
+  ],
+  "chosen_beta": 0.5,
+  "train_log_loss": 0.1202,
+  "test_all_gifts": {
+    "random": {
+      "top_pick_is_favourite": 0.0645,
+      "hit_at_5": 0.292,
+      "precision_at_5": 0.067,
+      "ndcg_at_10": 0.0549,
+      "over_budget_in_top5": 0.3355,
+      "unsuitable_in_top5": 0.4939
+    },
+    "popularity": {
+      "top_pick_is_favourite": 0.349,
+      "hit_at_5": 0.7555,
+      "precision_at_5": 0.252,
+      "ndcg_at_10": 0.2195,
+      "over_budget_in_top5": 0.0974,
+      "unsuitable_in_top5": 0.4179
+    },
+    "tag_rules": {
+      "top_pick_is_favourite": 0.754,
+      "hit_at_5": 0.977,
+      "precision_at_5": 0.6263,
+      "ndcg_at_10": 0.554,
+      "over_budget_in_top5": 0.0072,
+      "unsuitable_in_top5": 0.0
+    },
+    "model": {
+      "top_pick_is_favourite": 0.821,
+      "hit_at_5": 0.993,
+      "precision_at_5": 0.6916,
+      "ndcg_at_10": 0.6301,
+      "over_budget_in_top5": 0.0218,
+      "unsuitable_in_top5": 0.0
+    },
+    "hybrid": {
+      "top_pick_is_favourite": 0.8675,
+      "hit_at_5": 0.996,
+      "precision_at_5": 0.7167,
+      "ndcg_at_10": 0.6559,
+      "over_budget_in_top5": 0.023,
+      "unsuitable_in_top5": 0.0
+    }
+  },
+  "test_new_gifts": {
+    "random": {
+      "top_pick_is_favourite": 0.155,
+      "hit_at_5": 0.633,
+      "precision_at_5": 0.1674,
+      "ndcg_at_10": 0.2217,
+      "over_budget_in_top5": 0.3599,
+      "unsuitable_in_top5": 0.4367
+    },
+    "tag_rules": {
+      "top_pick_is_favourite": 0.8215,
+      "hit_at_5": 0.996,
+      "precision_at_5": 0.6113,
+      "ndcg_at_10": 0.7597,
+      "over_budget_in_top5": 0.0678,
+      "unsuitable_in_top5": 0.0612
+    },
+    "model": {
+      "top_pick_is_favourite": 0.8035,
+      "hit_at_5": 0.997,
+      "precision_at_5": 0.6518,
+      "ndcg_at_10": 0.7854,
+      "over_budget_in_top5": 0.0412,
+      "unsuitable_in_top5": 0.0859
+    },
+    "hybrid": {
+      "top_pick_is_favourite": 0.8035,
+      "hit_at_5": 0.997,
+      "precision_at_5": 0.6518,
+      "ndcg_at_10": 0.7854,
+      "over_budget_in_top5": 0.0412,
+      "unsuitable_in_top5": 0.0859
+    }
+  },
+  "relevant": {
+    "all_gifts": "true top 10 of 150 for each person",
+    "new_gifts": "true top 5 of the 30 held-out gifts"
+  },
+  "learned_links": [
+    {
+      "asked": "Fashion",
+      "gift": "Art & crafts",
+      "weight": 1.0668
+    },
+    {
+      "asked": "Wellness",
+      "gift": "Fitness",
+      "weight": 1.0622
+    },
+    {
+      "asked": "Gardening",
+      "gift": "Cooking",
+      "weight": 0.822
+    },
+    {
+      "asked": "Gardening",
+      "gift": "Art & crafts",
+      "weight": 0.7637
+    },
+    {
+      "asked": "Music",
+      "gift": "Tech",
+      "weight": 0.7535
+    },
+    {
+      "asked": "Games",
+      "gift": "Tech",
+      "weight": 0.7507
+    },
+    {
+      "asked": "Outdoors",
+      "gift": "Fitness",
+      "weight": 0.7463
+    },
+    {
+      "asked": "Art & crafts",
+      "gift": "Gardening",
+      "weight": 0.7055
+    }
+  ],
+  "mean_same_interest_weight": 2.3407,
+  "budget_weights": [
+    [
+      0.402,
+      0.6129,
+      -1.264,
+      -0.2017
+    ],
+    [
+      -1.3631,
+      -0.5592,
+      -1.1223,
+      -0.9194
+    ],
+    [
+      -1.0382,
+      -0.5512,
+      -0.872,
+      -2.4493
+    ],
+    [
+      -0.4854,
+      -0.17,
+      -0.7571,
+      -0.176
+    ]
+  ],
+  "over_budget_weight": -10.6041,
+  "not_suitable_weight": -6.8553
+}

@@ -72,3 +72,11 @@ demo/list.txt
 15-resolution-keeper/demo/composed/
 15-resolution-keeper/demo/images/
 15-resolution-keeper/demo/reel.mp4
+17-gift-finder/app/build/
+17-gift-finder/app/.dart_tool/
+17-gift-finder/core/.dart_tool/
+17-gift-finder/android/
+17-gift-finder/node_modules/
+17-gift-finder/demo/frames/
+17-gift-finder/demo/composed/
+17-gift-finder/demo/out/

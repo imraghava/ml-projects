@@ -23,6 +23,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - uses: dart-lang/setup-dart@v1
       - name: Get the Kotlin compiler
         run: |
           curl -sSL -o /tmp/kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.3.0/kotlin-compiler-2.3.0.zip
@@ -40,5 +41,12 @@ jobs:
           for d in leetcode/*/; do
             if [ -f "$d/SolutionTest.cs" ]; then
               (cd "$d" && dotnet run)
+            fi
+          done
+      - name: Dart solutions
+        run: |
+          for d in leetcode/*/; do
+            if [ -f "$d/solution_test.dart" ]; then
+              (cd "$d" && dart run solution_test.dart)
             fi
           done

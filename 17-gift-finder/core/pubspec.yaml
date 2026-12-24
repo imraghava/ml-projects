@@ -1,0 +1,6 @@
+name: gift_core
+description: Gift Finder's recommender, in plain Dart (no packages), shared by the Flutter app, the trainer and the tests.
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: ^3.5.0
