@@ -42,7 +42,10 @@ def main():
         press("$25 to $50")
         pg.get_by_text("Top picks").wait_for()
         snap("Six picks,\nwith the reasons", 5)
-        pg.mouse.wheel(0, 600)
+        pg.mouse.move(195, 400)
+        for _ in range(22):
+            pg.mouse.wheel(0, 250)
+            pg.wait_for_timeout(150)
         snap("Links it learned:\nreading fans like coffee", 5)
         press("Start over")
         press("Kid (under 12)")
