@@ -32,7 +32,11 @@ with sync_playwright() as p:
     first = page.get_by_text(re.compile(r"^1\. ")).first.text_content()
     print("top pick for a cozy coffee-and-books partner:", first)
     assert "coffee" in first.lower() or "read" in first.lower() or "book" in first.lower(), first
-    page.get_by_role("button", name="How it works").click()
+    nav = page.get_by_role("tab", name=re.compile("How it works"))
+    if nav.count() == 0:
+        nav = page.get_by_text("How it works")
+    print("navigation:", nav.count(), "match(es)")
+    nav.first.click()
     page.get_by_text("All 150 gifts").wait_for(timeout=10_000)
     assert not errors, errors
     browser.close()
