@@ -68,8 +68,8 @@ def cover():
     text(c, "DAY 11  ·  R + WEBR", 110, 170, 28, SKY, 1, "bold")
     text(c, "A fair Secret Santa,", 110, 270, 76, WHITE, 1, "bold")
     text(c, "drawn in R.", 110, 362, 76, GREEN, 1, "bold")
-    for i, ln in enumerate(["Couples, households and last year's pairs: every valid",
-                            "draw equally likely, shown as loops of givers."]):
+    for i, ln in enumerate(["Couples, households, last year's pairs:",
+                            "every valid draw equally likely."]):
         text(c, ln, 110, 450 + i * 44, 32, MUTED)
     stat(c, 110, 580, 330, f"{HAT:.1f} pts", "paper hat's biggest gap", RED)
     stat(c, 470, 580, 330, f"{APP:.1f} pts", "this app (just noise)", GREEN)
@@ -119,7 +119,7 @@ def story():
     text(c, "Drawing names", 540, 200, 72, WHITE, 1, "bold", "center")
     text(c, "this year?", 540, 290, 72, GREEN, 1, "bold", "center")
     text(c, "A fair draw with your rules, in seconds", 540, 370, 34, MUTED, 1, align="center")
-    ph = load(os.path.join(MOB, "01.png"), 600)
+    ph = load(os.path.join(MOB, "02.png"), 600)
     paste(c, ph, 240, 450, crop_h=1080)
     text(c, "Free, no sign-up, works offline", 540, 1640, 32, WHITE, 1, "bold", "center")
     text(c, "Try it free: tap the link below", 540, 1720, 36, GREEN, 1, "bold", "center")

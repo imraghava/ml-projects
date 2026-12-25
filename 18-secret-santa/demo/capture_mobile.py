@@ -28,9 +28,9 @@ def main():
             pg.get_by_role("button", name=label).first.click()
             pg.wait_for_timeout(400)
 
-        def to(sel):
-            pg.locator(sel).first.scroll_into_view_if_needed()
-            pg.wait_for_timeout(400)
+        def to(sel, block="start"):
+            pg.evaluate("([s, b]) => document.querySelector(s).scrollIntoView({block: b})", [sel, block])
+            pg.wait_for_timeout(500)
 
         pg.goto(URL)
         pg.wait_for_selector("body[data-ready]", timeout=120_000)
@@ -40,11 +40,11 @@ def main():
         to(".stats")
         snap("Every valid draw\nequally likely", 5)
         pg.locator("#reveal .name", has_text="Grace").click()
-        to("#secret")
+        to("#secret", "center")
         snap("Pass the phone:\nonly you see yours", 4)
         press("Hide it")
         press("Show the whole draw (organiser)")
-        to("#graph svg")
+        to("#graph")
         snap("Who gives to whom,\nas loops", 5)
         pg.get_by_role("tab", name="Is the hat fair?").click()
         press("Run 2,000 draws each")

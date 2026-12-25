@@ -30,7 +30,7 @@ def shot(frame: int) -> str:
     return out
 
 
-TICK, HOLD = 0.52, 2
+TICK, HOLD = 0.45, 2
 SEQ = [s for s in STEPS for _ in range(1 if s["hold"] == 1 else s["hold"] * HOLD)]
 
 
@@ -80,7 +80,7 @@ SCENES = [
                              ("Learned model (lm)", B["model"]["mae_bits"], GREEN)],
                             lambda v: f"{v:.2f} bits", max(B["poisson"]["mae_bits"] * 1.1, 0.2)), 8),
     ("07_results", stats_scene("RESULTS", "Held-out tests", [
-        (f"{T['model']['mae_bits']:.2f} bits", f"error, 4-14 people\n(row product {T['row_product']['mae_bits']:.2f})", GREEN),
+        (f"{T['model']['mae_bits']:.2f} bits", f"error, {T['people']['min']}-{T['people']['max']} people\n(row product {T['row_product']['mae_bits']:.2f})", GREEN),
         (f"{M['model']:.2f} bits", f"error, 20-40 people\n(row product {M['row_product']:.2f})", AMBER),
         (f"{S['worst']['hat'] * 100:.1f}%", f"hat: {S['worst']['giver']} -> {S['worst']['recipient']}\n(fair: {S['worst']['fair'] * 100:.1f}%)", RED),
         ("16", "automated tests\n(native R + webR)", SKY),

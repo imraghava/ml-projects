@@ -28,6 +28,10 @@ def main():
             pg.get_by_role("button", name=label).first.click()
             pg.wait_for_timeout(400)
 
+        def to(sel, block="start"):
+            pg.evaluate("([s, b]) => document.querySelector(s).scrollIntoView({block: b})", [sel, block])
+            pg.wait_for_timeout(600)
+
         def scroll(dy):
             pg.mouse.move(800, 500)
             pg.mouse.wheel(0, dy)
@@ -43,14 +47,13 @@ def main():
         snap("Pass the phone: each person sees only their own match", 5, "reveal")
         press("Hide it")
         press("Show the whole draw (organiser)")
-        scroll(420)
+        to(".organiser")
         snap("The organiser view: loops of givers", 6, "graph")
-        scroll(-2000)
         press("Draw again")
         press("Show the whole draw (organiser)")
-        scroll(420)
+        to(".organiser")
         snap("Draw again: a different fair draw", 4, "again")
-        scroll(-2000)
+        to("header")
         pg.fill("#rules", pg.input_value("#rules") + "\nAsha -> Cara\nAsha -> Dev\nAsha -> Ella\nAsha -> Farid\nAsha -> Grace\nAsha -> Hiro")
         press("Draw names")
         pg.get_by_text("No draw possible").wait_for()
