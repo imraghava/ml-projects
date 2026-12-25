@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Secret Santa Matcher</title>
+  <meta name="description" content="Fair Secret Santa draws with your rules (couples, last year), shown as a picture. R runs in your browser with webR.">
+  <meta name="theme-color" content="#0b1324">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="" width="44" height="44">
+      <div>
+        <h1>Secret Santa Matcher</h1>
+        <p class="sub">Fair draws with your rules, and a picture of who gives to whom. Written in R, running in your browser.</p>
+      </div>
+    </div>
+    <p id="status" class="status" role="status">Starting R in your browser…</p>
+  </header>
+
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-draw" aria-selected="true" aria-controls="panel-draw">Draw</button>
+    <button role="tab" id="tab-fair" aria-selected="false" aria-controls="panel-fair">Is the hat fair?</button>
+    <button role="tab" id="tab-how" aria-selected="false" aria-controls="panel-how">How it works</button>
+  </nav>
+
+  <main>
+    <section id="panel-draw" role="tabpanel" aria-labelledby="tab-draw">
+      <div class="grid">
+        <div class="card inputs">
+          <label for="people">People <span class="hint">one per line</span></label>
+          <textarea id="people" rows="8" spellcheck="false"></textarea>
+          <label for="rules">Rules <span class="hint">one per line</span></label>
+          <textarea id="rules" rows="6" spellcheck="false"></textarea>
+          <p class="help"><b>Asha &amp; Ben</b> a couple: they won't draw each other.<br>
+            <b>Grace -&gt; Asha</b> Grace won't give to Asha (say, she had her last year).<br>
+            <b>Ella &amp; Farid &amp; Hiro</b> one household: nobody draws anyone else in it.</p>
+          <div class="buttons">
+            <button id="draw" class="primary" disabled>Draw names</button>
+            <button id="sample" class="ghost">Use the sample</button>
+            <button id="clear" class="ghost">Clear</button>
+          </div>
+        </div>
+
+        <div class="card result" id="result" aria-live="polite">
+          <div class="empty">
+            <div class="big">🎁</div>
+            <p>Add your people and rules, then press <b>Draw names</b>.</p>
+            <p class="muted">Every valid draw is equally likely, which a paper hat can't promise (see <b>Is the hat fair?</b>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-fair" role="tabpanel" aria-labelledby="tab-fair" hidden>
+      <div class="card">
+        <h2>Is the paper hat fair?</h2>
+        <p>At a party people draw a slip in turn. Draw yourself or your partner, and you put it back and draw again; if nobody valid is left, everyone starts over. It always ends in a valid draw, but some pairings come up more often than they should. This check uses the people and rules on the <b>Draw</b> tab.</p>
+        <div class="buttons"><button id="fair" class="primary" disabled>Run 2,000 draws each</button></div>
+        <div id="fair-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="panel-how" role="tabpanel" aria-labelledby="tab-how" hidden>
+      <div class="card prose" id="how"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/imraghava/ml-projects/tree/main/18-secret-santa">Code, tests and results on GitHub</a> ·
+    Raghava Mahankali · Nothing you type leaves your browser.
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

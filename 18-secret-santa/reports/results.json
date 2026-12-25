@@ -1,0 +1,112 @@
+{
+  "model": {
+    "chosen": "correction_n2",
+    "weights": "n_squared",
+    "dev_mae_bits": 0.0408,
+    "dev_mae_bits_row_product": 0.0766,
+    "features": [
+      "col_minus_row",
+      "mutual_n",
+      "mutual_n2",
+      "poisson_n",
+      "poisson_n2",
+      "row_product_n",
+      "row_product_n2",
+      "inv_n",
+      "inv_n2"
+    ],
+    "train_groups": 3000,
+    "train_people": "4-16",
+    "dev_groups": 300,
+    "dev_people": "17-18"
+  },
+  "test": {
+    "groups": 1500,
+    "people": {
+      "min": 4,
+      "max": 16
+    },
+    "mean_true_bits": 18.3191,
+    "poisson": {
+      "mae_bits": 0.7648,
+      "median_bits": 0.3211,
+      "p90_bits": 1.8673,
+      "within_1_bit": 0.8
+    },
+    "row_product": {
+      "mae_bits": 0.2376,
+      "median_bits": 0.1352,
+      "p90_bits": 0.4784,
+      "within_1_bit": 0.9627
+    },
+    "model": {
+      "mae_bits": 0.1276,
+      "median_bits": 0.0552,
+      "p90_bits": 0.335,
+      "within_1_bit": 0.9867
+    }
+  },
+  "bigger_groups": {
+    "groups": 150,
+    "people": {
+      "min": 19,
+      "max": 20
+    },
+    "mean_true_bits": 54.913,
+    "poisson": {
+      "mae_bits": 0.5481,
+      "median_bits": 0.1322,
+      "p90_bits": 0.6843,
+      "within_1_bit": 0.9
+    },
+    "row_product": {
+      "mae_bits": 0.0494,
+      "median_bits": 0.0395,
+      "p90_bits": 0.0832,
+      "within_1_bit": 1
+    },
+    "model": {
+      "mae_bits": 0.0291,
+      "median_bits": 0.0145,
+      "p90_bits": 0.0596,
+      "within_1_bit": 1
+    }
+  },
+  "big_groups_monte_carlo": {
+    "groups": 60,
+    "usable": 51,
+    "shuffles": 50000,
+    "median_share_valid": 0.1233,
+    "poisson": 0.0839,
+    "row_product": 0.0374,
+    "model": 0.0154
+  },
+  "fairness": {
+    "groups": 40,
+    "draws_per_group": 2000,
+    "hat_mean_max_gap": 0.1021,
+    "exact_mean_max_gap": 0.0202,
+    "mcmc_mean_max_gap": 0.0286,
+    "hat_worst": 0.2138,
+    "exact_worst": 0.03,
+    "mcmc_worst": 0.3333,
+    "hat_over_5pp": 0.975,
+    "exact_over_5pp": 0,
+    "mcmc_over_5pp": 0.025
+  },
+  "sample_group": {
+    "people": 8,
+    "rules": "Asha & Ben\nCara & Dev\nElla & Farid\nGrace -> Asha\nHiro -> Cara",
+    "valid_draws": 4528,
+    "bits": 12.1447,
+    "hat_draws": 20000,
+    "worst": {
+      "giver": "Grace",
+      "recipient": "Farid",
+      "hat": 0.2289,
+      "fair": 0.1643
+    },
+    "hat_max_gap": 0.0646
+  },
+  "exact_max": 18
+}

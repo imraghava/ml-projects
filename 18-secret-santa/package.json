@@ -1,0 +1,20 @@
+{
+  "name": "secret-santa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Secret Santa Matcher: webR (R in the browser) for the site and Node; Capacitor wraps the site as an Android APK.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/rscript.mjs tests/run_tests.R",
+    "train": "node scripts/rscript.mjs train/train.R"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "webr": "0.6.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}

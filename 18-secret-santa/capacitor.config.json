@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.imraghava.secretsanta",
+  "appName": "Secret Santa",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0b1324" }
+}
