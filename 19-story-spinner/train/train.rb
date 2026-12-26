@@ -7,6 +7,7 @@
 # Everything is deterministic (fixed seeds, sorted keys), so a re-run gives the same numbers.
 require_relative "../lib/story"
 require "set"
+require "fileutils"
 
 DATA = ARGV[0] || "data/gutenberg"
 REPORTS = ARGV[1] || "reports"
@@ -164,7 +165,7 @@ results = {
   examples: examples,
 }
 
-Dir.mkdir(REPORTS) unless Dir.exist?(REPORTS)
+FileUtils.mkdir_p(REPORTS)
 File.write(File.join(REPORTS, "results.json"), Story::JSONOut.dump(results) + "\n")
 
 names = Story::STYLES.to_h { |s| [s[:id], s[:name]] }
@@ -194,7 +195,7 @@ examples.each { |id, txt| md << "**#{names[id]}:** #{txt.gsub("\n\n", ' / ')}\n\
 File.write(File.join(REPORTS, "RESULTS.md"), md)
 
 dir = File.dirname(MODEL_FILE)
-Dir.mkdir(dir) unless Dir.exist?(dir)
+FileUtils.mkdir_p(dir)
 File.binwrite(MODEL_FILE, Marshal.dump({ styles: Story::STYLES, vocab: vocab, models: models,
                                          config: best.slice(:order, :min_count) }))
 log "wrote #{REPORTS}/results.json, RESULTS.md and #{MODEL_FILE} (#{File.size(MODEL_FILE)} bytes) in #{(Time.now - t_start).round}s"
