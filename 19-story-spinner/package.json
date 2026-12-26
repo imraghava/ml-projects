@@ -1,0 +1,21 @@
+{
+  "name": "story-spinner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Story Spinner: ruby.wasm (Ruby in the browser) for the site and Node; Capacitor wraps the site as an Android APK.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/ruby.mjs tests/run_tests.rb"
+  },
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@ruby/3.4-wasm-wasi": "2.10.1",
+    "@ruby/wasm-wasi": "2.10.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0"
+  }
+}
