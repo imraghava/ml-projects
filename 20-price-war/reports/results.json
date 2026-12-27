@@ -404,29 +404,29 @@
     },
     "shipped": [
         {
-            "seed": 1095,
-            "gain": 87.9
+            "seed": 1022,
+            "gain": 86.8
         },
         {
-            "seed": 1024,
-            "gain": 88.6
+            "seed": 1023,
+            "gain": 86.8
         },
         {
-            "seed": 1099,
-            "gain": 88.7
+            "seed": 1039,
+            "gain": 86.8
         },
         {
-            "seed": 1002,
-            "gain": 87.7
+            "seed": 1051,
+            "gain": 86.8
         },
         {
-            "seed": 1041,
-            "gain": 88.8
+            "seed": 1090,
+            "gain": 86.8
         },
         {
-            "seed": 1032,
-            "gain": 88.9
+            "seed": 1044,
+            "gain": 96.9
         }
     ],
-    "seconds": 78.7
+    "seconds": 79.7
 }

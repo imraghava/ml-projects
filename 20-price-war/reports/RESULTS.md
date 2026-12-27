@@ -1,6 +1,6 @@
 # Results
 
-Written by `train/train.php` (78.7 s). Simulated market (logit demand, Calvano et al. 2020), 15 prices from 1.428 to 1.970. Competitive (Nash) price 1.473, monopoly price 1.925.
+Written by `train/train.php` (79.7 s). Simulated market (logit demand, Calvano et al. 2020), 15 prices from 1.428 to 1.970. Competitive (Nash) price 1.473, monopoly price 1.925.
 
 Profit gain: 0% = the competitive profit, 100% = what a monopoly (or a perfect cartel) would make.
 

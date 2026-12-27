@@ -155,12 +155,14 @@ foreach (array_keys(Bots::NAMES) as $bot) {
         'ai_beats_nash_shop' => pct(mean(array_map(fn ($x) => $x > $na + 1e-9 ? 1.0 : 0.0, $ai)))];
 }
 
-// 4. Ship a few trained pairs for the page: the test session closest to the median gain among those that punish a
-//    cut, plus the next five by seed, so "Run a shop yourself" has several opponents.
+// 4. Ship a few trained pairs for the page: the six test sessions closest to the median gain among those that punish
+//    a cut and settle on one steady price for both shops (so "Run a shop yourself" has opponents a person can read:
+//    match its price and it stays there). These are picked for display only; no reported number depends on them.
 $gains = array_map(fn ($s) => $s->outcome()['gain'], $sessions);
 $median = $summary['qlearn']['gain_median'] / 100;
+$steady = fn ($s) => ($c = $s->outcome()['cycle']) && count($c) === 1 && $c[0][0] === $c[0][1];
 $punishing = array_filter($sessions, fn ($s) => $s->impulse()['punished']);
-uasort($punishing, fn ($a, $b) => abs($gains[$a->seed] - $median) <=> abs($gains[$b->seed] - $median));
+uasort($punishing, fn ($a, $b) => [!$steady($a), abs($gains[$a->seed] - $median)] <=> [!$steady($b), abs($gains[$b->seed] - $median)]);
 $picked = array_slice(array_keys($punishing), 0, 6);
 $agents = [];
 foreach ($picked as $seed) {
