@@ -58,10 +58,13 @@ def main():
         snap("...and Shop B punishes it, then both go back up", 8, "cut_done")
         tab("Run a shop yourself")
         snap("Now you run Shop B against a trained AI", 4, "play0", wait=300)
+        # After the cut, play what the AI's own trained rival would play (its greedy rule): that is the price war and the
+        # way back the pair learned together. (Holding your price after a cut, the AI keeps punishing.)
         for i, (k, cap, hold) in enumerate([(9, "Match the AI's price", 2), (9, "Match the AI's price", 2),
-                                            (9, "It stays high: both do well", 3), (6, "Undercut it once...", 3),
-                                            (9, "...and it fights back", 4), (9, "It forgives, slowly", 3),
-                                            (9, "It forgives, slowly", 2), (9, "Back to high prices", 4)]):
+                                            (9, "It stays there: both do well", 3), (6, "Undercut it once...", 3),
+                                            (3, "...and it fights back: a price war", 3),
+                                            (5, "Now play the way its trained rival would", 3), (1, "The price war lasts one more round", 2),
+                                            (9, "Both climb back", 2), (9, "Back to $1.78 each", 4)]):
             pg.locator(f"#price-buttons button[data-p='{k}']").click()
             pg.wait_for_function(f"Number(document.body.dataset.played || 0) >= {i + 1}", timeout=20_000)
             to("#price-buttons", "start")

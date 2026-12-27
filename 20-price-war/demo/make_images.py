@@ -65,8 +65,8 @@ def cover():
     text(c, "DAY 13  ·  PHP + PHP-WASM", 110, 170, 28, SKY, 1, "bold")
     text(c, "Two AI shops learned", 110, 270, 72, WHITE, 1, "bold")
     text(c, "to keep prices high.", 110, 358, 72, AMBERY, 1, "bold")
-    for i, ln in enumerate(["Q-learning written from scratch in PHP. Nobody told",
-                            "them to cooperate, and they never talk."]):
+    for i, ln in enumerate(["Q-learning written from scratch in PHP.",
+                            "Nobody told them to cooperate."]):
         text(c, ln, 110, 450 + i * 44, 32, MUTED)
     stat(c, 110, 580, 330, f"{Q['gain']:.1f}%", "of monopoly profit", GREEN)
     stat(c, 470, 580, 330, f"{Q['punished']:.0f}%", "punish a price cut", BLUE)
