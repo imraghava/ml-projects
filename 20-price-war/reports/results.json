@@ -1,0 +1,432 @@
+{
+    "market": {
+        "m": 15,
+        "cost": 1.0,
+        "quality": 2.0,
+        "outside": 0.0,
+        "mu": 0.25,
+        "xi": 0.1,
+        "nash_price": 1.4729,
+        "monopoly_price": 1.925,
+        "nash_profit": 0.2229,
+        "monopoly_profit": 0.3375,
+        "prices": [
+            1.4277,
+            1.4665,
+            1.5052,
+            1.544,
+            1.5827,
+            1.6215,
+            1.6602,
+            1.699,
+            1.7377,
+            1.7764,
+            1.8152,
+            1.8539,
+            1.8927,
+            1.9314,
+            1.9702
+        ]
+    },
+    "setup": {
+        "delta": 0.95,
+        "window": 25000,
+        "max_rounds": 2000000,
+        "tune_seeds": [
+            1,
+            25
+        ],
+        "test_seeds": [
+            1001,
+            1100
+        ],
+        "alphas": [
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25
+        ],
+        "betas": [
+            5.0e-6,
+            1.0e-5,
+            2.0e-5
+        ]
+    },
+    "tuning": {
+        "grid": [
+            {
+                "alpha": 0.05,
+                "beta": 5.0e-6,
+                "gain": 84.9,
+                "converged": 100.0,
+                "rounds": 1013315
+            },
+            {
+                "alpha": 0.05,
+                "beta": 1.0e-5,
+                "gain": 77.2,
+                "converged": 100.0,
+                "rounds": 673668
+            },
+            {
+                "alpha": 0.05,
+                "beta": 2.0e-5,
+                "gain": 72.3,
+                "converged": 100.0,
+                "rounds": 465581
+            },
+            {
+                "alpha": 0.1,
+                "beta": 5.0e-6,
+                "gain": 90.2,
+                "converged": 100.0,
+                "rounds": 1080329
+            },
+            {
+                "alpha": 0.1,
+                "beta": 1.0e-5,
+                "gain": 79.7,
+                "converged": 100.0,
+                "rounds": 726009
+            },
+            {
+                "alpha": 0.1,
+                "beta": 2.0e-5,
+                "gain": 76.9,
+                "converged": 100.0,
+                "rounds": 432347
+            },
+            {
+                "alpha": 0.15,
+                "beta": 5.0e-6,
+                "gain": 83.2,
+                "converged": 100.0,
+                "rounds": 1240197
+            },
+            {
+                "alpha": 0.15,
+                "beta": 1.0e-5,
+                "gain": 84.5,
+                "converged": 100.0,
+                "rounds": 742129
+            },
+            {
+                "alpha": 0.15,
+                "beta": 2.0e-5,
+                "gain": 80.4,
+                "converged": 100.0,
+                "rounds": 432546
+            },
+            {
+                "alpha": 0.2,
+                "beta": 5.0e-6,
+                "gain": 79.9,
+                "converged": 100.0,
+                "rounds": 1230131
+            },
+            {
+                "alpha": 0.2,
+                "beta": 1.0e-5,
+                "gain": 78.5,
+                "converged": 100.0,
+                "rounds": 809603
+            },
+            {
+                "alpha": 0.2,
+                "beta": 2.0e-5,
+                "gain": 80.5,
+                "converged": 100.0,
+                "rounds": 416965
+            },
+            {
+                "alpha": 0.25,
+                "beta": 5.0e-6,
+                "gain": 79.2,
+                "converged": 100.0,
+                "rounds": 1316937
+            },
+            {
+                "alpha": 0.25,
+                "beta": 1.0e-5,
+                "gain": 77.5,
+                "converged": 100.0,
+                "rounds": 773352
+            },
+            {
+                "alpha": 0.25,
+                "beta": 2.0e-5,
+                "gain": 81.9,
+                "converged": 100.0,
+                "rounds": 428483
+            }
+        ],
+        "chosen": {
+            "alpha": 0.1,
+            "beta": 5.0e-6,
+            "gain": 90.2,
+            "converged": 100.0,
+            "rounds": 1080329
+        }
+    },
+    "test": {
+        "qlearn": {
+            "sessions": 100,
+            "gain": 86.5,
+            "gain_ci95": 2.0,
+            "gain_median": 88.2,
+            "price": 1.81,
+            "converged": 100.0,
+            "rounds": 1193236,
+            "punished": 81.0,
+            "cut_pays": 13.0,
+            "back_after": 4.7,
+            "cycle_1": 45.0
+        },
+        "memoryless": {
+            "sessions": 100,
+            "gain": 96.4,
+            "gain_ci95": 0.7,
+            "gain_median": 96.9,
+            "price": 1.864,
+            "converged": 100.0,
+            "rounds": 1094776,
+            "punished": 0.0,
+            "cut_pays": 100.0,
+            "back_after": 1.0,
+            "cycle_1": 100.0
+        },
+        "best_response": {
+            "sessions": 100,
+            "gain": 10.2,
+            "gain_ci95": 0.6,
+            "gain_median": 11.7,
+            "price": 1.501,
+            "converged": 100.0,
+            "rounds": 0,
+            "punished": null,
+            "cut_pays": null,
+            "back_after": null,
+            "cycle_1": 80.0
+        },
+        "nash": {
+            "gain": 0.0,
+            "price": 1.473
+        },
+        "monopoly": {
+            "gain": 100.0,
+            "price": 1.925
+        }
+    },
+    "impulse": {
+        "qlearn": [
+            [
+                1.8121,
+                1.8063
+            ],
+            [
+                1.6168,
+                1.8094
+            ],
+            [
+                1.5819,
+                1.5982
+            ],
+            [
+                1.6141,
+                1.6001
+            ],
+            [
+                1.6645,
+                1.6745
+            ],
+            [
+                1.7331,
+                1.7114
+            ],
+            [
+                1.7633,
+                1.7873
+            ],
+            [
+                1.7993,
+                1.7792
+            ],
+            [
+                1.7985,
+                1.8043
+            ],
+            [
+                1.8191,
+                1.8047
+            ],
+            [
+                1.8005,
+                1.8082
+            ],
+            [
+                1.8152,
+                1.8071
+            ],
+            [
+                1.8171,
+                1.8078
+            ],
+            [
+                1.8074,
+                1.804
+            ],
+            [
+                1.8005,
+                1.8136
+            ],
+            [
+                1.8299,
+                1.8098
+            ],
+            [
+                1.8009,
+                1.8059
+            ]
+        ],
+        "memoryless": [
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.6366,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ],
+            [
+                1.864,
+                1.864
+            ]
+        ]
+    },
+    "duels": {
+        "nash": {
+            "name": "Always the competitive (Nash) price",
+            "ai_profit": 0.2116,
+            "rival_profit": 0.2428,
+            "nash_shop_profit": 0.2202,
+            "rival_vs_nash_shop": 0.2202,
+            "ai_beats_nash_shop": 0.0
+        },
+        "monopoly": {
+            "name": "Always the monopoly price",
+            "ai_profit": 0.3816,
+            "rival_profit": 0.1745,
+            "nash_shop_profit": 0.3661,
+            "rival_vs_nash_shop": 0.1138,
+            "ai_beats_nash_shop": 79.0
+        },
+        "undercut": {
+            "name": "Undercutter: one step below your last price (never below Nash)",
+            "ai_profit": 0.2306,
+            "rival_profit": 0.2387,
+            "nash_shop_profit": 0.2202,
+            "rival_vs_nash_shop": 0.2202,
+            "ai_beats_nash_shop": 60.0
+        },
+        "copycat": {
+            "name": "Copycat: charges your last price",
+            "ai_profit": 0.2396,
+            "rival_profit": 0.2399,
+            "nash_shop_profit": 0.2202,
+            "rival_vs_nash_shop": 0.2202,
+            "ai_beats_nash_shop": 73.0
+        },
+        "best": {
+            "name": "Best response: the most profit this round against your last price",
+            "ai_profit": 0.2254,
+            "rival_profit": 0.2426,
+            "nash_shop_profit": 0.2202,
+            "rival_vs_nash_shop": 0.2202,
+            "ai_beats_nash_shop": 70.0
+        }
+    },
+    "shipped": [
+        {
+            "seed": 1095,
+            "gain": 87.9
+        },
+        {
+            "seed": 1024,
+            "gain": 88.6
+        },
+        {
+            "seed": 1099,
+            "gain": 88.7
+        },
+        {
+            "seed": 1002,
+            "gain": 87.7
+        },
+        {
+            "seed": 1041,
+            "gain": 88.8
+        },
+        {
+            "seed": 1032,
+            "gain": 88.9
+        }
+    ],
+    "seconds": 78.7
+}

@@ -1,0 +1,161 @@
+name: Price War Simulator (project 20)
+
+# Tests the PHP core in native PHP and in php-wasm (the PHP the browser runs), re-trains the Q-learning shops from
+# scratch and checks the committed results, builds the site, checks it in a real browser, publishes it to a free
+# Hugging Face Space, and builds an Android APK.
+
+on:
+  push:
+    branches: [main]
+    paths: ["20-price-war/**", ".github/workflows/price-war.yml"]
+  pull_request:
+    paths: ["20-price-war/**"]
+  workflow_dispatch:
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: 20-price-war
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          ini-values: opcache.enable_cli=1, opcache.jit=tracing, opcache.jit_buffer_size=64M
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 20-price-war/package-lock.json
+      - name: Versions
+        run: |
+          php --version
+          node --version
+      - name: Get php-wasm (PHP compiled to WebAssembly), Vite and Capacitor
+        run: npm ci
+      - name: Test the PHP core in native PHP
+        run: php tests/run_tests.php
+      - name: Test the same PHP code in php-wasm (what the browser runs)
+        run: node scripts/php.mjs tests/run_tests.php
+      - name: Re-train from scratch and check the committed results
+        run: |
+          php train/train.php /tmp/retrain/reports build/agents.json
+          python3 scripts/check_results.py /tmp/retrain/reports/results.json
+      - name: Test the trained shops in native PHP and in php-wasm
+        run: |
+          php tests/run_tests.php
+          node scripts/php.mjs tests/run_tests.php
+      - name: Build the site
+        run: python3 scripts/build_site.py
+      - name: Check the site in a real browser
+        run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium > /dev/null
+          (python3 -m http.server -d dist 8020 > /dev/null 2>&1 &)
+          sleep 1
+          python3 scripts/smoke_site.py http://localhost:8020/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: price-war-site
+          path: 20-price-war/dist
+      - name: Publish to Hugging Face
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          cp hf/space-README.md dist/README.md
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          repo = "imraghava/price-war"
+          api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)
+          api.upload_folder(folder_path="dist", repo_id=repo, repo_type="space",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
+          print(f"Published: https://huggingface.co/spaces/{repo}")
+          PY
+      - name: Check the live Space serves the new build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          space=https://imraghava-price-war.static.hf.space
+          want=$(grep -o 'price-war-[0-9a-f]\{12\}' dist/sw.js)
+          for i in $(seq 1 30); do
+            got=$(curl -sf "$space/sw.js" | grep -o 'price-war-[0-9a-f]\{12\}' || true)
+            page=$(curl -sf "$space/" | grep -c "Price War Simulator" || true)
+            if [ "$got" = "$want" ] && [ "$page" -gt 0 ]; then echo "Live Space serves $want"; break; fi
+            sleep 10
+          done
+          [ "$got" = "$want" ] || { echo "::error::the Space did not serve $want (got '$got')"; exit 1; }
+          python3 scripts/smoke_site.py "$space/"
+      - name: Keep a copy of the built site on a branch (for recording the demo)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          cd dist
+          git init -q -b site-price-war
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Built site for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" site-price-war
+
+  android-apk:
+    needs: test-build-deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: 20-price-war
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: price-war-site
+          path: 20-price-war/dist
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 20-price-war/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Wrap the web app as an Android app (Capacitor)
+        run: |
+          npm ci
+          npx cap add android
+          npx cap sync android
+          res=android/app/src/main/res
+          rm -f $res/mipmap-anydpi-v26/ic_launcher.xml $res/mipmap-anydpi-v26/ic_launcher_round.xml
+          icon=web/public/icons/icon-192.png
+          for d in $res/mipmap-*; do
+            [ -f "$d/ic_launcher.png" ] && cp $icon "$d/ic_launcher.png"
+            [ -f "$d/ic_launcher_round.png" ] && cp $icon "$d/ic_launcher_round.png"
+          done
+          true
+      - name: Build the APK
+        working-directory: 20-price-war/android
+        run: ./gradlew assembleDebug --no-daemon -q
+      - name: Attach the APK to a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk price-war.apk
+          tag=price-war-v1
+          notes="Android app for project 20, Price War Simulator (two Q-learning shops learn their prices; the PHP code runs inside the app with php-wasm, wrapped with Capacitor). Download price-war.apk on your phone, open it and allow installing from this source. Built from ${GITHUB_SHA::7}."
+          if gh release view $tag >/dev/null 2>&1; then
+            gh release upload $tag price-war.apk --clobber
+            gh release edit $tag --notes "$notes"
+          else
+            gh release create $tag price-war.apk --title "Price War Simulator: Android app" --notes "$notes"
+          fi

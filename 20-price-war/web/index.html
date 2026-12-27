@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Price War Simulator: two AI shops learn their prices</title>
+  <meta name="description" content="Two AI shops learn their prices with Q-learning. Do they compete, or learn to keep prices high? PHP running in your browser with php-wasm.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="logo">🏷️</span> Price War Simulator</h1>
+    <p class="sub">Two AI shops sell the same kind of product and learn their prices by trial and error (Q-learning). Nobody tells them to work together. Do they fight a price war, or quietly learn to keep prices high?</p>
+    <p id="status">Starting PHP in your browser…</p>
+  </header>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-tab="learn">Watch them learn</button>
+    <button role="tab" aria-selected="false" data-tab="cut">Undercut test</button>
+    <button role="tab" aria-selected="false" data-tab="play">Run a shop yourself</button>
+    <button role="tab" aria-selected="false" data-tab="how">How it works</button>
+  </nav>
+  <main>
+    <section id="tab-learn" class="tab">
+      <div class="controls">
+        <label>Learning rate (alpha)
+          <select id="alpha">
+            <option value="0.05">0.05 (slow)</option>
+            <option value="0.1" selected>0.10 (chosen on tuning runs)</option>
+            <option value="0.15">0.15</option>
+            <option value="0.2">0.20</option>
+            <option value="0.25">0.25 (fast)</option>
+          </select>
+        </label>
+        <label>Exploration fades
+          <select id="beta">
+            <option value="0.000005" selected>slowly (about 1M rounds)</option>
+            <option value="0.00001">medium</option>
+            <option value="0.00002">quickly (about 400K rounds)</option>
+          </select>
+        </label>
+        <label>Random seed
+          <input id="seed" type="text" inputmode="numeric" value="7">
+        </label>
+        <label class="check"><span><input id="memory" type="checkbox" checked> Shops remember last round's prices</span></label>
+        <div class="buttons">
+          <button id="train" class="primary" disabled>Train two shops</button>
+          <button id="newseed" disabled>New seed</button>
+          <span id="progress" class="muted"></span>
+        </div>
+      </div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Shop A's price</span><span><i style="background:var(--accent)"></i>Shop B's price</span><span><i class="dash" style="border-color:var(--red)"></i>Competitive (Nash) price</span><span><i class="dash" style="border-color:var(--green)"></i>Monopoly price</span></div>
+      <canvas id="learn-chart" class="chart" width="880" height="360" aria-label="Prices while the shops learn"></canvas>
+      <div id="outcome" class="card"></div>
+    </section>
+
+    <section id="tab-cut" class="tab" hidden>
+      <p class="lead">The test economists use for collusion: after the shops have learned, <b>Shop A secretly undercuts once</b> (the price that makes the most profit this round against Shop B's price). Then both go back to what they learned. Does Shop B fight back?</p>
+      <div class="controls slim">
+        <label>Which pair of shops
+          <select id="cut-source"></select>
+        </label>
+        <div class="buttons">
+          <button id="cut-go" class="primary" disabled>Undercut!</button>
+          <span class="muted">Dashed: the average over 100 test pairs</span>
+        </div>
+      </div>
+      <canvas id="cut-chart" class="chart" width="880" height="360" aria-label="Prices before and after the undercut"></canvas>
+      <div id="cut-text" class="card"></div>
+    </section>
+
+    <section id="tab-play" class="tab" hidden>
+      <p class="lead">You run <b>Shop B</b>. Each round you both pick a price at the same time; the AI only sees the last round's prices. It costs $1.00 to make each item. Try matching its price, then try undercutting it.</p>
+      <div class="controls slim">
+        <label>Your rival
+          <select id="opponent"></select>
+        </label>
+        <div class="buttons"><button id="play-reset">Start over</button><span id="play-round" class="muted"></span></div>
+      </div>
+      <div id="price-buttons" class="prices"></div>
+      <div class="score">
+        <div><span class="k">Your profit</span><b id="you-total">$0.00</b><span id="you-avg" class="muted"></span></div>
+        <div><span class="k">AI's profit</span><b id="ai-total">$0.00</b><span id="ai-avg" class="muted"></span></div>
+        <div><span class="k">Last round</span><b id="last-round">–</b><span id="last-detail" class="muted"></span></div>
+      </div>
+      <canvas id="play-chart" class="chart" width="880" height="300" aria-label="Prices round by round"></canvas>
+      <p class="muted small">Profit per round is for 100 customers. If both shops charge the competitive price, each makes $<span id="nash-profit"></span> a round; at the monopoly price, $<span id="mono-profit"></span>.</p>
+    </section>
+
+    <section id="tab-how" class="tab" hidden>
+      <div id="how" class="prose"></div>
+    </section>
+  </main>
+  <footer>
+    <p>PHP 8.3 running in your browser (WordPress Playground's php-wasm). Nothing leaves your device. <a href="https://github.com/imraghava/ml-projects/tree/main/20-price-war">Code, tests and results</a> · by Raghava Mahankali</p>
+  </footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

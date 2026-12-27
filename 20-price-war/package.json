@@ -1,0 +1,22 @@
+{
+  "name": "price-war",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Price War Simulator: PHP compiled to WebAssembly (php-wasm from WordPress Playground) for the site and Node; Vite bundles the page; Capacitor wraps the site as an Android APK.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/php.mjs tests/run_tests.php"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@php-wasm/node": "3.1.72",
+    "@php-wasm/universal": "3.1.72",
+    "@php-wasm/web": "3.1.72"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "vite": "^7.1.0"
+  }
+}

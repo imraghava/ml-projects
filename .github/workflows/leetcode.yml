@@ -30,6 +30,10 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
       - name: Get the Kotlin compiler
         run: |
           curl -sSL -o /tmp/kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.3.0/kotlin-compiler-2.3.0.zip
@@ -68,5 +72,12 @@ jobs:
           for d in leetcode/*/; do
             if [ -f "$d/test_solution.rb" ]; then
               (cd "$d" && ruby test_solution.rb)
+            fi
+          done
+      - name: PHP solutions
+        run: |
+          for d in leetcode/*/; do
+            if [ -f "$d/test_solution.php" ]; then
+              (cd "$d" && php test_solution.php)
             fi
           done
