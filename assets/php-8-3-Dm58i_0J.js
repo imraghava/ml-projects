@@ -1,0 +1,1 @@
+async function n(){return await import("./php_8_3-KscCzYhi.js")}async function t(){throw new Error("intl is not bundled")}const o=async()=>!1;export{t as getIntlExtensionPath,n as getPHPLoaderModule,o as jspi};
