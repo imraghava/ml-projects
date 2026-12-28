@@ -1,0 +1,19 @@
+{
+  "name": "connect-four",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Connect Four vs AI: Lua run in the browser and in Node by Fengari (Lua 5.3 written in JavaScript); Capacitor wraps the site as an Android APK.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/lua.mjs tests/run_tests.lua"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "fengari": "0.1.5",
+    "fengari-web": "0.1.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

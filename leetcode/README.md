@@ -10,3 +10,4 @@ One problem a day, in that day's project language, in [NeetCode 150](https://nee
 | 49 | [Group Anagrams](049-group-anagrams) | Arrays & Hashing | R | O(n · k log k) | O(n · k) |
 | 347 | [Top K Frequent Elements](347-top-k-frequent-elements) | Arrays & Hashing | Ruby | O(n) | O(n) |
 | 271 | [Encode and Decode Strings](271-encode-and-decode-strings) | Arrays & Hashing | PHP | O(n) | O(n) |
+| 238 | [Product of Array Except Self](238-product-of-array-except-self) | Arrays & Hashing | Lua | O(n) | O(1) extra |

@@ -34,6 +34,8 @@ jobs:
         with:
           php-version: "8.3"
           coverage: none
+      - name: Install Lua 5.4
+        run: sudo apt-get update -q && sudo apt-get install -y -q lua5.4
       - name: Get the Kotlin compiler
         run: |
           curl -sSL -o /tmp/kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.3.0/kotlin-compiler-2.3.0.zip
@@ -79,5 +81,12 @@ jobs:
           for d in leetcode/*/; do
             if [ -f "$d/test_solution.php" ]; then
               (cd "$d" && php test_solution.php)
+            fi
+          done
+      - name: Lua solutions
+        run: |
+          for d in leetcode/*/; do
+            if [ -f "$d/test_solution.lua" ]; then
+              (cd "$d" && lua5.4 test_solution.lua)
             fi
           done

@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.imraghava.connectfour",
+  "appName": "Connect Four",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0b1220" }
+}
