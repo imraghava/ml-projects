@@ -83,6 +83,8 @@ function showColumns(el, res) {
   el.innerHTML = '';
   const entries = Object.entries(res.columns || {});
   if (!entries.length) return;
+  // res.position is after the AI's move; count that disc back out to know which columns were full before it
+  res = { ...res, position: { moves: res.position.moves.slice(0, -1) } };
   const val = (v) => v.kind === 'win' ? 1 : v.kind === 'loss' ? 0 : (v.chance !== undefined ? v.chance : 0.5 + Math.max(-0.45, Math.min(0.45, v.score / 60)));
   for (let c = 1; c <= 7; c++) {
     const v = res.columns[String(c)];
@@ -94,7 +96,8 @@ function showColumns(el, res) {
       const label = v.kind === 'win' ? 'wins' : v.kind === 'loss' ? 'loses' : (v.chance !== undefined ? pct(v.chance) : Math.round(v.score));
       box.innerHTML = `<div class="val">${label}</div><div class="bar" style="height:${Math.round(8 + 70 * val(v))}%"></div><div class="lab">${c}</div>`;
     } else {
-      box.innerHTML = `<div class="val">full</div><div class="bar" style="height:0"></div><div class="lab">${c}</div>`;
+      const full = (res.position.moves || []).filter((m) => m === c).length >= 6;
+      box.innerHTML = `<div class="val">${full ? 'full' : 'skipped'}</div><div class="bar" style="height:0"></div><div class="lab">${c}</div>`;
     }
     el.appendChild(box);
   }
