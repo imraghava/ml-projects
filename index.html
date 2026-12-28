@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Connect Four vs AI: minimax with a learned evaluation, in Lua</title>
+  <meta name="description" content="Play Connect Four against an AI that searches ahead with minimax and alpha-beta pruning and judges positions with a model it learned from self-play. Lua running in your browser with Fengari.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="logo">🔴</span> Connect Four vs AI</h1>
+    <p class="sub">The AI looks ahead with minimax search and alpha-beta pruning, and judges the positions it can't see past with a model it learned from 3,000 self-play games. Pick how far ahead it looks. All of it is Lua, running in your browser.</p>
+    <p id="status">Starting Lua in your browser…</p>
+  </header>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-tab="play">Play</button>
+    <button role="tab" aria-selected="false" data-tab="duel">AI vs AI</button>
+    <button role="tab" aria-selected="false" data-tab="how">How it works</button>
+  </nav>
+  <main>
+    <section id="tab-play" class="tab">
+      <div class="controls">
+        <label>Difficulty
+          <select id="level"></select>
+        </label>
+        <label>Who starts
+          <select id="first">
+            <option value="you" selected>You (red)</option>
+            <option value="ai">The AI (red)</option>
+          </select>
+        </label>
+        <label>How the AI judges positions
+          <select id="eval">
+            <option value="learned" selected>Learned model</option>
+            <option value="hand">Hand-written score (baseline)</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button id="new" class="primary">New game</button>
+          <button id="undo">Undo</button>
+          <button id="hint">Hint</button>
+        </div>
+      </div>
+      <div class="game">
+        <div class="board-wrap">
+          <p id="turn" class="turn">Your turn: tap a column.</p>
+          <div id="board" class="board" aria-label="Connect Four board"></div>
+        </div>
+        <aside class="side">
+          <div class="card">
+            <h3>Who's winning? (the learned model)</h3>
+            <div class="meter"><div id="meter-red"></div><span id="meter-text">50%</span></div>
+            <p class="small muted">Its estimate that red wins from here, from 13 features of the board. Tuned on games between noisy bots, so read it as a hint, not a proof.</p>
+          </div>
+          <div class="card">
+            <h3>What the AI saw</h3>
+            <p id="ai-summary" class="small muted">The AI's thinking shows here after its first move.</p>
+            <div id="ai-cols" class="cols"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-duel" class="tab" hidden>
+      <p class="lead">Same search, same depth, two ways to judge a position: the <b>learned model</b> against the <b>hand-written score</b> from a popular minimax tutorial. Each game starts from 4 random moves, and the two swap colours every game.</p>
+      <div class="controls slim">
+        <label>Look-ahead (moves)
+          <select id="duel-depth">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button id="duel-go" class="primary">Play a game</button>
+          <button id="duel-five">Play 5 games</button>
+          <span id="duel-tally" class="muted small"></span>
+        </div>
+      </div>
+      <div class="game">
+        <div class="board-wrap">
+          <p id="duel-turn" class="turn">Press Play a game.</p>
+          <div id="duel-board" class="board"></div>
+        </div>
+        <aside class="side">
+          <div class="card" id="duel-who"></div>
+          <div class="card" id="duel-measured"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-how" class="tab" hidden>
+      <div class="card">
+        <h3>1. Look ahead: minimax</h3>
+        <p>The AI tries every column, then every reply, and so on, a few moves deep. It assumes you will always pick the reply that is worst for it, and picks the move whose worst case is best. That is <b>minimax</b>. A forced four-in-a-row inside the horizon is a sure win or loss.</p>
+        <h3>2. Skip what can't matter: alpha-beta pruning</h3>
+        <p>Once one reply already shows a move is worse than one found earlier, the other replies can't make it better, so the search skips them. Trying the centre columns first finds good moves early and lets it skip far more. Same answer, much less work:</p>
+        <div class="buttons"><button id="race" class="primary">Race the three searches</button><select id="race-depth"><option value="4">4 moves deep</option><option value="5" selected>5 moves deep</option></select><span class="small muted">on the position from the Play tab</span></div>
+        <div id="race-out" class="race"></div>
+        <h3>3. Judge what it can't see past: a learned model</h3>
+        <p>When the search stops, someone has to say who is ahead. The baseline is a hand-written score (+5 for an open three, +2 for an open two, −4 for the opponent's open three, +3 for each disc in the centre). The learned model is a <b>logistic regression</b> on 13 features, including <b>where the threats sit</b>: red wants its unfinished fours on odd rows and yellow on even rows, because of who is forced to play under them as the board fills. It was trained in Lua on positions from 3,000 self-play games, labelled by who went on to win.</p>
+      </div>
+      <div class="card" id="how-results"><p class="muted">Loading the measured results…</p></div>
+    </section>
+  </main>
+  <footer>
+    <p class="small muted">Project 21 of <a href="https://github.com/imraghava/ml-projects">ml-projects</a> by Raghava Mahankali · <a href="https://github.com/imraghava/ml-projects/tree/main/21-connect-four">code, tests and results</a> · Lua 5.3 via <a href="https://fengari.io">Fengari</a> · works offline once loaded</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
