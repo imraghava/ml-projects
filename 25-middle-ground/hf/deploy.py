@@ -19,10 +19,15 @@ shutil.copy(root / "hf" / "space-README.md", out / "README.md")
 
 api = HfApi(token=os.environ["HF_TOKEN"].strip())
 print("signed in as", api.whoami()["name"])
-api.create_repo(DATASET, repo_type="dataset", private=True, exist_ok=True)  # stories and leans, never public
 api.create_repo(SPACE, repo_type="space", space_sdk="gradio", exist_ok=True)
 # The Space only ever gets the narrow MG_HF_TOKEN, never the deployment token.
 space_token = os.environ.get("MG_HF_TOKEN", "").strip()
+if space_token:
+    try:  # stories and leans, never public; private repos can need a paid plan on Hugging Face
+        api.create_repo(DATASET, repo_type="dataset", private=True, exist_ok=True)
+    except Exception as e:
+        print(f"::warning::could not create the private dataset {DATASET} ({e}); stories will last until a restart")
+        space_token = ""
 if space_token:
     api.add_space_secret(SPACE, "HF_TOKEN", space_token)
     api.add_space_variable(SPACE, "MG_DATASET", DATASET)
