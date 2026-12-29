@@ -110,7 +110,9 @@ function drawStock(cv, hist) {
 }
 
 function drawCompare(d) {
-  const cv = $("#compare"), c = cv.getContext("2d"), W = cv.width, H = cv.height;
+  const cv = $("#compare");
+  if (window.innerWidth < 760 && cv.width !== 560) { cv.width = 560; cv.height = 320; } // readable on a phone
+  const c = cv.getContext("2d"), W = cv.width, H = cv.height;
   c.clearRect(0, 0, W, H);
   const pad = { l: 34, r: 12, t: 22, b: 22 };
   const P = axes(c, W, H, pad, 100, "tonnes of fish", 50, "season");
