@@ -142,6 +142,7 @@ async function train() {
   const s = J(Commons.start(kind, param, 1, EPISODES));
   $("#you-rule").textContent = s.rule;
   curve = [];
+  $("#lake-status").textContent = "";
   let compute = 0;
   for (;;) {
     const t0 = performance.now();
@@ -164,8 +165,8 @@ async function train() {
 function showPolicy() {
   const p = J(Commons.policy());
   const head = Array.from({ length: 11 }, (_, s) => `<th>${s === 10 ? "100" : s * 10 + "+"}</th>`).join("");
-  const rows = p.map((f, i) => `<tr><td><span class="dot" style="background:${COLORS[i]}"></span>F${i + 1}</td>${f.map((b) => `<td class="b${b}">${b}</td>`).join("")}</tr>`).join("");
-  $("#policy").innerHTML = `<table><tr><th>tonnes →</th>${head}</tr>${rows}</table><p class="hint">0 boats: gray · 1: green · 2: amber · 3: red.</p>`;
+  const rows = p.map((f, i) => `<tr><td><span class="dot" style="background:${COLORS[i]}"></span>F${i + 1}</td>${f.map((b) => (b < 0 ? `<td class="unseen">·</td>` : `<td class="b${b}">${b}</td>`)).join("")}</tr>`).join("");
+  $("#policy").innerHTML = `<table><tr><th>tonnes →</th>${head}</tr>${rows}</table><p class="hint">0 boats: gray · 1: green · 2: amber · 3: red · “·”: never seen in practice.</p>`;
 }
 
 async function fishLake() {

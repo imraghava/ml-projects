@@ -39,9 +39,12 @@ final class AppCore:
     blockDead = 0; blockProfit = 0; blockN = 0
     write(out)
 
-  /** The learned policy: for each fisher, the boats it sends at each 10-tonne band of stock. */
+  /** The learned policy: for each fisher, the boats it sends at each 10-tonne band of stock (-1: a band it never
+    * visited in practice, where it has learned nothing and would send 0).
+    */
   def policy(): String =
-    write(A(trainer.fishers.toSeq.map(f => A((0 until QFisher.Bins).map(s => I(f.best(s)))))))
+    def seen(f: QFisher, s: Int) = (0 to World.MaxBoats).exists(a => f.q(s * (World.MaxBoats + 1) + a) != 0.0)
+    write(A(trainer.fishers.toSeq.map(f => A((0 until QFisher.Bins).map(s => I(if seen(f, s) then f.best(s) else -1))))))
 
   def newLake(lakeSeed: Int): String =
     lakeRng = Rng(lakeSeed)
