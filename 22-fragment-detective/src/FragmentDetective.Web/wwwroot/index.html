@@ -32,7 +32,7 @@
     </section>
 
     <section id="tab-scan" class="tab" hidden>
-      <p class="lead">Pick any file (up to 8 MB). It's read in memory on the server, split into 512-byte blocks, and every block is identified on its own, as if the file's name and header were lost. Nothing is stored.</p>
+      <p class="lead">Pick any file (up to 64 MB). It is read <b>in your browser</b>, split into 512-byte blocks, and every block is identified on its own, as if the file's name and header were lost. Nothing is uploaded.</p>
       <div class="buttons">
         <label class="file primary"><input type="file" id="file"> Choose a file</label>
         <span id="scan-status" class="muted small"></span>
@@ -47,8 +47,9 @@
     </section>
   </main>
   <footer>
-    <p class="small muted">Project 22 of <a href="https://github.com/imraghava/ml-projects">ml-projects</a> by Raghava Mahankali · <a href="https://github.com/imraghava/ml-projects/tree/main/22-fragment-detective">code, data and results</a> · <a href="https://public.tableau.com/app/profile/raghava">Tableau dashboards</a> · C#, ASP.NET Core and ML.NET</p>
+    <p class="small muted">Project 22 of <a href="https://github.com/imraghava/ml-projects">ml-projects</a> by Raghava Mahankali · <a href="https://github.com/imraghava/ml-projects/tree/main/22-fragment-detective">code, data and results</a> · <a href="https://public.tableau.com/app/profile/raghava">Tableau dashboards</a> · trained in C# with ML.NET, runs in your browser</p>
   </footer>
+  <script src="fragment-model.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

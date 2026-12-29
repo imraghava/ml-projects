@@ -95,6 +95,9 @@ public sealed class Detector
         return new Detector(ml, model, data.Schema);
     }
 
+    /// <summary>The same model as JSON for the browser (see ModelExport).</summary>
+    public void ExportJson(string path) => ModelExport.ToJson(_model, Classes, path);
+
     public void Save(string path)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);

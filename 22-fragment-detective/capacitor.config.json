@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.imraghava.fragmentdetective",
+  "appName": "Fragment Detective",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0b1220" }
+}

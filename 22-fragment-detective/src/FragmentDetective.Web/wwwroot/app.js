@@ -2,7 +2,13 @@
 const $ = (id) => document.getElementById(id);
 const COLORS = { jpg: '#e8833a', png: '#f2c14e', gif: '#c9a227', bmp: '#a3722d', pdf: '#e05b5b', zip: '#8e6bd8', gz: '#b18cf0',
   wav: '#3fb8c9', elf: '#7d8796', txt: '#5aa9f0', html: '#3d7be0', json: '#36c5a0', csv: '#7fd17a', xml: '#2f9e6e', unknown: '#2a3350' };
-let NAMES = {};
+const NAMES = { jpg: 'JPEG photo', png: 'PNG image', gif: 'GIF image', bmp: 'BMP bitmap', pdf: 'PDF document', zip: 'ZIP archive',
+  gz: 'Gzip file', wav: 'WAV audio', elf: 'Linux program (ELF)', txt: 'Plain text', html: 'Web page (HTML)', json: 'JSON data',
+  csv: 'CSV table', xml: 'XML data', unknown: 'unknown' };
+const TYPES = Object.keys(NAMES).filter((t) => t !== 'unknown');
+let MODEL = null, EVIDENCE = null;
+const FM = window.FragmentModel;
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const pct = (v) => `${(v * 100).toFixed(0)}%`;
 
 document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => {
@@ -19,7 +25,12 @@ function detail(el, r, extra = '') {
 
 async function evidence() {
   $('ev-run').disabled = true;
-  const res = await fetch('api/evidence').then((r) => r.json());
+  const rows = EVIDENCE.map((e, k) => {
+    const bytes = b64(e.bytes);
+    const g = FM.predict(MODEL, bytes);
+    return { block: k, actual: e.type, type: g.type, confidence: g.confidence, top: g.top, entropy: FM.entropyBits(bytes), magic: FM.magic(bytes), file: e.file };
+  });
+  const res = { rows, blocks: rows.length, right: rows.filter((r) => r.actual === r.type).length, magic_right: rows.filter((r) => r.actual === r.magic).length };
   const map = $('ev-map');
   map.className = 'map ev';
   map.innerHTML = '';
@@ -41,11 +52,19 @@ async function evidence() {
 
 async function scan(file) {
   $('scan-status').textContent = `Reading ${file.name}…`;
-  const fd = new FormData();
-  fd.append('file', file);
-  const r = await fetch('api/scan', { method: 'POST', body: fd });
-  const res = await r.json();
-  if (!r.ok) { $('scan-status').textContent = res.error || 'error'; return; }
+  if (file.size > 64 * 1024 * 1024) { $('scan-status').textContent = 'Files up to 64 MB, please.'; return; }
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const total = Math.ceil(bytes.length / FM.BLOCK);
+  const step = Math.max(1, Math.ceil(total / 4096));
+  const rows = [];
+  for (let i = 0; i < total; i += step) {
+    const blk = bytes.subarray(i * FM.BLOCK, Math.min(bytes.length, (i + 1) * FM.BLOCK));
+    const g = FM.predict(MODEL, blk);
+    rows.push({ block: i, offset: i * FM.BLOCK, type: g.type, confidence: g.confidence, top: g.top, entropy: FM.entropyBits(blk), magic: FM.magic(blk) });
+    if (rows.length % 200 === 0) { $('scan-status').textContent = `Checked ${rows.length.toLocaleString()} blocks…`; await new Promise((r) => setTimeout(r)); }
+  }
+  const counts = TYPES.map((t) => ({ type: t, name: NAMES[t], blocks: rows.filter((r) => r.type === t).length })).filter((c) => c.blocks).sort((a, b) => b.blocks - a.blocks);
+  const res = { file: file.name, bytes: bytes.length, blocks_total: total, blocks_scanned: rows.length, step, counts, rows };
   $('scan-status').textContent = '';
   const top = res.counts.slice(0, 6).map((c) => `<div class="row"><span>${c.name}</span><div class="track"><div class="fill" style="width:${(100 * c.blocks / res.blocks_scanned).toFixed(1)}%;background:${COLORS[c.type]}"></div><span class="num">${c.blocks} blocks</span></div></div>`).join('');
   $('scan-summary').innerHTML = `<h3>${res.file}: ${res.bytes.toLocaleString()} bytes, ${res.blocks_total.toLocaleString()} blocks${res.step > 1 ? ` (every ${res.step}th shown)` : ''}</h3>
@@ -88,14 +107,12 @@ function resultsHtml(R) {
 
 async function start() {
   try {
-    const info = await fetch('api/info').then((r) => r.json());
-    info.types.forEach((t) => { NAMES[t.id] = t.name; });
-    NAMES.unknown = 'unknown';
-    $('legend').innerHTML = info.types.map((t) => `<span><i style="background:${COLORS[t.id]}"></i>${t.name}</span>`).join('');
-    $('status').textContent = 'Ready. The ML.NET model runs on the server; your files are never stored.';
+    [MODEL, EVIDENCE] = await Promise.all([fetch('model.json').then((r) => r.json()), fetch('evidence.json').then((r) => r.json())]);
+    $('legend').innerHTML = TYPES.map((t) => `<span><i style="background:${COLORS[t]}"></i>${NAMES[t]}</span>`).join('');
+    $('status').textContent = `Ready: the ML.NET model (${MODEL.models.length} boosted-tree ensembles, ${MODEL.models.reduce((a, m) => a + m.trees.length, 0).toLocaleString()} trees) runs right here in your browser. Your files never leave your device.`;
     document.body.dataset.ready = '1';
   } catch (e) {
-    $('status').textContent = `Could not reach the server: ${e.message}`;
+    $('status').textContent = `Could not load the model: ${e.message}`;
     $('status').className = 'err';
     return;
   }

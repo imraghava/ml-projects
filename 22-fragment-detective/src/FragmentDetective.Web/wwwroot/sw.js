@@ -1,7 +1,6 @@
-// The page and its styles are cached so the app opens quickly and installs on a phone; the model itself runs on the
-// server, so scanning needs a connection.
-const CACHE = 'fragment-detective-v1';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icons/icon-192.png'];
+// Everything (page, model, demo evidence, results) is cached on the first visit, so the app works offline.
+const CACHE = 'fragment-detective-v2';
+const SHELL = ['./', 'index.html', 'style.css', 'fragment-model.js', 'app.js', 'model.json', 'evidence.json', 'results.json', 'manifest.json', 'icons/icon-192.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

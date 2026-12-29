@@ -3,8 +3,7 @@ title: Fragment Detective
 emoji: 🔎
 colorFrom: green
 colorTo: blue
-sdk: docker
-app_port: 7860
+sdk: static
 pinned: false
 license: mit
 short_description: Digital forensics with ML.NET - what file was this block?

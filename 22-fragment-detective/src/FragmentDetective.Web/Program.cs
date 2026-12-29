@@ -34,6 +34,8 @@ app.MapGet("/api/info", () => Results.Ok(new
     block_size = Features.BlockSize, max_upload_mb = MaxUpload / (1024 * 1024), max_blocks = MaxBlocks,
 }));
 
+app.MapGet("/model.json", () => Results.File(Path.Combine(root, "models", "model.json"), "application/json"));
+app.MapGet("/evidence.json", () => Results.File(Path.Combine(root, "models", "evidence.json"), "application/json"));
 app.MapGet("/results.json", () => File.Exists(resultsPath) ? Results.File(resultsPath, "application/json") : Results.NotFound());
 
 app.MapPost("/api/scan", async (HttpRequest req) =>

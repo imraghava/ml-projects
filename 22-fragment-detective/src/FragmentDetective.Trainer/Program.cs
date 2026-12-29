@@ -106,6 +106,19 @@ Directory.CreateDirectory(Path.Combine(root, "reports"));
 Directory.CreateDirectory(Path.Combine(root, "models"));
 Directory.CreateDirectory(Path.Combine(root, "tableau"));
 model.Save(Path.Combine(root, "models", "fragment-model.zip"));
+model.ExportJson(Path.Combine(root, "models", "model.json"));
+// The demo "evidence image" for the web page: two test files of each type, all three blocks, files shuffled.
+{
+    var files = test.GroupBy(f => f.Source).OrderBy(g => g.Key, StringComparer.Ordinal).ToList();
+    var pick = types.SelectMany(t => files.Where(g => g.First().Type == t).Take(2)).ToList();
+    var rngE = new Random(2026);
+    var order = pick.OrderBy(_ => rngE.Next()).SelectMany(g => g.OrderBy(f => f.Offset)).ToList();
+    var ev = order.Select(f => new { type = f.Type, file = f.Source, bytes = Convert.ToBase64String(f.Bytes) });
+    File.WriteAllText(Path.Combine(root, "models", "evidence.json"), JsonSerializer.Serialize(ev));
+    // C# predictions for every test block, for the browser parity check
+    var parity = test.Select((f, i) => new { index = f.Index, type = testGuesses[i].Type, confidence = Math.Round(testGuesses[i].Confidence, 5) });
+    File.WriteAllText(Path.Combine(root, "models", "parity_reference.json"), JsonSerializer.Serialize(parity));
+}
 var json = JsonSerializer.Serialize(results, new JsonSerializerOptions { WriteIndented = true });
 File.WriteAllText(Path.Combine(root, "reports", "results.json"), json + "\n");
 
