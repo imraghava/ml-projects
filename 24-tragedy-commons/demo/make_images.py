@@ -72,8 +72,8 @@ def cover():
     for i, ln in enumerate(["Q-learning agents, and a rule finder",
                             "that tests 23 ways to stop a collapse."]):
         text(c, ln, 110, 450 + i * 44, 32, MUTED)
-    stat(c, 110, 580, 330, f"{OPEN:.0f}%", "of lakes emptied, no rules", RED)
-    stat(c, 470, 580, 330, f"{GAIN:.1f}×", "the money with a 20% quota", GREEN)
+    stat(c, 110, 580, 360, f"{OPEN:.0f}%", "of lakes emptied, no rules", RED)
+    stat(c, 500, 580, 380, f"{GAIN:.1f}×", "the money with a 20% quota", GREEN)
     text(c, "200 held-out lakes · the quota was picked on separate validation lakes", 110, 785, 24, MUTED)
     text(c, "Scala in your browser · installs on your phone", 110, 880, 30, WHITE, 1, "bold")
     text(c, LINK, 110, 925, 26, SKY)
