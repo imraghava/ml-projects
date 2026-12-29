@@ -7,7 +7,7 @@ namespace FragmentDetective;
 
 public sealed class BlockInput
 {
-    [VectorType(Features.Count)]
+    [VectorType(global::FragmentDetective.Features.Count)]
     public float[] Features { get; set; } = [];
     public string Label { get; set; } = "";
 }
