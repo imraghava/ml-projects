@@ -1,0 +1,14 @@
+{
+  "name": "tragedy-commons",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tragedy of the Commons: the Scala code is compiled to JavaScript by Scala.js (in CI, with scala-cli); Capacitor wraps the site as an Android APK.",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

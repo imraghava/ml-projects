@@ -90,3 +90,16 @@ jobs:
               (cd "$d" && lua5.4 test_solution.lua)
             fi
           done
+      - name: Scala solutions (Scala 3 compiler from its GitHub release)
+        run: |
+          v=3.7.4
+          curl -sSL https://github.com/scala/scala3/releases/download/$v/scala3-$v.tar.gz | tar xz -C /tmp
+          m=/tmp/scala3-$v/maven2
+          cp=$(find $m -name '*.jar' ! -name '*sources*' | grep -E 'scala3-compiler_3|scala3-library_3|scala-library|tasty-core|scala3-interfaces|compiler-interface|util-interface|scala-asm' | tr '\n' ':')
+          lib=$(find $m -name "scala3-library_3-$v.jar" -o -name 'scala-library-2*.jar' | tr '\n' ':')
+          for d in leetcode/*/; do
+            if [ -f "$d/SolutionTest.scala" ]; then
+              rm -rf /tmp/scala-out && mkdir /tmp/scala-out
+              (cd "$d" && java -cp "$cp" dotty.tools.dotc.Main -usejavacp -d /tmp/scala-out Solution.scala SolutionTest.scala && java -cp "$lib:/tmp/scala-out" SolutionTest)
+            fi
+          done

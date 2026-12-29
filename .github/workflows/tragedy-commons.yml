@@ -1,0 +1,170 @@
+name: Tragedy of the Commons (project 24)
+
+# Tests the Scala code on the JVM and in Scala.js (Node), re-trains every rule from scratch and checks the committed
+# results, compiles the Scala to JavaScript with Scala.js, checks the site in a real browser, publishes it to a free
+# Hugging Face Space, and builds an Android APK.
+
+on:
+  push:
+    branches: [main]
+    paths: ["24-tragedy-commons/**", ".github/workflows/tragedy-commons.yml"]
+  pull_request:
+    paths: ["24-tragedy-commons/**"]
+  workflow_dispatch:
+
+env:
+  SCALA_VERSION: "3.7.4"
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: 24-tragedy-commons
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 24-tragedy-commons/package-lock.json
+      - uses: VirtusLab/scala-cli-setup@v1
+        with:
+          power: true
+      - name: Versions
+        run: |
+          java -version
+          node --version
+          scala-cli version
+      - name: Compile and test on the JVM (official Scala 3 release from GitHub)
+        run: |
+          scripts/scala.sh compile
+          scripts/scala.sh run Tests
+      - name: Re-train every rule from scratch and check the committed results
+        run: |
+          scripts/scala.sh run Train /tmp/retrain
+          python3 scripts/check_results.py /tmp/retrain/results.json
+      - name: Test the same Scala code in Scala.js (what the browser runs), on Node
+        run: scala-cli --power run --js -S "$SCALA_VERSION" --server=false core tests --main-class Tests
+      - name: Compile the Scala to JavaScript with Scala.js
+        run: |
+          scala-cli --power package --js -S "$SCALA_VERSION" --server=false --js-module-kind es --js-mode release \
+            core js --main-class Main -o build/commons.js -f
+          ls -l build/commons.js
+      - name: Build the site
+        run: |
+          npm ci
+          python3 scripts/build_site.py
+      - name: Check the site in a real browser
+        run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium > /dev/null
+          (python3 -m http.server -d dist 8024 > /dev/null 2>&1 &)
+          sleep 1
+          python3 scripts/smoke_site.py http://localhost:8024/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tragedy-commons-site
+          path: 24-tragedy-commons/dist
+      - name: Publish to Hugging Face
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          cp hf/space-README.md dist/README.md
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          repo = "imraghava/tragedy-commons"
+          api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)
+          api.upload_folder(folder_path="dist", repo_id=repo, repo_type="space",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
+          print(f"Published: https://huggingface.co/spaces/{repo}")
+          PY
+      - name: Check the live Space serves the new build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          space=https://imraghava-tragedy-commons.static.hf.space
+          want=$(grep -o 'tragedy-commons-[0-9a-f]\{12\}' dist/sw.js)
+          for i in $(seq 1 30); do
+            got=$(curl -sf "$space/sw.js" | grep -o 'tragedy-commons-[0-9a-f]\{12\}' || true)
+            page=$(curl -sf "$space/" | grep -c "Tragedy of the Commons" || true)
+            if [ "$got" = "$want" ] && [ "$page" -gt 0 ]; then echo "Live Space serves $want"; break; fi
+            sleep 10
+          done
+          [ "$got" = "$want" ] || { echo "::error::the Space did not serve $want (got '$got')"; exit 1; }
+          python3 scripts/smoke_site.py "$space/"
+      - name: Keep a copy of the built site on a branch (for recording the demo)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          cd dist
+          git init -q -b site-tragedy-commons
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Built site for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" site-tragedy-commons
+
+  android-apk:
+    needs: test-build-deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: 24-tragedy-commons
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: tragedy-commons-site
+          path: 24-tragedy-commons/dist
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 24-tragedy-commons/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Wrap the web app as an Android app (Capacitor)
+        run: |
+          npm ci
+          npx cap add android
+          npx cap sync android
+          res=android/app/src/main/res
+          rm -f $res/mipmap-anydpi-v26/ic_launcher.xml $res/mipmap-anydpi-v26/ic_launcher_round.xml
+          icon=web/public/icons/icon-192.png
+          for d in $res/mipmap-*; do
+            [ -f "$d/ic_launcher.png" ] && cp $icon "$d/ic_launcher.png"
+            [ -f "$d/ic_launcher_round.png" ] && cp $icon "$d/ic_launcher_round.png"
+          done
+          true
+      - name: Build the APK
+        working-directory: 24-tragedy-commons/android
+        run: ./gradlew assembleDebug --no-daemon -q
+      - name: Attach the APK to a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk tragedy-commons.apk
+          tag=tragedy-commons-v1
+          notes="Android app for project 24, Tragedy of the Commons (five Q-learning fishers share a lake; the Scala code runs inside the app, compiled to JavaScript by Scala.js and wrapped with Capacitor). Download tragedy-commons.apk on your phone, open it and allow installing from this source. Built from ${GITHUB_SHA::7}."
+          if gh release view $tag >/dev/null 2>&1; then
+            gh release upload $tag tragedy-commons.apk --clobber
+            gh release edit $tag --notes "$notes"
+          else
+            gh release create $tag tragedy-commons.apk --title "Tragedy of the Commons: Android app" --notes "$notes"
+          fi
