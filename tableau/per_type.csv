@@ -1,0 +1,15 @@
+type,name,test_blocks,precision,recall,f1,entropy_rule_recall,most_confused_with
+jpg,JPEG photo,150,97.8,88.7,93,15.3,gz
+png,PNG image,150,50.8,60.7,55.3,54.7,zip
+gif,GIF image,150,81.6,86,83.8,64.7,gz
+bmp,BMP bitmap,150,95.9,94,94.9,37.3,gif
+pdf,PDF document,150,100,98,99,96.7,gz
+zip,ZIP archive,150,35.3,31.3,33.2,6,gz
+gz,Gzip file,150,32.7,34.7,33.7,18.7,png
+wav,WAV audio,150,99.3,94.7,96.9,52,bmp
+elf,Linux program (ELF),150,98,96.7,97.3,44.7,bmp
+txt,Plain text,150,82.7,82.7,82.7,47.3,html
+html,Web page (HTML),150,83.2,82.7,82.9,41.3,txt
+json,JSON data,150,100,100,100,74,
+csv,CSV table,150,99.3,100,99.7,66,
+xml,XML data,150,100,100,100,90.7,

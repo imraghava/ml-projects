@@ -1,0 +1,2101 @@
+block_id,actual_type,actual_name,predicted_type,predicted_name,confidence,correct,entropy_bits,printable_share,magic_check,entropy_rule,file_id
+6720,jpg,JPEG photo,gz,Gzip file,0.4416,0,7.4664,0.4004,unknown,gif,jpg-test-000
+6721,jpg,JPEG photo,jpg,JPEG photo,0.8722,1,7.4926,0.3965,unknown,gif,jpg-test-000
+6722,jpg,JPEG photo,jpg,JPEG photo,0.9903,1,7.5026,0.3516,unknown,gif,jpg-test-000
+6723,jpg,JPEG photo,jpg,JPEG photo,0.9516,1,7.5403,0.3965,unknown,zip,jpg-test-001
+6724,jpg,JPEG photo,jpg,JPEG photo,0.8809,1,7.5913,0.4316,unknown,jpg,jpg-test-001
+6725,jpg,JPEG photo,gz,Gzip file,0.5861,0,7.5552,0.3730,unknown,gz,jpg-test-001
+6726,jpg,JPEG photo,jpg,JPEG photo,0.9986,1,7.2811,0.3848,unknown,gif,jpg-test-002
+6727,jpg,JPEG photo,jpg,JPEG photo,0.7387,1,7.3562,0.4043,unknown,gif,jpg-test-002
+6728,jpg,JPEG photo,jpg,JPEG photo,0.9522,1,7.4855,0.3438,unknown,png,jpg-test-002
+6729,jpg,JPEG photo,jpg,JPEG photo,0.9925,1,7.4441,0.3418,unknown,png,jpg-test-003
+6730,jpg,JPEG photo,jpg,JPEG photo,0.9885,1,7.5245,0.3340,unknown,png,jpg-test-003
+6731,jpg,JPEG photo,jpg,JPEG photo,0.9845,1,7.5497,0.3691,unknown,png,jpg-test-003
+6732,jpg,JPEG photo,jpg,JPEG photo,0.9955,1,7.4530,0.3633,unknown,jpg,jpg-test-004
+6733,jpg,JPEG photo,jpg,JPEG photo,0.9947,1,7.4803,0.3770,unknown,jpg,jpg-test-004
+6734,jpg,JPEG photo,jpg,JPEG photo,0.9933,1,7.4686,0.4102,unknown,zip,jpg-test-004
+6735,jpg,JPEG photo,jpg,JPEG photo,0.9964,1,7.4241,0.3594,unknown,png,jpg-test-005
+6736,jpg,JPEG photo,jpg,JPEG photo,0.9943,1,7.3862,0.3750,unknown,zip,jpg-test-005
+6737,jpg,JPEG photo,jpg,JPEG photo,0.9974,1,7.3042,0.3633,unknown,zip,jpg-test-005
+6738,jpg,JPEG photo,jpg,JPEG photo,0.9969,1,7.2025,0.3750,unknown,gif,jpg-test-006
+6739,jpg,JPEG photo,jpg,JPEG photo,0.9954,1,7.4437,0.3574,unknown,gif,jpg-test-006
+6740,jpg,JPEG photo,jpg,JPEG photo,0.9978,1,7.3656,0.3730,unknown,zip,jpg-test-006
+6741,jpg,JPEG photo,jpg,JPEG photo,0.9502,1,7.4955,0.3633,unknown,gif,jpg-test-007
+6742,jpg,JPEG photo,gz,Gzip file,0.5510,0,7.4743,0.4160,unknown,gif,jpg-test-007
+6743,jpg,JPEG photo,jpg,JPEG photo,0.9931,1,7.4959,0.3906,unknown,gif,jpg-test-007
+6744,jpg,JPEG photo,jpg,JPEG photo,0.9868,1,7.5148,0.3750,unknown,jpg,jpg-test-008
+6745,jpg,JPEG photo,jpg,JPEG photo,0.9771,1,7.5266,0.3691,json,gz,jpg-test-008
+6746,jpg,JPEG photo,jpg,JPEG photo,0.9808,1,7.5577,0.3555,unknown,png,jpg-test-008
+6747,jpg,JPEG photo,jpg,JPEG photo,0.9720,1,7.5896,0.4043,unknown,gif,jpg-test-009
+6748,jpg,JPEG photo,jpg,JPEG photo,0.9828,1,7.5713,0.4102,unknown,gif,jpg-test-009
+6749,jpg,JPEG photo,jpg,JPEG photo,0.9962,1,7.4825,0.3438,unknown,png,jpg-test-009
+6750,jpg,JPEG photo,jpg,JPEG photo,0.9793,1,7.4625,0.3828,unknown,png,jpg-test-010
+6751,jpg,JPEG photo,jpg,JPEG photo,0.9635,1,7.5401,0.3730,unknown,png,jpg-test-010
+6752,jpg,JPEG photo,jpg,JPEG photo,0.9687,1,7.5256,0.3574,unknown,png,jpg-test-010
+6753,jpg,JPEG photo,jpg,JPEG photo,0.9974,1,7.3753,0.3398,unknown,gz,jpg-test-011
+6754,jpg,JPEG photo,jpg,JPEG photo,0.9985,1,7.3073,0.3652,unknown,gif,jpg-test-011
+6755,jpg,JPEG photo,jpg,JPEG photo,0.9849,1,7.4881,0.3340,unknown,png,jpg-test-011
+6756,jpg,JPEG photo,jpg,JPEG photo,0.9858,1,7.5339,0.3984,unknown,gif,jpg-test-012
+6757,jpg,JPEG photo,jpg,JPEG photo,0.9807,1,7.5208,0.4062,unknown,png,jpg-test-012
+6758,jpg,JPEG photo,jpg,JPEG photo,0.9878,1,7.5688,0.3906,unknown,jpg,jpg-test-012
+6759,jpg,JPEG photo,jpg,JPEG photo,0.9653,1,7.5589,0.3750,unknown,png,jpg-test-013
+6760,jpg,JPEG photo,png,PNG image,0.7722,0,7.6304,0.3691,unknown,png,jpg-test-013
+6761,jpg,JPEG photo,jpg,JPEG photo,0.9725,1,7.5469,0.4023,unknown,png,jpg-test-013
+6762,jpg,JPEG photo,jpg,JPEG photo,0.9515,1,7.2185,0.3750,unknown,gif,jpg-test-014
+6763,jpg,JPEG photo,jpg,JPEG photo,0.9976,1,7.3502,0.4043,unknown,gif,jpg-test-014
+6764,jpg,JPEG photo,jpg,JPEG photo,0.9988,1,7.1918,0.3496,unknown,gif,jpg-test-014
+6765,jpg,JPEG photo,jpg,JPEG photo,0.9970,1,7.4760,0.3477,unknown,png,jpg-test-015
+6766,jpg,JPEG photo,jpg,JPEG photo,0.9736,1,7.5360,0.3477,unknown,png,jpg-test-015
+6767,jpg,JPEG photo,jpg,JPEG photo,0.9970,1,7.4422,0.3535,unknown,gz,jpg-test-015
+6768,jpg,JPEG photo,jpg,JPEG photo,0.9963,1,7.4593,0.3945,unknown,jpg,jpg-test-016
+6769,jpg,JPEG photo,jpg,JPEG photo,0.9915,1,7.5098,0.3594,unknown,gz,jpg-test-016
+6770,jpg,JPEG photo,jpg,JPEG photo,0.9911,1,7.5043,0.3398,unknown,gz,jpg-test-016
+6771,jpg,JPEG photo,jpg,JPEG photo,0.9966,1,7.4570,0.3984,unknown,zip,jpg-test-017
+6772,jpg,JPEG photo,jpg,JPEG photo,0.9977,1,7.4228,0.3633,unknown,gz,jpg-test-017
+6773,jpg,JPEG photo,jpg,JPEG photo,0.9939,1,7.4842,0.3789,unknown,png,jpg-test-017
+6774,jpg,JPEG photo,jpg,JPEG photo,0.9980,1,7.3922,0.3984,unknown,gif,jpg-test-018
+6775,jpg,JPEG photo,jpg,JPEG photo,0.9870,1,7.5393,0.3828,unknown,gif,jpg-test-018
+6776,jpg,JPEG photo,jpg,JPEG photo,0.9925,1,7.4977,0.3691,unknown,jpg,jpg-test-018
+6777,jpg,JPEG photo,gz,Gzip file,0.5757,0,7.5719,0.4238,unknown,gif,jpg-test-019
+6778,jpg,JPEG photo,jpg,JPEG photo,0.9814,1,7.4894,0.4609,unknown,gif,jpg-test-019
+6779,jpg,JPEG photo,jpg,JPEG photo,0.8356,1,7.4966,0.3809,unknown,jpg,jpg-test-019
+6780,jpg,JPEG photo,gif,GIF image,0.6617,0,7.3335,0.4219,unknown,gif,jpg-test-020
+6781,jpg,JPEG photo,jpg,JPEG photo,0.9971,1,7.3435,0.3691,unknown,png,jpg-test-020
+6782,jpg,JPEG photo,jpg,JPEG photo,0.9983,1,7.1307,0.3926,unknown,gif,jpg-test-020
+6783,jpg,JPEG photo,jpg,JPEG photo,0.9896,1,7.4891,0.3262,unknown,png,jpg-test-021
+6784,jpg,JPEG photo,jpg,JPEG photo,0.9975,1,7.4283,0.3418,unknown,gz,jpg-test-021
+6785,jpg,JPEG photo,jpg,JPEG photo,0.9925,1,7.4496,0.4062,unknown,gif,jpg-test-021
+6786,jpg,JPEG photo,jpg,JPEG photo,0.9564,1,7.6049,0.3789,unknown,png,jpg-test-022
+6787,jpg,JPEG photo,gz,Gzip file,0.7846,0,7.5207,0.3809,unknown,png,jpg-test-022
+6788,jpg,JPEG photo,jpg,JPEG photo,0.9016,1,7.5631,0.3848,unknown,png,jpg-test-022
+6789,jpg,JPEG photo,jpg,JPEG photo,0.9788,1,7.5157,0.4023,unknown,gif,jpg-test-023
+6790,jpg,JPEG photo,jpg,JPEG photo,0.9880,1,7.5648,0.3691,unknown,gz,jpg-test-023
+6791,jpg,JPEG photo,png,PNG image,0.3384,0,7.5704,0.3867,unknown,jpg,jpg-test-023
+6792,jpg,JPEG photo,jpg,JPEG photo,0.9945,1,7.4231,0.4258,unknown,gif,jpg-test-024
+6793,jpg,JPEG photo,jpg,JPEG photo,0.9976,1,7.2567,0.3828,unknown,gif,jpg-test-024
+6794,jpg,JPEG photo,jpg,JPEG photo,0.9881,1,7.3734,0.3926,unknown,gif,jpg-test-024
+6795,jpg,JPEG photo,jpg,JPEG photo,0.8840,1,7.5626,0.3652,unknown,png,jpg-test-025
+6796,jpg,JPEG photo,jpg,JPEG photo,0.9789,1,7.5429,0.3984,unknown,png,jpg-test-025
+6797,jpg,JPEG photo,jpg,JPEG photo,0.9664,1,7.5502,0.3770,unknown,png,jpg-test-025
+6798,jpg,JPEG photo,jpg,JPEG photo,0.9988,1,7.3285,0.3633,unknown,jpg,jpg-test-026
+6799,jpg,JPEG photo,jpg,JPEG photo,0.9976,1,7.4290,0.3398,unknown,png,jpg-test-026
+6800,jpg,JPEG photo,jpg,JPEG photo,0.9940,1,7.4618,0.3418,unknown,jpg,jpg-test-026
+6801,jpg,JPEG photo,jpg,JPEG photo,0.9626,1,7.5631,0.3535,unknown,png,jpg-test-027
+6802,jpg,JPEG photo,jpg,JPEG photo,0.9176,1,7.5925,0.3379,unknown,png,jpg-test-027
+6803,jpg,JPEG photo,gz,Gzip file,0.9153,0,7.5147,0.3691,unknown,png,jpg-test-027
+6804,jpg,JPEG photo,gif,GIF image,0.9770,0,7.3693,0.3848,unknown,gif,jpg-test-028
+6805,jpg,JPEG photo,jpg,JPEG photo,0.9849,1,7.4891,0.3809,unknown,gif,jpg-test-028
+6806,jpg,JPEG photo,jpg,JPEG photo,0.9789,1,7.5670,0.3809,unknown,gif,jpg-test-028
+6807,jpg,JPEG photo,jpg,JPEG photo,0.9971,1,7.4549,0.3535,unknown,png,jpg-test-029
+6808,jpg,JPEG photo,jpg,JPEG photo,0.9739,1,7.5418,0.3809,unknown,png,jpg-test-029
+6809,jpg,JPEG photo,jpg,JPEG photo,0.9933,1,7.4967,0.3828,unknown,jpg,jpg-test-029
+6810,jpg,JPEG photo,jpg,JPEG photo,0.7149,1,7.4817,0.3965,unknown,gif,jpg-test-030
+6811,jpg,JPEG photo,jpg,JPEG photo,0.9475,1,7.5263,0.3359,unknown,png,jpg-test-030
+6812,jpg,JPEG photo,zip,ZIP archive,0.4875,0,7.5222,0.4062,unknown,gif,jpg-test-030
+6813,jpg,JPEG photo,jpg,JPEG photo,0.9573,1,7.5828,0.4004,unknown,gif,jpg-test-031
+6814,jpg,JPEG photo,jpg,JPEG photo,0.9769,1,7.5358,0.3926,unknown,gif,jpg-test-031
+6815,jpg,JPEG photo,jpg,JPEG photo,0.9852,1,7.5443,0.4004,unknown,jpg,jpg-test-031
+6816,jpg,JPEG photo,jpg,JPEG photo,0.9964,1,7.3467,0.3750,unknown,gif,jpg-test-032
+6817,jpg,JPEG photo,jpg,JPEG photo,0.9979,1,7.1611,0.4277,unknown,gif,jpg-test-032
+6818,jpg,JPEG photo,jpg,JPEG photo,0.9974,1,7.3681,0.4102,unknown,gif,jpg-test-032
+6819,jpg,JPEG photo,jpg,JPEG photo,0.9741,1,7.4113,0.4434,unknown,gif,jpg-test-033
+6820,jpg,JPEG photo,jpg,JPEG photo,0.9556,1,7.1442,0.4648,unknown,gif,jpg-test-033
+6821,jpg,JPEG photo,jpg,JPEG photo,0.9960,1,7.3998,0.3984,unknown,jpg,jpg-test-033
+6822,jpg,JPEG photo,jpg,JPEG photo,0.9200,1,7.5414,0.3730,unknown,jpg,jpg-test-034
+6823,jpg,JPEG photo,jpg,JPEG photo,0.9748,1,7.5241,0.3926,unknown,jpg,jpg-test-034
+6824,jpg,JPEG photo,zip,ZIP archive,0.6730,0,7.6092,0.4062,unknown,gz,jpg-test-034
+6825,jpg,JPEG photo,jpg,JPEG photo,0.9899,1,7.4442,0.3770,unknown,jpg,jpg-test-035
+6826,jpg,JPEG photo,jpg,JPEG photo,0.9949,1,7.4374,0.4062,unknown,png,jpg-test-035
+6827,jpg,JPEG photo,jpg,JPEG photo,0.9059,1,7.4193,0.4336,unknown,jpg,jpg-test-035
+6828,jpg,JPEG photo,jpg,JPEG photo,0.9843,1,7.5266,0.3867,unknown,png,jpg-test-036
+6829,jpg,JPEG photo,jpg,JPEG photo,0.9776,1,7.5545,0.3652,unknown,png,jpg-test-036
+6830,jpg,JPEG photo,jpg,JPEG photo,0.9621,1,7.5753,0.4004,unknown,png,jpg-test-036
+6831,jpg,JPEG photo,jpg,JPEG photo,0.7588,1,7.4251,0.4395,unknown,jpg,jpg-test-037
+6832,jpg,JPEG photo,jpg,JPEG photo,0.9879,1,7.5596,0.3828,unknown,gif,jpg-test-037
+6833,jpg,JPEG photo,jpg,JPEG photo,0.9932,1,7.5011,0.3770,unknown,jpg,jpg-test-037
+6834,jpg,JPEG photo,jpg,JPEG photo,0.9497,1,7.5351,0.3828,unknown,zip,jpg-test-038
+6835,jpg,JPEG photo,gz,Gzip file,0.7628,0,7.4700,0.3730,unknown,png,jpg-test-038
+6836,jpg,JPEG photo,gz,Gzip file,0.5429,0,7.4638,0.3594,unknown,jpg,jpg-test-038
+6837,jpg,JPEG photo,jpg,JPEG photo,0.9639,1,7.5147,0.3809,unknown,png,jpg-test-039
+6838,jpg,JPEG photo,jpg,JPEG photo,0.9846,1,7.4908,0.4004,unknown,gz,jpg-test-039
+6839,jpg,JPEG photo,jpg,JPEG photo,0.8260,1,7.4334,0.3730,unknown,gif,jpg-test-039
+6840,jpg,JPEG photo,jpg,JPEG photo,0.9979,1,7.3456,0.3145,unknown,gif,jpg-test-040
+6841,jpg,JPEG photo,gz,Gzip file,0.7950,0,7.5234,0.4395,unknown,gif,jpg-test-040
+6842,jpg,JPEG photo,jpg,JPEG photo,0.9806,1,7.5602,0.3730,unknown,gz,jpg-test-040
+6843,jpg,JPEG photo,jpg,JPEG photo,0.9905,1,7.5112,0.3633,unknown,gz,jpg-test-041
+6844,jpg,JPEG photo,jpg,JPEG photo,0.9825,1,7.5111,0.3848,unknown,gif,jpg-test-041
+6845,jpg,JPEG photo,jpg,JPEG photo,0.8487,1,7.5475,0.3730,unknown,jpg,jpg-test-041
+6846,jpg,JPEG photo,jpg,JPEG photo,0.9975,1,7.3773,0.3594,unknown,gif,jpg-test-042
+6847,jpg,JPEG photo,jpg,JPEG photo,0.9675,1,7.5115,0.3594,unknown,gif,jpg-test-042
+6848,jpg,JPEG photo,jpg,JPEG photo,0.9909,1,7.4815,0.3828,unknown,gif,jpg-test-042
+6849,jpg,JPEG photo,zip,ZIP archive,0.8162,0,7.5823,0.3984,unknown,gz,jpg-test-043
+6850,jpg,JPEG photo,jpg,JPEG photo,0.9868,1,7.5310,0.4453,unknown,gif,jpg-test-043
+6851,jpg,JPEG photo,jpg,JPEG photo,0.9702,1,7.5647,0.3789,unknown,png,jpg-test-043
+6852,jpg,JPEG photo,jpg,JPEG photo,0.9960,1,7.2402,0.4082,unknown,gif,jpg-test-044
+6853,jpg,JPEG photo,jpg,JPEG photo,0.9809,1,7.5339,0.4004,unknown,gif,jpg-test-044
+6854,jpg,JPEG photo,jpg,JPEG photo,0.9923,1,7.4587,0.3887,unknown,gif,jpg-test-044
+6855,jpg,JPEG photo,jpg,JPEG photo,0.9778,1,7.5112,0.3730,unknown,png,jpg-test-045
+6856,jpg,JPEG photo,jpg,JPEG photo,0.8341,1,7.5645,0.4004,unknown,png,jpg-test-045
+6857,jpg,JPEG photo,jpg,JPEG photo,0.9305,1,7.5944,0.3984,unknown,png,jpg-test-045
+6858,jpg,JPEG photo,jpg,JPEG photo,0.9872,1,7.5000,0.4414,unknown,gif,jpg-test-046
+6859,jpg,JPEG photo,jpg,JPEG photo,0.9987,1,7.3916,0.3828,unknown,png,jpg-test-046
+6860,jpg,JPEG photo,gz,Gzip file,0.4363,0,7.5310,0.3418,unknown,png,jpg-test-046
+6861,jpg,JPEG photo,jpg,JPEG photo,0.9946,1,7.4222,0.4121,unknown,gif,jpg-test-047
+6862,jpg,JPEG photo,jpg,JPEG photo,0.9961,1,7.3974,0.3105,unknown,png,jpg-test-047
+6863,jpg,JPEG photo,jpg,JPEG photo,0.9918,1,7.4890,0.3887,unknown,gif,jpg-test-047
+6864,jpg,JPEG photo,jpg,JPEG photo,0.8913,1,7.4510,0.3613,unknown,gif,jpg-test-048
+6865,jpg,JPEG photo,jpg,JPEG photo,0.6494,1,7.4347,0.3457,unknown,gif,jpg-test-048
+6866,jpg,JPEG photo,jpg,JPEG photo,0.9628,1,7.3427,0.3652,unknown,gif,jpg-test-048
+6867,jpg,JPEG photo,jpg,JPEG photo,0.9972,1,7.3191,0.4219,unknown,jpg,jpg-test-049
+6868,jpg,JPEG photo,jpg,JPEG photo,0.9933,1,7.4472,0.3984,unknown,zip,jpg-test-049
+6869,jpg,JPEG photo,jpg,JPEG photo,0.9977,1,7.4234,0.3730,unknown,gif,jpg-test-049
+6870,png,PNG image,png,PNG image,0.4963,1,7.5530,0.3809,unknown,png,png-test-000
+6871,png,PNG image,png,PNG image,0.4620,1,7.6300,0.3945,unknown,gz,png-test-000
+6872,png,PNG image,gz,Gzip file,0.5641,0,7.6144,0.3711,unknown,png,png-test-000
+6873,png,PNG image,zip,ZIP archive,0.3976,0,7.5795,0.3516,unknown,png,png-test-001
+6874,png,PNG image,png,PNG image,0.4399,1,7.5808,0.3809,unknown,png,png-test-001
+6875,png,PNG image,zip,ZIP archive,0.7250,0,7.5528,0.3398,unknown,png,png-test-001
+6876,png,PNG image,zip,ZIP archive,0.5514,0,7.5537,0.3457,unknown,gz,png-test-002
+6877,png,PNG image,png,PNG image,0.7030,1,7.6094,0.3613,unknown,gz,png-test-002
+6878,png,PNG image,png,PNG image,0.7894,1,7.5639,0.3359,unknown,png,png-test-002
+6879,png,PNG image,gz,Gzip file,0.5618,0,7.6036,0.4102,unknown,gz,png-test-003
+6880,png,PNG image,zip,ZIP archive,0.6741,0,7.5549,0.3926,unknown,gz,png-test-003
+6881,png,PNG image,zip,ZIP archive,0.7690,0,7.6098,0.4004,unknown,gz,png-test-003
+6882,png,PNG image,zip,ZIP archive,0.5362,0,7.5320,0.3828,unknown,gz,png-test-004
+6883,png,PNG image,png,PNG image,0.7325,1,7.5723,0.3613,unknown,png,png-test-004
+6884,png,PNG image,png,PNG image,0.7860,1,7.6053,0.3633,unknown,png,png-test-004
+6885,png,PNG image,zip,ZIP archive,0.7134,0,7.5436,0.4023,unknown,png,png-test-005
+6886,png,PNG image,zip,ZIP archive,0.4376,0,7.5486,0.4043,unknown,png,png-test-005
+6887,png,PNG image,gz,Gzip file,0.4128,0,7.5519,0.4121,unknown,jpg,png-test-005
+6888,png,PNG image,zip,ZIP archive,0.6148,0,7.5741,0.3809,unknown,gif,png-test-006
+6889,png,PNG image,png,PNG image,0.5941,1,7.6108,0.4023,unknown,png,png-test-006
+6890,png,PNG image,gz,Gzip file,0.7569,0,7.5291,0.3652,unknown,png,png-test-006
+6891,png,PNG image,png,PNG image,0.8294,1,7.6224,0.3789,unknown,png,png-test-007
+6892,png,PNG image,png,PNG image,0.4891,1,7.6469,0.3613,unknown,png,png-test-007
+6893,png,PNG image,gz,Gzip file,0.5314,0,7.5440,0.4004,unknown,jpg,png-test-007
+6894,png,PNG image,png,PNG image,0.5803,1,7.6552,0.4004,unknown,gz,png-test-008
+6895,png,PNG image,png,PNG image,0.4072,1,7.6323,0.3516,unknown,png,png-test-008
+6896,png,PNG image,png,PNG image,0.5361,1,7.6405,0.3887,unknown,gz,png-test-008
+6897,png,PNG image,png,PNG image,0.5154,1,7.5619,0.3809,unknown,gz,png-test-009
+6898,png,PNG image,zip,ZIP archive,0.4631,0,7.5373,0.4121,unknown,jpg,png-test-009
+6899,png,PNG image,png,PNG image,0.4286,1,7.6418,0.3809,unknown,png,png-test-009
+6900,png,PNG image,png,PNG image,0.5807,1,7.5669,0.3789,unknown,png,png-test-010
+6901,png,PNG image,gz,Gzip file,0.5172,0,7.5396,0.4180,unknown,gif,png-test-010
+6902,png,PNG image,png,PNG image,0.8870,1,7.6106,0.3633,unknown,gz,png-test-010
+6903,png,PNG image,png,PNG image,0.8452,1,7.6075,0.3633,unknown,png,png-test-011
+6904,png,PNG image,png,PNG image,0.6241,1,7.4925,0.3496,unknown,png,png-test-011
+6905,png,PNG image,gz,Gzip file,0.6423,0,7.5802,0.3770,unknown,png,png-test-011
+6906,png,PNG image,png,PNG image,0.8388,1,7.6073,0.3789,unknown,gz,png-test-012
+6907,png,PNG image,zip,ZIP archive,0.5267,0,7.5807,0.3750,unknown,png,png-test-012
+6908,png,PNG image,png,PNG image,0.4734,1,7.5613,0.3711,json,png,png-test-012
+6909,png,PNG image,zip,ZIP archive,0.4893,0,7.5578,0.3730,unknown,png,png-test-013
+6910,png,PNG image,gz,Gzip file,0.3663,0,7.5476,0.3926,unknown,zip,png-test-013
+6911,png,PNG image,gz,Gzip file,0.7049,0,7.5477,0.3926,unknown,png,png-test-013
+6912,png,PNG image,png,PNG image,0.6411,1,7.5998,0.3848,unknown,gz,png-test-014
+6913,png,PNG image,png,PNG image,0.6910,1,7.5884,0.4023,unknown,gz,png-test-014
+6914,png,PNG image,png,PNG image,0.6904,1,7.5931,0.3613,unknown,gz,png-test-014
+6915,png,PNG image,png,PNG image,0.6092,1,7.5917,0.3750,unknown,gz,png-test-015
+6916,png,PNG image,png,PNG image,0.4246,1,7.5479,0.3887,unknown,png,png-test-015
+6917,png,PNG image,png,PNG image,0.7857,1,7.6331,0.3848,unknown,png,png-test-015
+6918,png,PNG image,gz,Gzip file,0.6961,0,7.5208,0.3535,unknown,png,png-test-016
+6919,png,PNG image,zip,ZIP archive,0.3126,0,7.5434,0.3574,unknown,gz,png-test-016
+6920,png,PNG image,zip,ZIP archive,0.4638,0,7.5673,0.3750,unknown,gz,png-test-016
+6921,png,PNG image,zip,ZIP archive,0.5254,0,7.5418,0.3574,unknown,gz,png-test-017
+6922,png,PNG image,zip,ZIP archive,0.5135,0,7.5780,0.3555,unknown,png,png-test-017
+6923,png,PNG image,gz,Gzip file,0.6054,0,7.6277,0.3887,unknown,gif,png-test-017
+6924,png,PNG image,png,PNG image,0.8648,1,7.6560,0.3945,unknown,gz,png-test-018
+6925,png,PNG image,gz,Gzip file,0.8743,0,7.5107,0.3887,unknown,gif,png-test-018
+6926,png,PNG image,gif,GIF image,0.7514,0,7.5417,0.3906,unknown,gif,png-test-018
+6927,png,PNG image,png,PNG image,0.6350,1,7.6096,0.3711,unknown,png,png-test-019
+6928,png,PNG image,gz,Gzip file,0.3987,0,7.5484,0.3770,unknown,gz,png-test-019
+6929,png,PNG image,png,PNG image,0.7187,1,7.5950,0.3945,unknown,png,png-test-019
+6930,png,PNG image,png,PNG image,0.4427,1,7.5682,0.3926,unknown,zip,png-test-020
+6931,png,PNG image,png,PNG image,0.5226,1,7.5525,0.3184,unknown,png,png-test-020
+6932,png,PNG image,png,PNG image,0.7656,1,7.6490,0.3750,unknown,gz,png-test-020
+6933,png,PNG image,png,PNG image,0.5590,1,7.5669,0.3828,unknown,png,png-test-021
+6934,png,PNG image,png,PNG image,0.7084,1,7.6032,0.3945,unknown,gz,png-test-021
+6935,png,PNG image,png,PNG image,0.7393,1,7.5952,0.3887,unknown,zip,png-test-021
+6936,png,PNG image,png,PNG image,0.8212,1,7.5828,0.3379,unknown,png,png-test-022
+6937,png,PNG image,png,PNG image,0.9352,1,7.5566,0.3926,unknown,jpg,png-test-022
+6938,png,PNG image,png,PNG image,0.6626,1,7.5700,0.3770,unknown,gz,png-test-022
+6939,png,PNG image,png,PNG image,0.6423,1,7.6135,0.4180,unknown,zip,png-test-023
+6940,png,PNG image,png,PNG image,0.8458,1,7.7103,0.3574,unknown,png,png-test-023
+6941,png,PNG image,png,PNG image,0.6469,1,7.5875,0.3594,unknown,png,png-test-023
+6942,png,PNG image,png,PNG image,0.7943,1,7.6268,0.3652,unknown,png,png-test-024
+6943,png,PNG image,png,PNG image,0.4675,1,7.6125,0.3809,unknown,jpg,png-test-024
+6944,png,PNG image,zip,ZIP archive,0.4958,0,7.5803,0.3457,unknown,png,png-test-024
+6945,png,PNG image,zip,ZIP archive,0.6435,0,7.5618,0.3867,unknown,gz,png-test-025
+6946,png,PNG image,gif,GIF image,0.5109,0,7.4994,0.4395,unknown,zip,png-test-025
+6947,png,PNG image,png,PNG image,0.7167,1,7.5918,0.3301,unknown,png,png-test-025
+6948,png,PNG image,gz,Gzip file,0.5045,0,7.5505,0.3965,unknown,zip,png-test-026
+6949,png,PNG image,png,PNG image,0.5331,1,7.5580,0.3984,unknown,zip,png-test-026
+6950,png,PNG image,png,PNG image,0.7483,1,7.5775,0.3809,unknown,png,png-test-026
+6951,png,PNG image,zip,ZIP archive,0.4687,0,7.5817,0.4082,unknown,jpg,png-test-027
+6952,png,PNG image,png,PNG image,0.7339,1,7.6326,0.3574,unknown,png,png-test-027
+6953,png,PNG image,png,PNG image,0.7908,1,7.5679,0.3555,unknown,png,png-test-027
+6954,png,PNG image,png,PNG image,0.4134,1,7.6058,0.4082,unknown,zip,png-test-028
+6955,png,PNG image,gz,Gzip file,0.5611,0,7.5655,0.3730,unknown,png,png-test-028
+6956,png,PNG image,zip,ZIP archive,0.7228,0,7.5640,0.4121,unknown,gz,png-test-028
+6957,png,PNG image,gz,Gzip file,0.5639,0,7.6167,0.3848,unknown,png,png-test-029
+6958,png,PNG image,png,PNG image,0.9224,1,7.6259,0.3828,unknown,png,png-test-029
+6959,png,PNG image,png,PNG image,0.8504,1,7.5716,0.3789,unknown,png,png-test-029
+6960,png,PNG image,png,PNG image,0.7636,1,7.6506,0.3789,unknown,png,png-test-030
+6961,png,PNG image,png,PNG image,0.7973,1,7.6492,0.3574,unknown,png,png-test-030
+6962,png,PNG image,png,PNG image,0.6236,1,7.5754,0.3887,unknown,png,png-test-030
+6963,png,PNG image,gif,GIF image,0.6373,0,7.5653,0.4121,unknown,gif,png-test-031
+6964,png,PNG image,png,PNG image,0.9074,1,7.5974,0.3906,unknown,gz,png-test-031
+6965,png,PNG image,gif,GIF image,0.6559,0,7.4879,0.3711,unknown,png,png-test-031
+6966,png,PNG image,png,PNG image,0.6595,1,7.6106,0.3867,unknown,png,png-test-032
+6967,png,PNG image,gz,Gzip file,0.4370,0,7.5824,0.3828,unknown,png,png-test-032
+6968,png,PNG image,png,PNG image,0.6906,1,7.6476,0.4316,unknown,png,png-test-032
+6969,png,PNG image,png,PNG image,0.7512,1,7.6372,0.4043,unknown,png,png-test-033
+6970,png,PNG image,png,PNG image,0.6483,1,7.5601,0.3555,unknown,png,png-test-033
+6971,png,PNG image,png,PNG image,0.8326,1,7.5971,0.3848,unknown,jpg,png-test-033
+6972,png,PNG image,png,PNG image,0.4285,1,7.5732,0.3828,unknown,png,png-test-034
+6973,png,PNG image,png,PNG image,0.4154,1,7.5692,0.3965,unknown,jpg,png-test-034
+6974,png,PNG image,zip,ZIP archive,0.5231,0,7.6328,0.3945,unknown,gz,png-test-034
+6975,png,PNG image,png,PNG image,0.7803,1,7.6101,0.4180,unknown,gif,png-test-035
+6976,png,PNG image,png,PNG image,0.6524,1,7.5888,0.3438,unknown,png,png-test-035
+6977,png,PNG image,zip,ZIP archive,0.4150,0,7.5867,0.3633,unknown,png,png-test-035
+6978,png,PNG image,png,PNG image,0.7686,1,7.5881,0.3711,unknown,gz,png-test-036
+6979,png,PNG image,gz,Gzip file,0.3603,0,7.5698,0.3711,unknown,png,png-test-036
+6980,png,PNG image,png,PNG image,0.5812,1,7.6316,0.3574,unknown,png,png-test-036
+6981,png,PNG image,png,PNG image,0.6711,1,7.6223,0.3691,unknown,png,png-test-037
+6982,png,PNG image,zip,ZIP archive,0.5370,0,7.6041,0.3926,unknown,jpg,png-test-037
+6983,png,PNG image,png,PNG image,0.4996,1,7.5805,0.3984,unknown,gif,png-test-037
+6984,png,PNG image,gz,Gzip file,0.7806,0,7.5577,0.3770,unknown,png,png-test-038
+6985,png,PNG image,png,PNG image,0.3917,1,7.5477,0.3770,unknown,png,png-test-038
+6986,png,PNG image,png,PNG image,0.8846,1,7.6367,0.4043,unknown,zip,png-test-038
+6987,png,PNG image,zip,ZIP archive,0.8053,0,7.5377,0.3652,unknown,gif,png-test-039
+6988,png,PNG image,png,PNG image,0.6915,1,7.6062,0.3789,unknown,gz,png-test-039
+6989,png,PNG image,gz,Gzip file,0.4043,0,7.6209,0.3906,unknown,gz,png-test-039
+6990,png,PNG image,png,PNG image,0.5546,1,7.6026,0.3477,unknown,png,png-test-040
+6991,png,PNG image,zip,ZIP archive,0.4438,0,7.5690,0.3965,unknown,png,png-test-040
+6992,png,PNG image,png,PNG image,0.7803,1,7.6177,0.4180,unknown,zip,png-test-040
+6993,png,PNG image,png,PNG image,0.6092,1,7.6278,0.3984,unknown,gz,png-test-041
+6994,png,PNG image,zip,ZIP archive,0.5688,0,7.5623,0.3262,unknown,png,png-test-041
+6995,png,PNG image,png,PNG image,0.8820,1,7.5604,0.3945,unknown,zip,png-test-041
+6996,png,PNG image,png,PNG image,0.7453,1,7.5835,0.3496,unknown,png,png-test-042
+6997,png,PNG image,zip,ZIP archive,0.5080,0,7.5506,0.3848,unknown,png,png-test-042
+6998,png,PNG image,gz,Gzip file,0.5797,0,7.5556,0.3320,unknown,png,png-test-042
+6999,png,PNG image,zip,ZIP archive,0.6300,0,7.6274,0.3789,unknown,jpg,png-test-043
+7000,png,PNG image,zip,ZIP archive,0.5577,0,7.5218,0.3789,unknown,gz,png-test-043
+7001,png,PNG image,png,PNG image,0.8493,1,7.5854,0.3770,unknown,gz,png-test-043
+7002,png,PNG image,png,PNG image,0.5557,1,7.6578,0.4023,unknown,gz,png-test-044
+7003,png,PNG image,zip,ZIP archive,0.6172,0,7.5601,0.3789,unknown,png,png-test-044
+7004,png,PNG image,png,PNG image,0.9279,1,7.6254,0.3652,unknown,png,png-test-044
+7005,png,PNG image,png,PNG image,0.6486,1,7.6010,0.3770,unknown,png,png-test-045
+7006,png,PNG image,zip,ZIP archive,0.8357,0,7.5716,0.3828,unknown,gz,png-test-045
+7007,png,PNG image,png,PNG image,0.5357,1,7.5761,0.3867,unknown,zip,png-test-045
+7008,png,PNG image,png,PNG image,0.6729,1,7.6127,0.3301,unknown,png,png-test-046
+7009,png,PNG image,png,PNG image,0.8912,1,7.6415,0.3672,unknown,png,png-test-046
+7010,png,PNG image,png,PNG image,0.8399,1,7.5907,0.3789,unknown,png,png-test-046
+7011,png,PNG image,png,PNG image,0.4610,1,7.6277,0.3711,unknown,png,png-test-047
+7012,png,PNG image,gz,Gzip file,0.7321,0,7.5350,0.4023,unknown,png,png-test-047
+7013,png,PNG image,png,PNG image,0.3923,1,7.5574,0.3945,unknown,png,png-test-047
+7014,png,PNG image,png,PNG image,0.9175,1,7.5864,0.3926,unknown,png,png-test-048
+7015,png,PNG image,png,PNG image,0.8381,1,7.5879,0.3945,unknown,png,png-test-048
+7016,png,PNG image,gz,Gzip file,0.5869,0,7.5689,0.4062,unknown,zip,png-test-048
+7017,png,PNG image,png,PNG image,0.6542,1,7.5704,0.3535,unknown,png,png-test-049
+7018,png,PNG image,gz,Gzip file,0.5941,0,7.5822,0.3594,unknown,png,png-test-049
+7019,png,PNG image,png,PNG image,0.8950,1,7.5804,0.3457,unknown,png,png-test-049
+7020,gif,GIF image,gif,GIF image,0.9948,1,7.3082,0.3867,unknown,gif,gif-test-000
+7021,gif,GIF image,gif,GIF image,0.8894,1,7.5424,0.3887,unknown,gif,gif-test-000
+7022,gif,GIF image,gif,GIF image,0.9912,1,7.4540,0.4453,unknown,gif,gif-test-000
+7023,gif,GIF image,gif,GIF image,0.9979,1,7.2472,0.3477,unknown,jpg,gif-test-001
+7024,gif,GIF image,gif,GIF image,0.9818,1,7.4529,0.3945,unknown,gif,gif-test-001
+7025,gif,GIF image,gif,GIF image,0.6187,1,7.5077,0.3945,unknown,gz,gif-test-001
+7026,gif,GIF image,gif,GIF image,0.9947,1,7.4023,0.3945,unknown,gif,gif-test-002
+7027,gif,GIF image,gif,GIF image,0.9981,1,6.8722,0.4375,unknown,gif,gif-test-002
+7028,gif,GIF image,gif,GIF image,0.9955,1,7.4301,0.3574,unknown,gif,gif-test-002
+7029,gif,GIF image,gif,GIF image,0.8464,1,7.5947,0.4277,unknown,gif,gif-test-003
+7030,gif,GIF image,png,PNG image,0.4671,0,7.5492,0.3789,unknown,png,gif-test-003
+7031,gif,GIF image,gz,Gzip file,0.5833,0,7.5784,0.3418,unknown,gz,gif-test-003
+7032,gif,GIF image,gif,GIF image,0.9964,1,7.4298,0.3770,unknown,jpg,gif-test-004
+7033,gif,GIF image,gif,GIF image,0.8708,1,7.5464,0.4277,unknown,gif,gif-test-004
+7034,gif,GIF image,gif,GIF image,0.9552,1,7.5127,0.3945,unknown,gif,gif-test-004
+7035,gif,GIF image,gif,GIF image,0.9989,1,7.2287,0.4023,unknown,gif,gif-test-005
+7036,gif,GIF image,gif,GIF image,0.5915,1,7.4969,0.4238,unknown,gif,gif-test-005
+7037,gif,GIF image,gif,GIF image,0.9978,1,7.2146,0.4316,unknown,gif,gif-test-005
+7038,gif,GIF image,gif,GIF image,0.9961,1,7.4195,0.3887,unknown,gif,gif-test-006
+7039,gif,GIF image,gif,GIF image,0.9638,1,7.4609,0.3984,unknown,png,gif-test-006
+7040,gif,GIF image,gif,GIF image,0.9915,1,7.4062,0.4414,unknown,zip,gif-test-006
+7041,gif,GIF image,gif,GIF image,0.9983,1,6.9832,0.3730,unknown,gif,gif-test-007
+7042,gif,GIF image,gif,GIF image,0.9970,1,7.3710,0.4434,unknown,gif,gif-test-007
+7043,gif,GIF image,png,PNG image,0.6310,0,7.6281,0.3945,unknown,jpg,gif-test-007
+7044,gif,GIF image,gif,GIF image,0.9975,1,7.3263,0.4043,unknown,gif,gif-test-008
+7045,gif,GIF image,gif,GIF image,0.9966,1,7.3518,0.3789,unknown,gif,gif-test-008
+7046,gif,GIF image,gif,GIF image,0.9986,1,7.2112,0.4473,unknown,gif,gif-test-008
+7047,gif,GIF image,gz,Gzip file,0.7046,0,7.5588,0.3770,unknown,gz,gif-test-009
+7048,gif,GIF image,png,PNG image,0.5838,0,7.5845,0.3828,unknown,png,gif-test-009
+7049,gif,GIF image,gz,Gzip file,0.7220,0,7.5300,0.3691,unknown,png,gif-test-009
+7050,gif,GIF image,gif,GIF image,0.9670,1,7.1908,0.3477,unknown,jpg,gif-test-010
+7051,gif,GIF image,gif,GIF image,0.7272,1,7.5847,0.4219,unknown,gif,gif-test-010
+7052,gif,GIF image,gif,GIF image,0.9853,1,7.4455,0.3711,unknown,gz,gif-test-010
+7053,gif,GIF image,gif,GIF image,0.9976,1,7.3664,0.3965,unknown,gif,gif-test-011
+7054,gif,GIF image,gif,GIF image,0.5224,1,7.5193,0.3828,unknown,gif,gif-test-011
+7055,gif,GIF image,gif,GIF image,0.9653,1,7.4792,0.3887,unknown,gif,gif-test-011
+7056,gif,GIF image,gif,GIF image,0.9964,1,7.3138,0.4453,unknown,gif,gif-test-012
+7057,gif,GIF image,gif,GIF image,0.9983,1,7.3261,0.4746,unknown,gif,gif-test-012
+7058,gif,GIF image,gif,GIF image,0.9985,1,7.3322,0.4043,unknown,gif,gif-test-012
+7059,gif,GIF image,zip,ZIP archive,0.5102,0,7.5081,0.3359,unknown,gz,gif-test-013
+7060,gif,GIF image,png,PNG image,0.8830,0,7.6665,0.3730,unknown,png,gif-test-013
+7061,gif,GIF image,zip,ZIP archive,0.7798,0,7.5121,0.3496,unknown,png,gif-test-013
+7062,gif,GIF image,gif,GIF image,0.3362,1,7.5633,0.3926,unknown,png,gif-test-014
+7063,gif,GIF image,gif,GIF image,0.6037,1,7.2408,0.2754,unknown,wav,gif-test-014
+7064,gif,GIF image,gif,GIF image,0.4150,1,7.6025,0.3867,unknown,gif,gif-test-014
+7065,gif,GIF image,gif,GIF image,0.9979,1,7.3466,0.4551,unknown,gif,gif-test-015
+7066,gif,GIF image,gif,GIF image,0.9852,1,7.3872,0.3750,unknown,zip,gif-test-015
+7067,gif,GIF image,gif,GIF image,0.8123,1,7.5474,0.3984,unknown,jpg,gif-test-015
+7068,gif,GIF image,gif,GIF image,0.9971,1,7.3760,0.3574,unknown,gif,gif-test-016
+7069,gif,GIF image,gif,GIF image,0.9964,1,7.4087,0.3809,unknown,gif,gif-test-016
+7070,gif,GIF image,gif,GIF image,0.9848,1,7.4644,0.4531,unknown,gif,gif-test-016
+7071,gif,GIF image,gif,GIF image,0.9849,1,7.4387,0.3848,unknown,gz,gif-test-017
+7072,gif,GIF image,gif,GIF image,0.9987,1,7.1995,0.4316,unknown,gif,gif-test-017
+7073,gif,GIF image,gif,GIF image,0.9951,1,7.4101,0.4551,unknown,gif,gif-test-017
+7074,gif,GIF image,gif,GIF image,0.9982,1,7.1145,0.3887,unknown,bmp,gif-test-018
+7075,gif,GIF image,gif,GIF image,0.9795,1,7.4671,0.3594,unknown,png,gif-test-018
+7076,gif,GIF image,zip,ZIP archive,0.6405,0,7.5750,0.4004,unknown,gif,gif-test-018
+7077,gif,GIF image,gif,GIF image,0.9015,1,7.4096,0.3125,unknown,png,gif-test-019
+7078,gif,GIF image,gif,GIF image,0.9973,1,7.3643,0.3457,unknown,jpg,gif-test-019
+7079,gif,GIF image,gif,GIF image,0.7097,1,7.5123,0.3555,unknown,gif,gif-test-019
+7080,gif,GIF image,gif,GIF image,0.9982,1,7.3792,0.3750,unknown,gif,gif-test-020
+7081,gif,GIF image,gif,GIF image,0.9985,1,7.2241,0.3672,unknown,gif,gif-test-020
+7082,gif,GIF image,gif,GIF image,0.9934,1,7.4047,0.3398,unknown,gif,gif-test-020
+7083,gif,GIF image,gif,GIF image,0.9420,1,7.5355,0.3848,unknown,gif,gif-test-021
+7084,gif,GIF image,gif,GIF image,0.9844,1,7.4980,0.3496,unknown,jpg,gif-test-021
+7085,gif,GIF image,gif,GIF image,0.8975,1,7.5465,0.3652,unknown,gif,gif-test-021
+7086,gif,GIF image,gz,Gzip file,0.3553,0,7.5205,0.4043,unknown,jpg,gif-test-022
+7087,gif,GIF image,gif,GIF image,0.8191,1,7.5423,0.4121,unknown,gif,gif-test-022
+7088,gif,GIF image,gif,GIF image,0.9936,1,7.4360,0.3750,unknown,gif,gif-test-022
+7089,gif,GIF image,gif,GIF image,0.9966,1,7.3108,0.3438,unknown,gif,gif-test-023
+7090,gif,GIF image,gif,GIF image,0.9837,1,7.4914,0.3906,unknown,gif,gif-test-023
+7091,gif,GIF image,gif,GIF image,0.9966,1,7.3589,0.3379,unknown,jpg,gif-test-023
+7092,gif,GIF image,gif,GIF image,0.8185,1,7.5375,0.3828,unknown,gif,gif-test-024
+7093,gif,GIF image,gif,GIF image,0.6262,1,7.2956,0.3887,unknown,gif,gif-test-024
+7094,gif,GIF image,gif,GIF image,0.9988,1,7.2432,0.3457,unknown,gif,gif-test-024
+7095,gif,GIF image,gif,GIF image,0.9981,1,7.3384,0.3516,unknown,gif,gif-test-025
+7096,gif,GIF image,gif,GIF image,0.9980,1,7.3252,0.3711,unknown,gif,gif-test-025
+7097,gif,GIF image,gif,GIF image,0.9695,1,7.4803,0.3867,unknown,gif,gif-test-025
+7098,gif,GIF image,gif,GIF image,0.9987,1,7.2684,0.4180,unknown,gif,gif-test-026
+7099,gif,GIF image,gif,GIF image,0.9988,1,7.0511,0.4199,unknown,gif,gif-test-026
+7100,gif,GIF image,gif,GIF image,0.9979,1,7.2905,0.3965,unknown,gif,gif-test-026
+7101,gif,GIF image,gif,GIF image,0.9972,1,7.3284,0.3887,unknown,zip,gif-test-027
+7102,gif,GIF image,gif,GIF image,0.9886,1,7.2522,0.5020,unknown,gif,gif-test-027
+7103,gif,GIF image,gz,Gzip file,0.4806,0,7.5624,0.3594,unknown,gz,gif-test-027
+7104,gif,GIF image,gif,GIF image,0.9990,1,6.9942,0.3027,unknown,gif,gif-test-028
+7105,gif,GIF image,gif,GIF image,0.5789,1,7.2954,0.3750,unknown,gif,gif-test-028
+7106,gif,GIF image,gif,GIF image,0.9075,1,7.5193,0.3887,unknown,gif,gif-test-028
+7107,gif,GIF image,gif,GIF image,0.9975,1,7.3322,0.3730,unknown,gif,gif-test-029
+7108,gif,GIF image,gif,GIF image,0.9385,1,7.5382,0.3652,unknown,gif,gif-test-029
+7109,gif,GIF image,gif,GIF image,0.9981,1,7.3125,0.4082,unknown,gif,gif-test-029
+7110,gif,GIF image,gif,GIF image,0.9986,1,7.2048,0.2949,unknown,gif,gif-test-030
+7111,gif,GIF image,gif,GIF image,0.9986,1,7.1851,0.4023,unknown,gif,gif-test-030
+7112,gif,GIF image,gif,GIF image,0.9985,1,7.0057,0.3691,unknown,gif,gif-test-030
+7113,gif,GIF image,gif,GIF image,0.9981,1,7.1488,0.4590,unknown,gif,gif-test-031
+7114,gif,GIF image,gif,GIF image,0.9944,1,7.4283,0.3262,unknown,gz,gif-test-031
+7115,gif,GIF image,gif,GIF image,0.7915,1,7.6174,0.3867,unknown,gif,gif-test-031
+7116,gif,GIF image,gif,GIF image,0.9975,1,7.3214,0.4902,unknown,gif,gif-test-032
+7117,gif,GIF image,gif,GIF image,0.9543,1,7.4981,0.3750,unknown,gif,gif-test-032
+7118,gif,GIF image,gif,GIF image,0.9926,1,7.4562,0.4062,unknown,gif,gif-test-032
+7119,gif,GIF image,gif,GIF image,0.9956,1,7.4250,0.3926,unknown,gif,gif-test-033
+7120,gif,GIF image,gif,GIF image,0.9951,1,7.2673,0.4023,unknown,gif,gif-test-033
+7121,gif,GIF image,gif,GIF image,0.9901,1,7.4604,0.3711,unknown,gif,gif-test-033
+7122,gif,GIF image,gif,GIF image,0.9857,1,7.4673,0.4062,unknown,gif,gif-test-034
+7123,gif,GIF image,gif,GIF image,0.9585,1,7.4586,0.3711,unknown,jpg,gif-test-034
+7124,gif,GIF image,gif,GIF image,0.9723,1,7.4947,0.4023,unknown,gif,gif-test-034
+7125,gif,GIF image,gif,GIF image,0.9280,1,7.5485,0.4004,unknown,gif,gif-test-035
+7126,gif,GIF image,gif,GIF image,0.9982,1,7.3342,0.3535,unknown,png,gif-test-035
+7127,gif,GIF image,gif,GIF image,0.9307,1,7.5451,0.4219,unknown,gif,gif-test-035
+7128,gif,GIF image,gif,GIF image,0.9323,1,7.4774,0.4102,unknown,gif,gif-test-036
+7129,gif,GIF image,gif,GIF image,0.9472,1,7.4930,0.3242,unknown,png,gif-test-036
+7130,gif,GIF image,gif,GIF image,0.9500,1,7.5085,0.3320,unknown,jpg,gif-test-036
+7131,gif,GIF image,gif,GIF image,0.9951,1,7.0924,0.4062,unknown,bmp,gif-test-037
+7132,gif,GIF image,gif,GIF image,0.8352,1,7.5416,0.3633,unknown,jpg,gif-test-037
+7133,gif,GIF image,gif,GIF image,0.9985,1,7.2529,0.4258,unknown,gif,gif-test-037
+7134,gif,GIF image,gz,Gzip file,0.5181,0,7.5559,0.3828,unknown,png,gif-test-038
+7135,gif,GIF image,gif,GIF image,0.9762,1,7.3333,0.4434,unknown,gif,gif-test-038
+7136,gif,GIF image,gif,GIF image,0.6425,1,7.6163,0.4199,unknown,gif,gif-test-038
+7137,gif,GIF image,gif,GIF image,0.8725,1,7.2225,0.3379,unknown,gif,gif-test-039
+7138,gif,GIF image,gif,GIF image,0.7841,1,7.5301,0.4004,unknown,gif,gif-test-039
+7139,gif,GIF image,gif,GIF image,0.9899,1,7.4558,0.3926,unknown,gif,gif-test-039
+7140,gif,GIF image,gif,GIF image,0.9988,1,7.2254,0.3945,unknown,gif,gif-test-040
+7141,gif,GIF image,gif,GIF image,0.9909,1,7.4117,0.4180,unknown,gif,gif-test-040
+7142,gif,GIF image,gif,GIF image,0.9123,1,7.5130,0.3848,unknown,gif,gif-test-040
+7143,gif,GIF image,gif,GIF image,0.9790,1,7.4523,0.3594,unknown,gif,gif-test-041
+7144,gif,GIF image,gz,Gzip file,0.5483,0,7.5762,0.4258,unknown,zip,gif-test-041
+7145,gif,GIF image,gif,GIF image,0.8871,1,7.5610,0.3965,unknown,gif,gif-test-041
+7146,gif,GIF image,gif,GIF image,0.9795,1,7.2277,0.3164,unknown,png,gif-test-042
+7147,gif,GIF image,gif,GIF image,0.9861,1,7.4694,0.3770,unknown,gif,gif-test-042
+7148,gif,GIF image,gif,GIF image,0.9938,1,7.3216,0.3770,unknown,png,gif-test-042
+7149,gif,GIF image,jpg,JPEG photo,0.3303,0,7.5184,0.3887,unknown,jpg,gif-test-043
+7150,gif,GIF image,gif,GIF image,0.9871,1,7.4977,0.3809,unknown,gif,gif-test-043
+7151,gif,GIF image,gif,GIF image,0.8029,1,7.5100,0.3867,unknown,gif,gif-test-043
+7152,gif,GIF image,gz,Gzip file,0.4213,0,7.5153,0.3730,unknown,jpg,gif-test-044
+7153,gif,GIF image,zip,ZIP archive,0.7283,0,7.5265,0.3887,unknown,jpg,gif-test-044
+7154,gif,GIF image,gif,GIF image,0.9976,1,7.3893,0.3828,unknown,gif,gif-test-044
+7155,gif,GIF image,zip,ZIP archive,0.6821,0,7.6028,0.4160,unknown,zip,gif-test-045
+7156,gif,GIF image,gif,GIF image,0.9612,1,7.5144,0.3945,unknown,gif,gif-test-045
+7157,gif,GIF image,gif,GIF image,0.9836,1,7.4693,0.4316,unknown,gif,gif-test-045
+7158,gif,GIF image,gif,GIF image,0.9976,1,7.3910,0.3770,unknown,gif,gif-test-046
+7159,gif,GIF image,gif,GIF image,0.9012,1,7.6060,0.3945,unknown,gif,gif-test-046
+7160,gif,GIF image,gif,GIF image,0.9571,1,7.4690,0.3711,unknown,gif,gif-test-046
+7161,gif,GIF image,gif,GIF image,0.9690,1,7.4615,0.4277,unknown,gif,gif-test-047
+7162,gif,GIF image,gif,GIF image,0.9953,1,7.3406,0.3594,unknown,png,gif-test-047
+7163,gif,GIF image,png,PNG image,0.8029,0,7.6349,0.4082,unknown,jpg,gif-test-047
+7164,gif,GIF image,gz,Gzip file,0.4947,0,7.5533,0.3945,unknown,jpg,gif-test-048
+7165,gif,GIF image,gif,GIF image,0.9609,1,7.2100,0.3945,unknown,png,gif-test-048
+7166,gif,GIF image,gif,GIF image,0.7160,1,7.3782,0.3926,unknown,png,gif-test-048
+7167,gif,GIF image,png,PNG image,0.6132,0,7.5384,0.3379,unknown,gz,gif-test-049
+7168,gif,GIF image,gif,GIF image,0.9754,1,7.4761,0.3926,unknown,png,gif-test-049
+7169,gif,GIF image,gif,GIF image,0.6014,1,7.4973,0.3457,unknown,png,gif-test-049
+7170,bmp,BMP bitmap,bmp,BMP bitmap,0.9986,1,7.1869,0.6641,unknown,pdf,bmp-test-000
+7171,bmp,BMP bitmap,bmp,BMP bitmap,0.9978,1,7.3342,0.4707,unknown,gif,bmp-test-000
+7172,bmp,BMP bitmap,bmp,BMP bitmap,0.9914,1,7.4406,0.5332,unknown,gif,bmp-test-000
+7173,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.8126,0.5938,unknown,bmp,bmp-test-001
+7174,bmp,BMP bitmap,bmp,BMP bitmap,0.9936,1,6.2790,0.9531,unknown,pdf,bmp-test-001
+7175,bmp,BMP bitmap,bmp,BMP bitmap,0.9895,1,5.9975,0.9121,unknown,pdf,bmp-test-001
+7176,bmp,BMP bitmap,bmp,BMP bitmap,0.9115,1,7.4053,0.2852,unknown,png,bmp-test-002
+7177,bmp,BMP bitmap,bmp,BMP bitmap,0.6843,1,7.3762,0.3320,unknown,png,bmp-test-002
+7178,bmp,BMP bitmap,bmp,BMP bitmap,0.9955,1,7.4281,0.3516,unknown,png,bmp-test-002
+7179,bmp,BMP bitmap,bmp,BMP bitmap,0.9936,1,6.5745,0.5117,unknown,bmp,bmp-test-003
+7180,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.6217,0.5059,unknown,bmp,bmp-test-003
+7181,bmp,BMP bitmap,bmp,BMP bitmap,0.9992,1,6.8265,0.4512,unknown,bmp,bmp-test-003
+7182,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,7.1965,0.6387,unknown,gif,bmp-test-004
+7183,bmp,BMP bitmap,bmp,BMP bitmap,0.9969,1,7.3654,0.4512,unknown,jpg,bmp-test-004
+7184,bmp,BMP bitmap,bmp,BMP bitmap,0.9976,1,7.3191,0.4863,unknown,gif,bmp-test-004
+7185,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,6.7335,0.7988,unknown,pdf,bmp-test-005
+7186,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,7.1576,0.6016,unknown,gif,bmp-test-005
+7187,bmp,BMP bitmap,bmp,BMP bitmap,0.9983,1,7.1027,0.2832,unknown,wav,bmp-test-005
+7188,bmp,BMP bitmap,bmp,BMP bitmap,0.9987,1,7.0171,0.7168,unknown,pdf,bmp-test-006
+7189,bmp,BMP bitmap,bmp,BMP bitmap,0.9979,1,7.2898,0.4629,unknown,gif,bmp-test-006
+7190,bmp,BMP bitmap,bmp,BMP bitmap,0.9992,1,7.0502,0.5723,unknown,gif,bmp-test-006
+7191,bmp,BMP bitmap,bmp,BMP bitmap,0.9993,1,6.8246,0.0723,unknown,wav,bmp-test-007
+7192,bmp,BMP bitmap,bmp,BMP bitmap,0.9966,1,6.9414,0.1738,unknown,wav,bmp-test-007
+7193,bmp,BMP bitmap,bmp,BMP bitmap,0.9983,1,7.2498,0.2598,unknown,png,bmp-test-007
+7194,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,6.1543,0.3223,unknown,bmp,bmp-test-008
+7195,bmp,BMP bitmap,bmp,BMP bitmap,0.9987,1,6.2352,0.2871,unknown,bmp,bmp-test-008
+7196,bmp,BMP bitmap,bmp,BMP bitmap,0.9986,1,6.7000,0.5605,unknown,bmp,bmp-test-008
+7197,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,6.1255,0.3223,unknown,bmp,bmp-test-009
+7198,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.4435,0.2988,unknown,wav,bmp-test-009
+7199,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.6444,0.7012,unknown,pdf,bmp-test-009
+7200,bmp,BMP bitmap,bmp,BMP bitmap,0.9896,1,5.9904,0.9238,json,pdf,bmp-test-010
+7201,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.6959,0.4004,unknown,bmp,bmp-test-010
+7202,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,6.7779,0.2969,unknown,wav,bmp-test-010
+7203,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,6.9571,0.4824,unknown,bmp,bmp-test-011
+7204,bmp,BMP bitmap,bmp,BMP bitmap,0.9992,1,6.9673,0.4922,unknown,bmp,bmp-test-011
+7205,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,6.9518,0.5918,unknown,gif,bmp-test-011
+7206,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.6743,0.6504,unknown,bmp,bmp-test-012
+7207,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.3841,0.0723,unknown,wav,bmp-test-012
+7208,bmp,BMP bitmap,bmp,BMP bitmap,0.5837,1,6.5384,0.3848,json,bmp,bmp-test-012
+7209,bmp,BMP bitmap,bmp,BMP bitmap,0.9986,1,7.0214,0.6133,unknown,gif,bmp-test-013
+7210,bmp,BMP bitmap,bmp,BMP bitmap,0.9987,1,6.6675,0.3613,unknown,bmp,bmp-test-013
+7211,bmp,BMP bitmap,gif,GIF image,0.9971,0,6.7724,0.4570,unknown,bmp,bmp-test-013
+7212,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,7.1522,0.3496,unknown,wav,bmp-test-014
+7213,bmp,BMP bitmap,bmp,BMP bitmap,0.9982,1,6.8269,0.6172,unknown,bmp,bmp-test-014
+7214,bmp,BMP bitmap,bmp,BMP bitmap,0.9911,1,6.9007,0.1406,unknown,wav,bmp-test-014
+7215,bmp,BMP bitmap,bmp,BMP bitmap,0.9134,1,6.6314,0.5840,unknown,bmp,bmp-test-015
+7216,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.5828,0.1992,unknown,wav,bmp-test-015
+7217,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,6.8474,0.7441,unknown,bmp,bmp-test-015
+7218,bmp,BMP bitmap,bmp,BMP bitmap,0.9987,1,7.2174,0.5566,unknown,gif,bmp-test-016
+7219,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.9870,0.3477,unknown,bmp,bmp-test-016
+7220,bmp,BMP bitmap,gif,GIF image,0.5413,0,6.8263,0.4102,unknown,bmp,bmp-test-016
+7221,bmp,BMP bitmap,bmp,BMP bitmap,0.9985,1,4.5333,0.0195,unknown,elf,bmp-test-017
+7222,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,5.0506,0.1484,unknown,wav,bmp-test-017
+7223,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,5.3850,0.0000,unknown,wav,bmp-test-017
+7224,bmp,BMP bitmap,bmp,BMP bitmap,0.9983,1,6.7158,0.4258,unknown,bmp,bmp-test-018
+7225,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.6009,0.4531,json,bmp,bmp-test-018
+7226,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,6.8199,0.8438,unknown,pdf,bmp-test-018
+7227,bmp,BMP bitmap,gif,GIF image,0.8986,0,7.3570,0.3770,unknown,gif,bmp-test-019
+7228,bmp,BMP bitmap,bmp,BMP bitmap,0.9856,1,7.4454,0.5293,unknown,gif,bmp-test-019
+7229,bmp,BMP bitmap,bmp,BMP bitmap,0.7770,1,7.4353,0.4824,unknown,gif,bmp-test-019
+7230,bmp,BMP bitmap,bmp,BMP bitmap,0.9849,1,7.2678,0.4043,unknown,gif,bmp-test-020
+7231,bmp,BMP bitmap,bmp,BMP bitmap,0.9986,1,6.7259,0.6152,unknown,gif,bmp-test-020
+7232,bmp,BMP bitmap,bmp,BMP bitmap,0.9959,1,6.9425,0.3457,unknown,wav,bmp-test-020
+7233,bmp,BMP bitmap,bmp,BMP bitmap,0.9975,1,6.7926,0.2656,unknown,gif,bmp-test-021
+7234,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,6.9600,0.4551,unknown,gif,bmp-test-021
+7235,bmp,BMP bitmap,bmp,BMP bitmap,0.9987,1,6.7603,0.2246,unknown,wav,bmp-test-021
+7236,bmp,BMP bitmap,bmp,BMP bitmap,0.9992,1,6.4726,0.5527,unknown,bmp,bmp-test-022
+7237,bmp,BMP bitmap,bmp,BMP bitmap,0.9965,1,6.2802,0.6719,json,bmp,bmp-test-022
+7238,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.7535,0.4238,unknown,bmp,bmp-test-022
+7239,bmp,BMP bitmap,bmp,BMP bitmap,0.9992,1,6.4166,0.3613,unknown,bmp,bmp-test-023
+7240,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,6.5869,0.2246,unknown,wav,bmp-test-023
+7241,bmp,BMP bitmap,bmp,BMP bitmap,0.9992,1,6.5458,0.1719,unknown,wav,bmp-test-023
+7242,bmp,BMP bitmap,bmp,BMP bitmap,0.9659,1,6.3799,0.6348,unknown,bmp,bmp-test-024
+7243,bmp,BMP bitmap,bmp,BMP bitmap,0.5108,1,7.3756,0.3906,unknown,png,bmp-test-024
+7244,bmp,BMP bitmap,elf,Linux program (ELF),0.5011,0,5.6911,0.0430,unknown,wav,bmp-test-024
+7245,bmp,BMP bitmap,bmp,BMP bitmap,0.9980,1,6.5589,0.2207,unknown,wav,bmp-test-025
+7246,bmp,BMP bitmap,bmp,BMP bitmap,0.9985,1,6.9627,0.4785,unknown,bmp,bmp-test-025
+7247,bmp,BMP bitmap,bmp,BMP bitmap,0.9983,1,6.7076,0.4531,unknown,bmp,bmp-test-025
+7248,bmp,BMP bitmap,bmp,BMP bitmap,0.9994,1,6.3369,0.0410,unknown,wav,bmp-test-026
+7249,bmp,BMP bitmap,bmp,BMP bitmap,0.9986,1,6.5916,0.3887,unknown,bmp,bmp-test-026
+7250,bmp,BMP bitmap,bmp,BMP bitmap,0.9949,1,6.4249,0.2773,unknown,wav,bmp-test-026
+7251,bmp,BMP bitmap,bmp,BMP bitmap,0.9980,1,6.7890,0.3809,unknown,bmp,bmp-test-027
+7252,bmp,BMP bitmap,bmp,BMP bitmap,0.9986,1,6.4597,0.2109,unknown,wav,bmp-test-027
+7253,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.3366,0.1641,unknown,wav,bmp-test-027
+7254,bmp,BMP bitmap,bmp,BMP bitmap,0.9992,1,6.6370,0.1836,unknown,wav,bmp-test-028
+7255,bmp,BMP bitmap,bmp,BMP bitmap,0.9978,1,6.5087,0.5703,unknown,bmp,bmp-test-028
+7256,bmp,BMP bitmap,bmp,BMP bitmap,0.9977,1,6.6278,0.4844,unknown,bmp,bmp-test-028
+7257,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.7183,0.5762,unknown,bmp,bmp-test-029
+7258,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.6233,0.4688,unknown,bmp,bmp-test-029
+7259,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.6423,0.2969,unknown,wav,bmp-test-029
+7260,bmp,BMP bitmap,gif,GIF image,0.8710,0,7.3804,0.3574,unknown,png,bmp-test-030
+7261,bmp,BMP bitmap,bmp,BMP bitmap,0.9641,1,7.2245,0.4043,unknown,zip,bmp-test-030
+7262,bmp,BMP bitmap,bmp,BMP bitmap,0.9986,1,7.0945,0.7031,unknown,pdf,bmp-test-030
+7263,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,6.3628,0.7227,unknown,pdf,bmp-test-031
+7264,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,7.1502,0.3301,unknown,png,bmp-test-031
+7265,bmp,BMP bitmap,bmp,BMP bitmap,0.9974,1,6.7808,0.3867,unknown,bmp,bmp-test-031
+7266,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.5639,0.8457,unknown,pdf,bmp-test-032
+7267,bmp,BMP bitmap,bmp,BMP bitmap,0.9981,1,6.1677,0.7715,unknown,bmp,bmp-test-032
+7268,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.8263,0.2344,unknown,wav,bmp-test-032
+7269,bmp,BMP bitmap,bmp,BMP bitmap,0.9987,1,7.0793,0.7109,unknown,pdf,bmp-test-033
+7270,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,7.0578,0.7227,unknown,pdf,bmp-test-033
+7271,bmp,BMP bitmap,bmp,BMP bitmap,0.9974,1,7.3743,0.5625,unknown,gif,bmp-test-033
+7272,bmp,BMP bitmap,bmp,BMP bitmap,0.9987,1,7.1784,0.4258,unknown,bmp,bmp-test-034
+7273,bmp,BMP bitmap,bmp,BMP bitmap,0.6101,1,6.0166,0.2754,unknown,wav,bmp-test-034
+7274,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,6.6574,0.4180,unknown,bmp,bmp-test-034
+7275,bmp,BMP bitmap,bmp,BMP bitmap,0.9724,1,7.2756,0.4531,unknown,zip,bmp-test-035
+7276,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,7.0240,0.2656,unknown,wav,bmp-test-035
+7277,bmp,BMP bitmap,bmp,BMP bitmap,0.9983,1,6.6824,0.6289,unknown,bmp,bmp-test-035
+7278,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,5.7454,0.2949,unknown,wav,bmp-test-036
+7279,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,6.1687,0.5977,unknown,bmp,bmp-test-036
+7280,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.2162,0.5898,unknown,bmp,bmp-test-036
+7281,bmp,BMP bitmap,wav,WAV audio,0.9991,0,6.4432,0.5039,unknown,bmp,bmp-test-037
+7282,bmp,BMP bitmap,bmp,BMP bitmap,0.9527,1,6.4267,0.5469,unknown,bmp,bmp-test-037
+7283,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,6.7580,0.5996,unknown,gif,bmp-test-037
+7284,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,6.0056,0.1133,unknown,wav,bmp-test-038
+7285,bmp,BMP bitmap,bmp,BMP bitmap,0.9985,1,6.2484,0.4551,unknown,bmp,bmp-test-038
+7286,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,6.2987,0.4531,unknown,bmp,bmp-test-038
+7287,bmp,BMP bitmap,bmp,BMP bitmap,0.9987,1,6.9857,0.2305,unknown,wav,bmp-test-039
+7288,bmp,BMP bitmap,bmp,BMP bitmap,0.9982,1,7.0038,0.1953,unknown,wav,bmp-test-039
+7289,bmp,BMP bitmap,bmp,BMP bitmap,0.9991,1,7.2001,0.2734,unknown,wav,bmp-test-039
+7290,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,6.6512,0.1836,unknown,wav,bmp-test-040
+7291,bmp,BMP bitmap,bmp,BMP bitmap,0.9970,1,6.7662,0.4668,unknown,bmp,bmp-test-040
+7292,bmp,BMP bitmap,bmp,BMP bitmap,0.9992,1,6.7366,0.5488,unknown,bmp,bmp-test-040
+7293,bmp,BMP bitmap,bmp,BMP bitmap,0.9942,1,7.4032,0.4336,unknown,gif,bmp-test-041
+7294,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,7.2258,0.3906,unknown,png,bmp-test-041
+7295,bmp,BMP bitmap,bmp,BMP bitmap,0.9657,1,7.4108,0.4082,unknown,gif,bmp-test-041
+7296,bmp,BMP bitmap,bmp,BMP bitmap,0.9985,1,5.7619,0.9238,unknown,html,bmp-test-042
+7297,bmp,BMP bitmap,bmp,BMP bitmap,0.9990,1,7.1135,0.5312,unknown,gif,bmp-test-042
+7298,bmp,BMP bitmap,bmp,BMP bitmap,0.9992,1,7.0549,0.4492,unknown,bmp,bmp-test-042
+7299,bmp,BMP bitmap,bmp,BMP bitmap,0.9987,1,7.2713,0.5137,unknown,gif,bmp-test-043
+7300,bmp,BMP bitmap,bmp,BMP bitmap,0.9983,1,7.0529,0.7461,unknown,pdf,bmp-test-043
+7301,bmp,BMP bitmap,bmp,BMP bitmap,0.9972,1,7.3362,0.3184,unknown,png,bmp-test-043
+7302,bmp,BMP bitmap,bmp,BMP bitmap,0.9986,1,6.0306,0.1094,unknown,wav,bmp-test-044
+7303,bmp,BMP bitmap,bmp,BMP bitmap,0.9957,1,6.6983,0.5332,unknown,bmp,bmp-test-044
+7304,bmp,BMP bitmap,bmp,BMP bitmap,0.9817,1,6.4843,0.5312,unknown,bmp,bmp-test-044
+7305,bmp,BMP bitmap,bmp,BMP bitmap,0.9533,1,5.0302,0.6816,unknown,html,bmp-test-045
+7306,bmp,BMP bitmap,bmp,BMP bitmap,0.9935,1,5.2291,0.4609,unknown,bmp,bmp-test-045
+7307,bmp,BMP bitmap,bmp,BMP bitmap,0.9984,1,5.6792,0.7188,unknown,html,bmp-test-045
+7308,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,5.6315,0.2598,unknown,wav,bmp-test-046
+7309,bmp,BMP bitmap,bmp,BMP bitmap,0.9772,1,6.1899,0.3418,unknown,wav,bmp-test-046
+7310,bmp,BMP bitmap,bmp,BMP bitmap,0.9989,1,6.7223,0.5195,unknown,bmp,bmp-test-046
+7311,bmp,BMP bitmap,bmp,BMP bitmap,0.6128,1,7.2683,0.4961,unknown,gif,bmp-test-047
+7312,bmp,BMP bitmap,bmp,BMP bitmap,0.9839,1,7.2100,0.4473,unknown,gif,bmp-test-047
+7313,bmp,BMP bitmap,bmp,BMP bitmap,0.9988,1,6.9490,0.5723,unknown,gif,bmp-test-047
+7314,bmp,BMP bitmap,bmp,BMP bitmap,0.9901,1,7.0652,0.3457,unknown,bmp,bmp-test-048
+7315,bmp,BMP bitmap,gif,GIF image,0.9572,0,7.4626,0.3574,unknown,png,bmp-test-048
+7316,bmp,BMP bitmap,bmp,BMP bitmap,0.9962,1,6.9926,0.0957,unknown,wav,bmp-test-048
+7317,bmp,BMP bitmap,bmp,BMP bitmap,0.9328,1,5.9670,0.2930,unknown,bmp,bmp-test-049
+7318,bmp,BMP bitmap,elf,Linux program (ELF),0.9972,0,3.0684,0.6777,unknown,txt,bmp-test-049
+7319,bmp,BMP bitmap,elf,Linux program (ELF),0.5010,0,5.6802,0.5391,unknown,bmp,bmp-test-049
+7320,pdf,PDF document,pdf,PDF document,0.9989,1,6.2688,1.0000,unknown,pdf,pdf-test-000
+7321,pdf,PDF document,pdf,PDF document,0.9989,1,6.3005,1.0000,unknown,pdf,pdf-test-000
+7322,pdf,PDF document,pdf,PDF document,0.9989,1,4.6999,1.0000,unknown,xml,pdf-test-000
+7323,pdf,PDF document,pdf,PDF document,0.9989,1,6.2555,1.0000,unknown,pdf,pdf-test-001
+7324,pdf,PDF document,pdf,PDF document,0.9989,1,6.2592,1.0000,unknown,pdf,pdf-test-001
+7325,pdf,PDF document,pdf,PDF document,0.9989,1,6.2572,1.0000,unknown,pdf,pdf-test-001
+7326,pdf,PDF document,pdf,PDF document,0.9989,1,6.2572,1.0000,unknown,pdf,pdf-test-002
+7327,pdf,PDF document,pdf,PDF document,0.9989,1,6.2720,1.0000,unknown,pdf,pdf-test-002
+7328,pdf,PDF document,pdf,PDF document,0.9989,1,6.2919,1.0000,unknown,pdf,pdf-test-002
+7329,pdf,PDF document,pdf,PDF document,0.9989,1,6.2832,1.0000,unknown,pdf,pdf-test-003
+7330,pdf,PDF document,pdf,PDF document,0.9989,1,6.3121,1.0000,unknown,pdf,pdf-test-003
+7331,pdf,PDF document,pdf,PDF document,0.9989,1,6.3021,1.0000,unknown,pdf,pdf-test-003
+7332,pdf,PDF document,pdf,PDF document,0.9989,1,6.2558,1.0000,unknown,pdf,pdf-test-004
+7333,pdf,PDF document,pdf,PDF document,0.9989,1,6.3212,1.0000,unknown,pdf,pdf-test-004
+7334,pdf,PDF document,pdf,PDF document,0.9989,1,6.2969,1.0000,unknown,pdf,pdf-test-004
+7335,pdf,PDF document,txt,Plain text,0.3307,0,4.9005,1.0000,unknown,csv,pdf-test-005
+7336,pdf,PDF document,pdf,PDF document,0.9989,1,4.8253,1.0000,unknown,xml,pdf-test-005
+7337,pdf,PDF document,pdf,PDF document,0.9989,1,4.6498,1.0000,unknown,xml,pdf-test-005
+7338,pdf,PDF document,pdf,PDF document,0.9989,1,6.2933,1.0000,unknown,pdf,pdf-test-006
+7339,pdf,PDF document,pdf,PDF document,0.9989,1,6.2980,1.0000,unknown,pdf,pdf-test-006
+7340,pdf,PDF document,pdf,PDF document,0.9989,1,6.2441,1.0000,unknown,pdf,pdf-test-006
+7341,pdf,PDF document,pdf,PDF document,0.9989,1,6.2715,1.0000,unknown,pdf,pdf-test-007
+7342,pdf,PDF document,pdf,PDF document,0.9989,1,6.2819,1.0000,unknown,pdf,pdf-test-007
+7343,pdf,PDF document,pdf,PDF document,0.9989,1,6.2742,1.0000,unknown,pdf,pdf-test-007
+7344,pdf,PDF document,pdf,PDF document,0.9989,1,6.2472,1.0000,unknown,pdf,pdf-test-008
+7345,pdf,PDF document,pdf,PDF document,0.9989,1,6.3036,1.0000,unknown,pdf,pdf-test-008
+7346,pdf,PDF document,pdf,PDF document,0.9989,1,6.2587,1.0000,unknown,pdf,pdf-test-008
+7347,pdf,PDF document,pdf,PDF document,0.9989,1,6.2741,1.0000,unknown,pdf,pdf-test-009
+7348,pdf,PDF document,pdf,PDF document,0.9989,1,6.2808,1.0000,unknown,pdf,pdf-test-009
+7349,pdf,PDF document,pdf,PDF document,0.9989,1,6.2677,1.0000,unknown,pdf,pdf-test-009
+7350,pdf,PDF document,pdf,PDF document,0.9989,1,6.2964,1.0000,unknown,pdf,pdf-test-010
+7351,pdf,PDF document,pdf,PDF document,0.9989,1,6.3115,1.0000,unknown,pdf,pdf-test-010
+7352,pdf,PDF document,pdf,PDF document,0.9989,1,6.2922,1.0000,unknown,pdf,pdf-test-010
+7353,pdf,PDF document,pdf,PDF document,0.9989,1,6.2740,1.0000,unknown,pdf,pdf-test-011
+7354,pdf,PDF document,pdf,PDF document,0.9989,1,6.3212,1.0000,unknown,pdf,pdf-test-011
+7355,pdf,PDF document,pdf,PDF document,0.9989,1,6.2844,1.0000,unknown,pdf,pdf-test-011
+7356,pdf,PDF document,pdf,PDF document,0.9989,1,6.3383,1.0000,unknown,pdf,pdf-test-012
+7357,pdf,PDF document,pdf,PDF document,0.9989,1,6.3000,1.0000,unknown,pdf,pdf-test-012
+7358,pdf,PDF document,gz,Gzip file,0.3782,0,6.1148,1.0000,unknown,pdf,pdf-test-012
+7359,pdf,PDF document,pdf,PDF document,0.9989,1,6.3205,1.0000,unknown,pdf,pdf-test-013
+7360,pdf,PDF document,pdf,PDF document,0.9989,1,6.2582,1.0000,unknown,pdf,pdf-test-013
+7361,pdf,PDF document,pdf,PDF document,0.9989,1,6.2839,1.0000,unknown,pdf,pdf-test-013
+7362,pdf,PDF document,pdf,PDF document,0.9989,1,6.2673,1.0000,unknown,pdf,pdf-test-014
+7363,pdf,PDF document,pdf,PDF document,0.9989,1,6.2769,1.0000,unknown,pdf,pdf-test-014
+7364,pdf,PDF document,pdf,PDF document,0.9989,1,6.2510,1.0000,unknown,pdf,pdf-test-014
+7365,pdf,PDF document,pdf,PDF document,0.9989,1,6.2927,1.0000,unknown,pdf,pdf-test-015
+7366,pdf,PDF document,pdf,PDF document,0.9989,1,6.2688,1.0000,unknown,pdf,pdf-test-015
+7367,pdf,PDF document,pdf,PDF document,0.9989,1,6.2842,1.0000,unknown,pdf,pdf-test-015
+7368,pdf,PDF document,pdf,PDF document,0.9989,1,6.2904,1.0000,unknown,pdf,pdf-test-016
+7369,pdf,PDF document,pdf,PDF document,0.9989,1,6.2984,1.0000,unknown,pdf,pdf-test-016
+7370,pdf,PDF document,pdf,PDF document,0.9989,1,6.2626,1.0000,unknown,pdf,pdf-test-016
+7371,pdf,PDF document,pdf,PDF document,0.9989,1,6.2711,1.0000,unknown,pdf,pdf-test-017
+7372,pdf,PDF document,pdf,PDF document,0.9989,1,6.2493,1.0000,unknown,pdf,pdf-test-017
+7373,pdf,PDF document,pdf,PDF document,0.9989,1,6.3043,1.0000,unknown,pdf,pdf-test-017
+7374,pdf,PDF document,pdf,PDF document,0.9989,1,6.2617,1.0000,unknown,pdf,pdf-test-018
+7375,pdf,PDF document,pdf,PDF document,0.9989,1,6.3114,1.0000,unknown,pdf,pdf-test-018
+7376,pdf,PDF document,pdf,PDF document,0.9989,1,6.2919,1.0000,unknown,pdf,pdf-test-018
+7377,pdf,PDF document,pdf,PDF document,0.9989,1,6.2877,1.0000,json,pdf,pdf-test-019
+7378,pdf,PDF document,pdf,PDF document,0.9989,1,6.3009,1.0000,unknown,pdf,pdf-test-019
+7379,pdf,PDF document,pdf,PDF document,0.9989,1,6.2820,1.0000,unknown,pdf,pdf-test-019
+7380,pdf,PDF document,pdf,PDF document,0.9989,1,6.2603,1.0000,unknown,pdf,pdf-test-020
+7381,pdf,PDF document,pdf,PDF document,0.9989,1,6.2980,1.0000,unknown,pdf,pdf-test-020
+7382,pdf,PDF document,pdf,PDF document,0.9989,1,6.2816,1.0000,unknown,pdf,pdf-test-020
+7383,pdf,PDF document,pdf,PDF document,0.9989,1,6.3487,1.0000,unknown,pdf,pdf-test-021
+7384,pdf,PDF document,pdf,PDF document,0.9989,1,6.2717,1.0000,unknown,pdf,pdf-test-021
+7385,pdf,PDF document,pdf,PDF document,0.9989,1,6.2618,1.0000,unknown,pdf,pdf-test-021
+7386,pdf,PDF document,pdf,PDF document,0.9989,1,6.2523,1.0000,unknown,pdf,pdf-test-022
+7387,pdf,PDF document,pdf,PDF document,0.9988,1,6.2635,1.0000,json,pdf,pdf-test-022
+7388,pdf,PDF document,pdf,PDF document,0.9989,1,6.2985,1.0000,unknown,pdf,pdf-test-022
+7389,pdf,PDF document,pdf,PDF document,0.9989,1,6.3050,1.0000,unknown,pdf,pdf-test-023
+7390,pdf,PDF document,pdf,PDF document,0.9989,1,6.3016,1.0000,unknown,pdf,pdf-test-023
+7391,pdf,PDF document,pdf,PDF document,0.9989,1,6.2693,1.0000,unknown,pdf,pdf-test-023
+7392,pdf,PDF document,pdf,PDF document,0.9989,1,6.3159,1.0000,unknown,pdf,pdf-test-024
+7393,pdf,PDF document,pdf,PDF document,0.9989,1,6.2934,1.0000,unknown,pdf,pdf-test-024
+7394,pdf,PDF document,pdf,PDF document,0.9989,1,6.3057,1.0000,unknown,pdf,pdf-test-024
+7395,pdf,PDF document,pdf,PDF document,0.9989,1,6.2961,1.0000,unknown,pdf,pdf-test-025
+7396,pdf,PDF document,pdf,PDF document,0.9989,1,6.2903,1.0000,unknown,pdf,pdf-test-025
+7397,pdf,PDF document,pdf,PDF document,0.9989,1,6.2822,1.0000,unknown,pdf,pdf-test-025
+7398,pdf,PDF document,pdf,PDF document,0.9989,1,6.3133,1.0000,unknown,pdf,pdf-test-026
+7399,pdf,PDF document,pdf,PDF document,0.9989,1,6.2994,1.0000,unknown,pdf,pdf-test-026
+7400,pdf,PDF document,pdf,PDF document,0.9989,1,6.3022,1.0000,unknown,pdf,pdf-test-026
+7401,pdf,PDF document,pdf,PDF document,0.9989,1,6.2942,1.0000,unknown,pdf,pdf-test-027
+7402,pdf,PDF document,pdf,PDF document,0.9989,1,6.3127,1.0000,unknown,pdf,pdf-test-027
+7403,pdf,PDF document,pdf,PDF document,0.9989,1,6.2928,1.0000,unknown,pdf,pdf-test-027
+7404,pdf,PDF document,pdf,PDF document,0.9989,1,6.2755,1.0000,unknown,pdf,pdf-test-028
+7405,pdf,PDF document,pdf,PDF document,0.9989,1,6.3020,1.0000,unknown,pdf,pdf-test-028
+7406,pdf,PDF document,pdf,PDF document,0.9989,1,6.2717,1.0000,unknown,pdf,pdf-test-028
+7407,pdf,PDF document,pdf,PDF document,0.9989,1,6.2825,1.0000,unknown,pdf,pdf-test-029
+7408,pdf,PDF document,pdf,PDF document,0.9989,1,6.3030,1.0000,unknown,pdf,pdf-test-029
+7409,pdf,PDF document,pdf,PDF document,0.9989,1,6.2744,1.0000,unknown,pdf,pdf-test-029
+7410,pdf,PDF document,pdf,PDF document,0.9989,1,6.2769,1.0000,unknown,pdf,pdf-test-030
+7411,pdf,PDF document,pdf,PDF document,0.9989,1,6.2976,1.0000,unknown,pdf,pdf-test-030
+7412,pdf,PDF document,pdf,PDF document,0.9989,1,4.8226,1.0000,unknown,xml,pdf-test-030
+7413,pdf,PDF document,pdf,PDF document,0.9989,1,6.2822,1.0000,unknown,pdf,pdf-test-031
+7414,pdf,PDF document,pdf,PDF document,0.9989,1,6.2879,1.0000,unknown,pdf,pdf-test-031
+7415,pdf,PDF document,pdf,PDF document,0.9989,1,6.3010,1.0000,unknown,pdf,pdf-test-031
+7416,pdf,PDF document,pdf,PDF document,0.9989,1,6.2806,1.0000,unknown,pdf,pdf-test-032
+7417,pdf,PDF document,pdf,PDF document,0.9989,1,6.2555,1.0000,unknown,pdf,pdf-test-032
+7418,pdf,PDF document,pdf,PDF document,0.9989,1,6.3047,1.0000,unknown,pdf,pdf-test-032
+7419,pdf,PDF document,pdf,PDF document,0.9989,1,6.2738,1.0000,unknown,pdf,pdf-test-033
+7420,pdf,PDF document,pdf,PDF document,0.9989,1,6.2611,1.0000,unknown,pdf,pdf-test-033
+7421,pdf,PDF document,pdf,PDF document,0.9989,1,6.2551,1.0000,unknown,pdf,pdf-test-033
+7422,pdf,PDF document,pdf,PDF document,0.9989,1,6.2960,1.0000,unknown,pdf,pdf-test-034
+7423,pdf,PDF document,pdf,PDF document,0.9989,1,6.2635,1.0000,unknown,pdf,pdf-test-034
+7424,pdf,PDF document,pdf,PDF document,0.9989,1,6.2992,1.0000,unknown,pdf,pdf-test-034
+7425,pdf,PDF document,pdf,PDF document,0.9989,1,6.3115,1.0000,unknown,pdf,pdf-test-035
+7426,pdf,PDF document,pdf,PDF document,0.9989,1,6.2916,1.0000,unknown,pdf,pdf-test-035
+7427,pdf,PDF document,pdf,PDF document,0.9989,1,6.2434,1.0000,unknown,pdf,pdf-test-035
+7428,pdf,PDF document,pdf,PDF document,0.9989,1,6.2805,1.0000,unknown,pdf,pdf-test-036
+7429,pdf,PDF document,pdf,PDF document,0.9989,1,6.2810,1.0000,unknown,pdf,pdf-test-036
+7430,pdf,PDF document,pdf,PDF document,0.9989,1,6.3023,1.0000,unknown,pdf,pdf-test-036
+7431,pdf,PDF document,pdf,PDF document,0.9989,1,6.2946,1.0000,unknown,pdf,pdf-test-037
+7432,pdf,PDF document,pdf,PDF document,0.9989,1,6.3040,1.0000,unknown,pdf,pdf-test-037
+7433,pdf,PDF document,pdf,PDF document,0.9989,1,6.3211,1.0000,unknown,pdf,pdf-test-037
+7434,pdf,PDF document,pdf,PDF document,0.9989,1,6.2539,1.0000,unknown,pdf,pdf-test-038
+7435,pdf,PDF document,pdf,PDF document,0.9989,1,6.3045,1.0000,unknown,pdf,pdf-test-038
+7436,pdf,PDF document,pdf,PDF document,0.9989,1,6.2807,1.0000,unknown,pdf,pdf-test-038
+7437,pdf,PDF document,pdf,PDF document,0.9989,1,6.2743,1.0000,unknown,pdf,pdf-test-039
+7438,pdf,PDF document,pdf,PDF document,0.9989,1,6.2620,1.0000,unknown,pdf,pdf-test-039
+7439,pdf,PDF document,pdf,PDF document,0.9989,1,6.2943,1.0000,unknown,pdf,pdf-test-039
+7440,pdf,PDF document,pdf,PDF document,0.9989,1,6.2553,1.0000,unknown,pdf,pdf-test-040
+7441,pdf,PDF document,pdf,PDF document,0.9988,1,6.2853,1.0000,unknown,pdf,pdf-test-040
+7442,pdf,PDF document,pdf,PDF document,0.9989,1,6.2576,1.0000,unknown,pdf,pdf-test-040
+7443,pdf,PDF document,pdf,PDF document,0.9989,1,6.2435,1.0000,unknown,pdf,pdf-test-041
+7444,pdf,PDF document,pdf,PDF document,0.9989,1,6.2911,1.0000,unknown,pdf,pdf-test-041
+7445,pdf,PDF document,pdf,PDF document,0.9989,1,6.2571,1.0000,unknown,pdf,pdf-test-041
+7446,pdf,PDF document,pdf,PDF document,0.9989,1,6.2858,1.0000,unknown,pdf,pdf-test-042
+7447,pdf,PDF document,pdf,PDF document,0.9989,1,6.2974,1.0000,unknown,pdf,pdf-test-042
+7448,pdf,PDF document,pdf,PDF document,0.9989,1,6.2983,1.0000,unknown,pdf,pdf-test-042
+7449,pdf,PDF document,pdf,PDF document,0.9989,1,6.2978,1.0000,unknown,pdf,pdf-test-043
+7450,pdf,PDF document,pdf,PDF document,0.9989,1,6.2974,1.0000,unknown,pdf,pdf-test-043
+7451,pdf,PDF document,pdf,PDF document,0.9989,1,6.3066,1.0000,unknown,pdf,pdf-test-043
+7452,pdf,PDF document,pdf,PDF document,0.9989,1,6.3151,1.0000,unknown,pdf,pdf-test-044
+7453,pdf,PDF document,pdf,PDF document,0.9989,1,6.2792,1.0000,unknown,pdf,pdf-test-044
+7454,pdf,PDF document,pdf,PDF document,0.9989,1,6.2962,1.0000,unknown,pdf,pdf-test-044
+7455,pdf,PDF document,pdf,PDF document,0.9989,1,6.2708,1.0000,unknown,pdf,pdf-test-045
+7456,pdf,PDF document,pdf,PDF document,0.9989,1,6.2812,1.0000,unknown,pdf,pdf-test-045
+7457,pdf,PDF document,pdf,PDF document,0.9989,1,6.2929,1.0000,json,pdf,pdf-test-045
+7458,pdf,PDF document,pdf,PDF document,0.9989,1,6.2613,1.0000,unknown,pdf,pdf-test-046
+7459,pdf,PDF document,pdf,PDF document,0.9989,1,6.3227,1.0000,unknown,pdf,pdf-test-046
+7460,pdf,PDF document,pdf,PDF document,0.9988,1,6.2658,1.0000,unknown,pdf,pdf-test-046
+7461,pdf,PDF document,pdf,PDF document,0.9989,1,6.2983,1.0000,unknown,pdf,pdf-test-047
+7462,pdf,PDF document,pdf,PDF document,0.9989,1,6.2912,1.0000,unknown,pdf,pdf-test-047
+7463,pdf,PDF document,pdf,PDF document,0.9989,1,6.2960,1.0000,unknown,pdf,pdf-test-047
+7464,pdf,PDF document,pdf,PDF document,0.9989,1,6.2973,1.0000,unknown,pdf,pdf-test-048
+7465,pdf,PDF document,pdf,PDF document,0.9989,1,6.3106,1.0000,unknown,pdf,pdf-test-048
+7466,pdf,PDF document,gz,Gzip file,0.3835,0,6.3195,1.0000,unknown,pdf,pdf-test-048
+7467,pdf,PDF document,pdf,PDF document,0.9989,1,6.2882,1.0000,unknown,pdf,pdf-test-049
+7468,pdf,PDF document,pdf,PDF document,0.9989,1,6.2728,1.0000,unknown,pdf,pdf-test-049
+7469,pdf,PDF document,pdf,PDF document,0.9989,1,6.3041,1.0000,unknown,pdf,pdf-test-049
+7470,zip,ZIP archive,png,PNG image,0.8405,0,7.5443,0.3789,unknown,png,zip-test-000
+7471,zip,ZIP archive,gz,Gzip file,0.4503,0,7.5871,0.3535,unknown,png,zip-test-000
+7472,zip,ZIP archive,png,PNG image,0.5680,0,7.6104,0.3555,unknown,gz,zip-test-000
+7473,zip,ZIP archive,gz,Gzip file,0.5589,0,7.5684,0.4023,unknown,png,zip-test-001
+7474,zip,ZIP archive,gz,Gzip file,0.7631,0,7.6524,0.4316,unknown,gif,zip-test-001
+7475,zip,ZIP archive,png,PNG image,0.4406,0,7.6458,0.3848,unknown,gif,zip-test-001
+7476,zip,ZIP archive,png,PNG image,0.5155,0,7.5575,0.3691,unknown,png,zip-test-002
+7477,zip,ZIP archive,png,PNG image,0.6493,0,7.5674,0.3574,unknown,png,zip-test-002
+7478,zip,ZIP archive,zip,ZIP archive,0.4933,1,7.5637,0.4043,unknown,jpg,zip-test-002
+7479,zip,ZIP archive,zip,ZIP archive,0.8844,1,7.5773,0.3574,unknown,gif,zip-test-003
+7480,zip,ZIP archive,zip,ZIP archive,0.4506,1,7.6215,0.3555,unknown,png,zip-test-003
+7481,zip,ZIP archive,zip,ZIP archive,0.5536,1,7.6127,0.3984,unknown,png,zip-test-003
+7482,zip,ZIP archive,gif,GIF image,0.8082,0,7.4928,0.4180,unknown,png,zip-test-004
+7483,zip,ZIP archive,png,PNG image,0.5461,0,7.5705,0.4297,unknown,zip,zip-test-004
+7484,zip,ZIP archive,zip,ZIP archive,0.4517,1,7.5270,0.3516,unknown,gz,zip-test-004
+7485,zip,ZIP archive,gz,Gzip file,0.7755,0,7.5835,0.3691,unknown,png,zip-test-005
+7486,zip,ZIP archive,zip,ZIP archive,0.6969,1,7.5822,0.3633,unknown,png,zip-test-005
+7487,zip,ZIP archive,gz,Gzip file,0.4783,0,7.5775,0.3574,unknown,png,zip-test-005
+7488,zip,ZIP archive,png,PNG image,0.7580,0,7.5832,0.3672,unknown,png,zip-test-006
+7489,zip,ZIP archive,gz,Gzip file,0.6399,0,7.5637,0.3887,unknown,png,zip-test-006
+7490,zip,ZIP archive,gz,Gzip file,0.4105,0,7.6376,0.3965,unknown,gz,zip-test-006
+7491,zip,ZIP archive,zip,ZIP archive,0.5339,1,7.5449,0.4121,unknown,png,zip-test-007
+7492,zip,ZIP archive,png,PNG image,0.4196,0,7.5482,0.3594,unknown,jpg,zip-test-007
+7493,zip,ZIP archive,gz,Gzip file,0.7034,0,7.5733,0.3789,unknown,png,zip-test-007
+7494,zip,ZIP archive,gz,Gzip file,0.8927,0,7.6507,0.3672,unknown,gz,zip-test-008
+7495,zip,ZIP archive,gz,Gzip file,0.7188,0,7.5474,0.3477,unknown,png,zip-test-008
+7496,zip,ZIP archive,png,PNG image,0.8596,0,7.5659,0.3457,unknown,png,zip-test-008
+7497,zip,ZIP archive,zip,ZIP archive,0.4798,1,7.5319,0.3730,unknown,gif,zip-test-009
+7498,zip,ZIP archive,png,PNG image,0.8259,0,7.5569,0.3828,unknown,png,zip-test-009
+7499,zip,ZIP archive,gz,Gzip file,0.5008,0,7.5117,0.3613,unknown,jpg,zip-test-009
+7500,zip,ZIP archive,zip,ZIP archive,0.6074,1,7.5684,0.3359,unknown,png,zip-test-010
+7501,zip,ZIP archive,png,PNG image,0.5017,0,7.5548,0.4102,unknown,gz,zip-test-010
+7502,zip,ZIP archive,zip,ZIP archive,0.4617,1,7.5592,0.4316,unknown,zip,zip-test-010
+7503,zip,ZIP archive,gz,Gzip file,0.4025,0,7.5976,0.3945,unknown,zip,zip-test-011
+7504,zip,ZIP archive,gz,Gzip file,0.8734,0,7.5649,0.3984,unknown,png,zip-test-011
+7505,zip,ZIP archive,gz,Gzip file,0.7279,0,7.5044,0.4297,unknown,jpg,zip-test-011
+7506,zip,ZIP archive,gz,Gzip file,0.5293,0,7.5548,0.3496,unknown,png,zip-test-012
+7507,zip,ZIP archive,png,PNG image,0.7650,0,7.6012,0.3809,unknown,png,zip-test-012
+7508,zip,ZIP archive,zip,ZIP archive,0.4409,1,7.6259,0.3887,unknown,jpg,zip-test-012
+7509,zip,ZIP archive,zip,ZIP archive,0.6089,1,7.5523,0.4141,unknown,gif,zip-test-013
+7510,zip,ZIP archive,zip,ZIP archive,0.5180,1,7.5643,0.3926,unknown,jpg,zip-test-013
+7511,zip,ZIP archive,png,PNG image,0.8171,0,7.6223,0.3984,unknown,jpg,zip-test-013
+7512,zip,ZIP archive,gz,Gzip file,0.8798,0,7.4884,0.4082,unknown,jpg,zip-test-014
+7513,zip,ZIP archive,zip,ZIP archive,0.5604,1,7.5696,0.3672,unknown,png,zip-test-014
+7514,zip,ZIP archive,png,PNG image,0.6832,0,7.5847,0.4180,unknown,gz,zip-test-014
+7515,zip,ZIP archive,gif,GIF image,0.9945,0,7.3971,0.3496,unknown,gif,zip-test-015
+7516,zip,ZIP archive,zip,ZIP archive,0.5695,1,7.5620,0.3887,unknown,png,zip-test-015
+7517,zip,ZIP archive,png,PNG image,0.6858,0,7.6187,0.3848,unknown,png,zip-test-015
+7518,zip,ZIP archive,gz,Gzip file,0.5523,0,7.5917,0.3945,unknown,gz,zip-test-016
+7519,zip,ZIP archive,gz,Gzip file,0.6113,0,7.6188,0.3574,unknown,png,zip-test-016
+7520,zip,ZIP archive,png,PNG image,0.6112,0,7.5753,0.3809,unknown,png,zip-test-016
+7521,zip,ZIP archive,gz,Gzip file,0.5460,0,7.5776,0.4004,unknown,jpg,zip-test-017
+7522,zip,ZIP archive,zip,ZIP archive,0.4929,1,7.5261,0.3574,unknown,png,zip-test-017
+7523,zip,ZIP archive,png,PNG image,0.7442,0,7.5155,0.3828,unknown,jpg,zip-test-017
+7524,zip,ZIP archive,jpg,JPEG photo,0.8772,0,7.4755,0.3672,unknown,gif,zip-test-018
+7525,zip,ZIP archive,zip,ZIP archive,0.5566,1,7.5204,0.3789,unknown,gif,zip-test-018
+7526,zip,ZIP archive,gif,GIF image,0.7688,0,7.5187,0.3965,unknown,gz,zip-test-018
+7527,zip,ZIP archive,gz,Gzip file,0.5597,0,7.5476,0.3711,unknown,png,zip-test-019
+7528,zip,ZIP archive,zip,ZIP archive,0.6859,1,7.5408,0.3887,unknown,gz,zip-test-019
+7529,zip,ZIP archive,png,PNG image,0.6903,0,7.6151,0.3906,unknown,png,zip-test-019
+7530,zip,ZIP archive,gz,Gzip file,0.7840,0,7.5732,0.3633,unknown,png,zip-test-020
+7531,zip,ZIP archive,gz,Gzip file,0.4879,0,7.5936,0.3730,unknown,gif,zip-test-020
+7532,zip,ZIP archive,png,PNG image,0.7032,0,7.5936,0.3848,unknown,gz,zip-test-020
+7533,zip,ZIP archive,zip,ZIP archive,0.5172,1,7.5693,0.4141,unknown,jpg,zip-test-021
+7534,zip,ZIP archive,png,PNG image,0.5446,0,7.5642,0.3496,unknown,png,zip-test-021
+7535,zip,ZIP archive,zip,ZIP archive,0.5712,1,7.5861,0.3633,unknown,jpg,zip-test-021
+7536,zip,ZIP archive,gz,Gzip file,0.4927,0,7.5600,0.3301,unknown,png,zip-test-022
+7537,zip,ZIP archive,png,PNG image,0.4430,0,7.5896,0.3906,unknown,gz,zip-test-022
+7538,zip,ZIP archive,zip,ZIP archive,0.4503,1,7.5815,0.3770,unknown,gz,zip-test-022
+7539,zip,ZIP archive,gz,Gzip file,0.5366,0,7.5168,0.3750,unknown,png,zip-test-023
+7540,zip,ZIP archive,zip,ZIP archive,0.8166,1,7.4656,0.3555,unknown,png,zip-test-023
+7541,zip,ZIP archive,gz,Gzip file,0.4525,0,7.5504,0.3848,unknown,png,zip-test-023
+7542,zip,ZIP archive,gz,Gzip file,0.5672,0,7.5105,0.3965,unknown,zip,zip-test-024
+7543,zip,ZIP archive,gz,Gzip file,0.8942,0,7.5423,0.4043,unknown,gz,zip-test-024
+7544,zip,ZIP archive,png,PNG image,0.4319,0,7.6197,0.4062,unknown,png,zip-test-024
+7545,zip,ZIP archive,zip,ZIP archive,0.7009,1,7.5848,0.3789,unknown,gz,zip-test-025
+7546,zip,ZIP archive,gz,Gzip file,0.4923,0,7.5567,0.3945,unknown,gz,zip-test-025
+7547,zip,ZIP archive,png,PNG image,0.9042,0,7.5946,0.4199,unknown,zip,zip-test-025
+7548,zip,ZIP archive,gz,Gzip file,0.4252,0,7.5537,0.3691,unknown,png,zip-test-026
+7549,zip,ZIP archive,gz,Gzip file,0.6093,0,7.5469,0.3984,unknown,jpg,zip-test-026
+7550,zip,ZIP archive,zip,ZIP archive,0.6366,1,7.5862,0.3809,unknown,gz,zip-test-026
+7551,zip,ZIP archive,zip,ZIP archive,0.7075,1,7.4961,0.3281,unknown,png,zip-test-027
+7552,zip,ZIP archive,zip,ZIP archive,0.4345,1,7.5307,0.3496,unknown,png,zip-test-027
+7553,zip,ZIP archive,png,PNG image,0.7236,0,7.6586,0.3926,unknown,gz,zip-test-027
+7554,zip,ZIP archive,gz,Gzip file,0.7258,0,7.5895,0.4023,unknown,jpg,zip-test-028
+7555,zip,ZIP archive,gz,Gzip file,0.6078,0,7.5787,0.4043,unknown,gz,zip-test-028
+7556,zip,ZIP archive,zip,ZIP archive,0.5032,1,7.5744,0.3770,unknown,gz,zip-test-028
+7557,zip,ZIP archive,zip,ZIP archive,0.6843,1,7.5626,0.3770,unknown,png,zip-test-029
+7558,zip,ZIP archive,gz,Gzip file,0.6968,0,7.5963,0.3496,unknown,png,zip-test-029
+7559,zip,ZIP archive,gz,Gzip file,0.5977,0,7.5467,0.3613,unknown,png,zip-test-029
+7560,zip,ZIP archive,png,PNG image,0.5019,0,7.5889,0.3965,unknown,jpg,zip-test-030
+7561,zip,ZIP archive,gz,Gzip file,0.8821,0,7.4967,0.3926,unknown,png,zip-test-030
+7562,zip,ZIP archive,gz,Gzip file,0.8718,0,7.5367,0.3555,unknown,png,zip-test-030
+7563,zip,ZIP archive,gz,Gzip file,0.6499,0,7.5863,0.3711,unknown,gz,zip-test-031
+7564,zip,ZIP archive,gz,Gzip file,0.4095,0,7.5491,0.3770,unknown,png,zip-test-031
+7565,zip,ZIP archive,png,PNG image,0.4506,0,7.5500,0.3926,unknown,png,zip-test-031
+7566,zip,ZIP archive,zip,ZIP archive,0.4044,1,7.5724,0.3809,unknown,gz,zip-test-032
+7567,zip,ZIP archive,zip,ZIP archive,0.9113,1,7.5525,0.3926,unknown,zip,zip-test-032
+7568,zip,ZIP archive,png,PNG image,0.7770,0,7.5945,0.3965,json,png,zip-test-032
+7569,zip,ZIP archive,zip,ZIP archive,0.5181,1,7.5471,0.3770,unknown,gif,zip-test-033
+7570,zip,ZIP archive,gz,Gzip file,0.4525,0,7.5976,0.3477,unknown,png,zip-test-033
+7571,zip,ZIP archive,png,PNG image,0.4267,0,7.5764,0.3516,unknown,png,zip-test-033
+7572,zip,ZIP archive,zip,ZIP archive,0.5161,1,7.6198,0.3770,unknown,png,zip-test-034
+7573,zip,ZIP archive,gz,Gzip file,0.5002,0,7.5568,0.3809,unknown,png,zip-test-034
+7574,zip,ZIP archive,gz,Gzip file,0.5954,0,7.5676,0.4219,unknown,zip,zip-test-034
+7575,zip,ZIP archive,gz,Gzip file,0.6412,0,7.6027,0.3809,unknown,png,zip-test-035
+7576,zip,ZIP archive,png,PNG image,0.6738,0,7.5609,0.3516,unknown,png,zip-test-035
+7577,zip,ZIP archive,gz,Gzip file,0.6613,0,7.5853,0.3750,unknown,png,zip-test-035
+7578,zip,ZIP archive,gz,Gzip file,0.4491,0,7.5572,0.3652,unknown,png,zip-test-036
+7579,zip,ZIP archive,gif,GIF image,0.8945,0,7.4511,0.3652,unknown,gif,zip-test-036
+7580,zip,ZIP archive,png,PNG image,0.8801,0,7.6303,0.3555,unknown,png,zip-test-036
+7581,zip,ZIP archive,gz,Gzip file,0.5714,0,7.5710,0.4023,unknown,gz,zip-test-037
+7582,zip,ZIP archive,zip,ZIP archive,0.4801,1,7.6046,0.3613,unknown,png,zip-test-037
+7583,zip,ZIP archive,gz,Gzip file,0.7105,0,7.6160,0.4062,unknown,zip,zip-test-037
+7584,zip,ZIP archive,gz,Gzip file,0.9032,0,7.5310,0.3965,unknown,png,zip-test-038
+7585,zip,ZIP archive,gz,Gzip file,0.8800,0,7.4986,0.3652,unknown,gz,zip-test-038
+7586,zip,ZIP archive,gz,Gzip file,0.6667,0,7.4831,0.3320,unknown,png,zip-test-038
+7587,zip,ZIP archive,zip,ZIP archive,0.5238,1,7.6055,0.4160,unknown,jpg,zip-test-039
+7588,zip,ZIP archive,png,PNG image,0.5821,0,7.6008,0.3574,unknown,png,zip-test-039
+7589,zip,ZIP archive,gz,Gzip file,0.4733,0,7.4494,0.2930,unknown,png,zip-test-039
+7590,zip,ZIP archive,png,PNG image,0.3913,0,7.5991,0.3730,unknown,jpg,zip-test-040
+7591,zip,ZIP archive,png,PNG image,0.5560,0,7.5708,0.3809,unknown,png,zip-test-040
+7592,zip,ZIP archive,gz,Gzip file,0.5365,0,7.5118,0.3691,unknown,gz,zip-test-040
+7593,zip,ZIP archive,zip,ZIP archive,0.5010,1,7.5506,0.3828,unknown,jpg,zip-test-041
+7594,zip,ZIP archive,png,PNG image,0.7172,0,7.5612,0.3945,unknown,gz,zip-test-041
+7595,zip,ZIP archive,zip,ZIP archive,0.6714,1,7.5223,0.4238,unknown,zip,zip-test-041
+7596,zip,ZIP archive,zip,ZIP archive,0.4345,1,7.5351,0.3594,unknown,png,zip-test-042
+7597,zip,ZIP archive,zip,ZIP archive,0.4231,1,7.5778,0.4043,unknown,png,zip-test-042
+7598,zip,ZIP archive,gz,Gzip file,0.3648,0,7.5815,0.3848,unknown,png,zip-test-042
+7599,zip,ZIP archive,gz,Gzip file,0.6144,0,7.5404,0.3477,unknown,png,zip-test-043
+7600,zip,ZIP archive,gz,Gzip file,0.6169,0,7.6520,0.3789,unknown,png,zip-test-043
+7601,zip,ZIP archive,zip,ZIP archive,0.7497,1,7.5879,0.3770,unknown,jpg,zip-test-043
+7602,zip,ZIP archive,gz,Gzip file,0.7218,0,7.6210,0.4316,unknown,gif,zip-test-044
+7603,zip,ZIP archive,gz,Gzip file,0.5544,0,7.6146,0.4219,unknown,gif,zip-test-044
+7604,zip,ZIP archive,png,PNG image,0.8862,0,7.5903,0.3613,unknown,png,zip-test-044
+7605,zip,ZIP archive,gz,Gzip file,0.6072,0,7.5287,0.3984,unknown,jpg,zip-test-045
+7606,zip,ZIP archive,gz,Gzip file,0.8310,0,7.5342,0.4082,unknown,jpg,zip-test-045
+7607,zip,ZIP archive,zip,ZIP archive,0.5430,1,7.4952,0.3320,unknown,png,zip-test-045
+7608,zip,ZIP archive,gif,GIF image,0.4590,0,7.5879,0.4258,unknown,gif,zip-test-046
+7609,zip,ZIP archive,zip,ZIP archive,0.6257,1,7.6403,0.3711,unknown,png,zip-test-046
+7610,zip,ZIP archive,gz,Gzip file,0.5041,0,7.5715,0.3926,unknown,gz,zip-test-046
+7611,zip,ZIP archive,zip,ZIP archive,0.5145,1,7.5260,0.4023,unknown,jpg,zip-test-047
+7612,zip,ZIP archive,zip,ZIP archive,0.5945,1,7.5921,0.3555,unknown,gz,zip-test-047
+7613,zip,ZIP archive,zip,ZIP archive,0.8156,1,7.5584,0.3691,unknown,jpg,zip-test-047
+7614,zip,ZIP archive,zip,ZIP archive,0.5095,1,7.6191,0.3691,unknown,png,zip-test-048
+7615,zip,ZIP archive,png,PNG image,0.4824,0,7.6117,0.3496,unknown,png,zip-test-048
+7616,zip,ZIP archive,zip,ZIP archive,0.5455,1,7.5291,0.3867,unknown,gz,zip-test-048
+7617,zip,ZIP archive,zip,ZIP archive,0.5696,1,7.5113,0.3828,unknown,png,zip-test-049
+7618,zip,ZIP archive,gz,Gzip file,0.5339,0,7.5796,0.3789,unknown,gz,zip-test-049
+7619,zip,ZIP archive,gz,Gzip file,0.7167,0,7.5202,0.3809,unknown,png,zip-test-049
+7620,gz,Gzip file,zip,ZIP archive,0.4071,0,7.5636,0.3789,unknown,png,gz-test-000
+7621,gz,Gzip file,gif,GIF image,0.4719,0,7.5076,0.3516,unknown,gz,gz-test-000
+7622,gz,Gzip file,zip,ZIP archive,0.3756,0,7.5637,0.4141,unknown,png,gz-test-000
+7623,gz,Gzip file,png,PNG image,0.4456,0,7.5957,0.3770,unknown,png,gz-test-001
+7624,gz,Gzip file,png,PNG image,0.8723,0,7.6208,0.3730,unknown,png,gz-test-001
+7625,gz,Gzip file,zip,ZIP archive,0.4477,0,7.5759,0.3906,unknown,jpg,gz-test-001
+7626,gz,Gzip file,gz,Gzip file,0.6946,1,7.5643,0.4102,unknown,jpg,gz-test-002
+7627,gz,Gzip file,gz,Gzip file,0.7005,1,7.5910,0.4180,unknown,gz,gz-test-002
+7628,gz,Gzip file,gz,Gzip file,0.7871,1,7.5668,0.3750,unknown,jpg,gz-test-002
+7629,gz,Gzip file,png,PNG image,0.6676,0,7.5948,0.3730,unknown,png,gz-test-003
+7630,gz,Gzip file,gz,Gzip file,0.5754,1,7.5439,0.4082,unknown,gif,gz-test-003
+7631,gz,Gzip file,zip,ZIP archive,0.5517,0,7.5738,0.3906,unknown,zip,gz-test-003
+7632,gz,Gzip file,zip,ZIP archive,0.6589,0,7.3317,0.3418,unknown,gif,gz-test-004
+7633,gz,Gzip file,zip,ZIP archive,0.5381,0,7.4727,0.4316,unknown,zip,gz-test-004
+7634,gz,Gzip file,gz,Gzip file,0.9299,1,7.4180,0.3555,unknown,png,gz-test-004
+7635,gz,Gzip file,gif,GIF image,0.9493,0,7.4937,0.3887,unknown,jpg,gz-test-005
+7636,gz,Gzip file,png,PNG image,0.7700,0,7.5931,0.3770,unknown,png,gz-test-005
+7637,gz,Gzip file,png,PNG image,0.5866,0,7.5703,0.3613,unknown,png,gz-test-005
+7638,gz,Gzip file,gz,Gzip file,0.7076,1,7.6005,0.3867,unknown,jpg,gz-test-006
+7639,gz,Gzip file,png,PNG image,0.3977,0,7.6291,0.4023,unknown,png,gz-test-006
+7640,gz,Gzip file,zip,ZIP archive,0.7160,0,7.5636,0.3945,unknown,png,gz-test-006
+7641,gz,Gzip file,png,PNG image,0.4238,0,7.6063,0.3789,unknown,png,gz-test-007
+7642,gz,Gzip file,gz,Gzip file,0.7208,1,7.5777,0.4297,unknown,gif,gz-test-007
+7643,gz,Gzip file,png,PNG image,0.7403,0,7.6272,0.4141,unknown,zip,gz-test-007
+7644,gz,Gzip file,png,PNG image,0.4534,0,7.5919,0.4023,unknown,png,gz-test-008
+7645,gz,Gzip file,zip,ZIP archive,0.6767,0,7.5926,0.3926,unknown,gz,gz-test-008
+7646,gz,Gzip file,zip,ZIP archive,0.6297,0,7.5051,0.3613,unknown,png,gz-test-008
+7647,gz,Gzip file,gz,Gzip file,0.8999,1,7.5502,0.3281,unknown,png,gz-test-009
+7648,gz,Gzip file,zip,ZIP archive,0.4969,0,7.5787,0.3711,unknown,png,gz-test-009
+7649,gz,Gzip file,gz,Gzip file,0.7245,1,7.4465,0.3418,unknown,png,gz-test-009
+7650,gz,Gzip file,png,PNG image,0.8175,0,7.6107,0.3594,unknown,png,gz-test-010
+7651,gz,Gzip file,zip,ZIP archive,0.4735,0,7.6061,0.3496,unknown,png,gz-test-010
+7652,gz,Gzip file,zip,ZIP archive,0.4845,0,7.6016,0.4141,unknown,zip,gz-test-010
+7653,gz,Gzip file,png,PNG image,0.8273,0,7.5822,0.3926,unknown,zip,gz-test-011
+7654,gz,Gzip file,png,PNG image,0.4636,0,7.5520,0.4121,unknown,gz,gz-test-011
+7655,gz,Gzip file,png,PNG image,0.6755,0,7.5518,0.3613,unknown,gz,gz-test-011
+7656,gz,Gzip file,gif,GIF image,0.8022,0,7.5703,0.3926,unknown,gif,gz-test-012
+7657,gz,Gzip file,zip,ZIP archive,0.4519,0,7.5566,0.3770,unknown,png,gz-test-012
+7658,gz,Gzip file,png,PNG image,0.8110,0,7.5907,0.3848,unknown,png,gz-test-012
+7659,gz,Gzip file,zip,ZIP archive,0.6035,0,7.5422,0.3691,json,png,gz-test-013
+7660,gz,Gzip file,png,PNG image,0.5182,0,7.5436,0.3926,unknown,png,gz-test-013
+7661,gz,Gzip file,gif,GIF image,0.7971,0,7.5030,0.4434,unknown,zip,gz-test-013
+7662,gz,Gzip file,zip,ZIP archive,0.8236,0,7.5643,0.4023,unknown,gif,gz-test-014
+7663,gz,Gzip file,zip,ZIP archive,0.6217,0,7.6041,0.3613,unknown,png,gz-test-014
+7664,gz,Gzip file,zip,ZIP archive,0.7826,0,7.5471,0.3789,unknown,gif,gz-test-014
+7665,gz,Gzip file,gz,Gzip file,0.4916,1,7.6029,0.3809,unknown,png,gz-test-015
+7666,gz,Gzip file,png,PNG image,0.7152,0,7.6295,0.3652,unknown,png,gz-test-015
+7667,gz,Gzip file,png,PNG image,0.6674,0,7.6213,0.3555,unknown,png,gz-test-015
+7668,gz,Gzip file,gz,Gzip file,0.7030,1,7.5831,0.3828,unknown,gz,gz-test-016
+7669,gz,Gzip file,png,PNG image,0.8836,0,7.6248,0.3574,unknown,png,gz-test-016
+7670,gz,Gzip file,zip,ZIP archive,0.5140,0,7.5093,0.3555,unknown,gz,gz-test-016
+7671,gz,Gzip file,png,PNG image,0.6139,0,7.5985,0.3613,unknown,png,gz-test-017
+7672,gz,Gzip file,zip,ZIP archive,0.7466,0,7.5988,0.4023,unknown,jpg,gz-test-017
+7673,gz,Gzip file,png,PNG image,0.6407,0,7.5994,0.4082,unknown,gz,gz-test-017
+7674,gz,Gzip file,gz,Gzip file,0.5521,1,7.4821,0.3828,unknown,png,gz-test-018
+7675,gz,Gzip file,gz,Gzip file,0.8013,1,7.5524,0.3789,unknown,png,gz-test-018
+7676,gz,Gzip file,gz,Gzip file,0.6162,1,7.5385,0.3867,unknown,gz,gz-test-018
+7677,gz,Gzip file,png,PNG image,0.4632,0,7.5599,0.3613,unknown,gz,gz-test-019
+7678,gz,Gzip file,zip,ZIP archive,0.7800,0,7.5733,0.3848,unknown,gz,gz-test-019
+7679,gz,Gzip file,png,PNG image,0.7708,0,7.6317,0.3711,unknown,jpg,gz-test-019
+7680,gz,Gzip file,png,PNG image,0.6686,0,7.6295,0.3730,unknown,png,gz-test-020
+7681,gz,Gzip file,gz,Gzip file,0.6754,1,7.5188,0.3730,unknown,png,gz-test-020
+7682,gz,Gzip file,png,PNG image,0.4490,0,7.5752,0.3750,unknown,jpg,gz-test-020
+7683,gz,Gzip file,gz,Gzip file,0.6329,1,7.5768,0.3809,unknown,jpg,gz-test-021
+7684,gz,Gzip file,gz,Gzip file,0.7007,1,7.5776,0.3770,unknown,gz,gz-test-021
+7685,gz,Gzip file,gz,Gzip file,0.6537,1,7.5397,0.4062,unknown,png,gz-test-021
+7686,gz,Gzip file,gz,Gzip file,0.7585,1,7.5010,0.3906,unknown,png,gz-test-022
+7687,gz,Gzip file,jpg,JPEG photo,0.8523,0,7.4988,0.3262,unknown,gif,gz-test-022
+7688,gz,Gzip file,gif,GIF image,0.9391,0,7.5029,0.4375,unknown,gif,gz-test-022
+7689,gz,Gzip file,png,PNG image,0.6551,0,7.5693,0.3535,unknown,png,gz-test-023
+7690,gz,Gzip file,gz,Gzip file,0.8384,1,7.5482,0.3652,unknown,gz,gz-test-023
+7691,gz,Gzip file,png,PNG image,0.7498,0,7.6290,0.3730,unknown,png,gz-test-023
+7692,gz,Gzip file,zip,ZIP archive,0.6978,0,7.5716,0.3770,unknown,gz,gz-test-024
+7693,gz,Gzip file,png,PNG image,0.4448,0,7.5470,0.3652,unknown,gz,gz-test-024
+7694,gz,Gzip file,zip,ZIP archive,0.5265,0,7.5703,0.3711,unknown,gz,gz-test-024
+7695,gz,Gzip file,gz,Gzip file,0.7270,1,7.4892,0.3965,unknown,gif,gz-test-025
+7696,gz,Gzip file,gif,GIF image,0.6263,0,7.4958,0.3809,unknown,png,gz-test-025
+7697,gz,Gzip file,gz,Gzip file,0.5262,1,7.5462,0.4121,unknown,png,gz-test-025
+7698,gz,Gzip file,gif,GIF image,0.8217,0,7.5027,0.3906,unknown,jpg,gz-test-026
+7699,gz,Gzip file,png,PNG image,0.5153,0,7.5192,0.3613,unknown,png,gz-test-026
+7700,gz,Gzip file,png,PNG image,0.8159,0,7.5555,0.3906,unknown,png,gz-test-026
+7701,gz,Gzip file,zip,ZIP archive,0.5599,0,7.5051,0.3887,unknown,jpg,gz-test-027
+7702,gz,Gzip file,gz,Gzip file,0.4974,1,7.5341,0.4121,unknown,gif,gz-test-027
+7703,gz,Gzip file,zip,ZIP archive,0.9041,0,7.5355,0.3516,unknown,png,gz-test-027
+7704,gz,Gzip file,gz,Gzip file,0.9290,1,7.4482,0.3418,unknown,png,gz-test-028
+7705,gz,Gzip file,gz,Gzip file,0.6294,1,7.4816,0.3594,unknown,png,gz-test-028
+7706,gz,Gzip file,zip,ZIP archive,0.6950,0,7.5690,0.3945,unknown,gif,gz-test-028
+7707,gz,Gzip file,gz,Gzip file,0.3929,1,7.5455,0.3574,unknown,png,gz-test-029
+7708,gz,Gzip file,gz,Gzip file,0.8057,1,7.5522,0.3945,unknown,png,gz-test-029
+7709,gz,Gzip file,gz,Gzip file,0.5884,1,7.5236,0.4141,unknown,png,gz-test-029
+7710,gz,Gzip file,gz,Gzip file,0.5914,1,7.6302,0.3672,unknown,png,gz-test-030
+7711,gz,Gzip file,png,PNG image,0.6710,0,7.5928,0.3945,unknown,jpg,gz-test-030
+7712,gz,Gzip file,gz,Gzip file,0.5255,1,7.6218,0.3867,unknown,gz,gz-test-030
+7713,gz,Gzip file,gz,Gzip file,0.8240,1,7.5841,0.4062,unknown,zip,gz-test-031
+7714,gz,Gzip file,gz,Gzip file,0.8720,1,7.5954,0.3477,unknown,png,gz-test-031
+7715,gz,Gzip file,png,PNG image,0.4619,0,7.5585,0.3359,unknown,png,gz-test-031
+7716,gz,Gzip file,gz,Gzip file,0.5515,1,7.5915,0.4551,unknown,jpg,gz-test-032
+7717,gz,Gzip file,gz,Gzip file,0.8170,1,7.5053,0.4258,unknown,jpg,gz-test-032
+7718,gz,Gzip file,zip,ZIP archive,0.5874,0,7.5849,0.4062,unknown,png,gz-test-032
+7719,gz,Gzip file,gz,Gzip file,0.5096,1,7.5036,0.3457,unknown,png,gz-test-033
+7720,gz,Gzip file,png,PNG image,0.4011,0,7.5758,0.3730,unknown,png,gz-test-033
+7721,gz,Gzip file,gz,Gzip file,0.8087,1,7.5287,0.4238,unknown,gif,gz-test-033
+7722,gz,Gzip file,zip,ZIP archive,0.7539,0,7.5847,0.3848,unknown,png,gz-test-034
+7723,gz,Gzip file,gz,Gzip file,0.6969,1,7.5976,0.3535,unknown,png,gz-test-034
+7724,gz,Gzip file,gz,Gzip file,0.8993,1,7.5267,0.3770,unknown,png,gz-test-034
+7725,gz,Gzip file,png,PNG image,0.4502,0,7.6134,0.3613,unknown,gz,gz-test-035
+7726,gz,Gzip file,zip,ZIP archive,0.5552,0,7.6025,0.3828,unknown,png,gz-test-035
+7727,gz,Gzip file,gz,Gzip file,0.7017,1,7.5688,0.3867,unknown,gz,gz-test-035
+7728,gz,Gzip file,gz,Gzip file,0.4631,1,7.6075,0.3652,unknown,jpg,gz-test-036
+7729,gz,Gzip file,png,PNG image,0.3979,0,7.6105,0.3789,unknown,gz,gz-test-036
+7730,gz,Gzip file,png,PNG image,0.6150,0,7.5546,0.4004,unknown,png,gz-test-036
+7731,gz,Gzip file,zip,ZIP archive,0.4722,0,7.5659,0.3887,unknown,png,gz-test-037
+7732,gz,Gzip file,png,PNG image,0.5943,0,7.6047,0.3809,unknown,jpg,gz-test-037
+7733,gz,Gzip file,zip,ZIP archive,0.6200,0,7.5683,0.3730,unknown,jpg,gz-test-037
+7734,gz,Gzip file,zip,ZIP archive,0.6537,0,7.5607,0.3965,unknown,png,gz-test-038
+7735,gz,Gzip file,png,PNG image,0.6126,0,7.5686,0.3730,unknown,png,gz-test-038
+7736,gz,Gzip file,png,PNG image,0.4649,0,7.5458,0.3770,unknown,jpg,gz-test-038
+7737,gz,Gzip file,gz,Gzip file,0.7614,1,7.5229,0.3965,unknown,gz,gz-test-039
+7738,gz,Gzip file,gz,Gzip file,0.6996,1,7.5760,0.3691,unknown,gif,gz-test-039
+7739,gz,Gzip file,zip,ZIP archive,0.7716,0,7.6105,0.3652,unknown,png,gz-test-039
+7740,gz,Gzip file,gz,Gzip file,0.7692,1,7.5142,0.4121,unknown,zip,gz-test-040
+7741,gz,Gzip file,zip,ZIP archive,0.5182,0,7.5734,0.3906,unknown,gz,gz-test-040
+7742,gz,Gzip file,gz,Gzip file,0.3424,1,7.5803,0.3789,unknown,gz,gz-test-040
+7743,gz,Gzip file,zip,ZIP archive,0.5058,0,7.5577,0.4043,unknown,gif,gz-test-041
+7744,gz,Gzip file,png,PNG image,0.8724,0,7.6356,0.3574,unknown,jpg,gz-test-041
+7745,gz,Gzip file,gif,GIF image,0.8116,0,7.4725,0.3633,unknown,png,gz-test-041
+7746,gz,Gzip file,png,PNG image,0.8691,0,7.6234,0.3730,unknown,png,gz-test-042
+7747,gz,Gzip file,zip,ZIP archive,0.5914,0,7.5648,0.4219,unknown,png,gz-test-042
+7748,gz,Gzip file,png,PNG image,0.4309,0,7.5823,0.3730,unknown,gz,gz-test-042
+7749,gz,Gzip file,zip,ZIP archive,0.4822,0,7.6028,0.3711,unknown,jpg,gz-test-043
+7750,gz,Gzip file,zip,ZIP archive,0.7668,0,7.5164,0.3965,unknown,jpg,gz-test-043
+7751,gz,Gzip file,gz,Gzip file,0.3789,1,7.5623,0.3438,unknown,gz,gz-test-043
+7752,gz,Gzip file,gif,GIF image,0.6276,0,7.5184,0.4355,unknown,zip,gz-test-044
+7753,gz,Gzip file,gz,Gzip file,0.8794,1,7.4831,0.3672,unknown,png,gz-test-044
+7754,gz,Gzip file,zip,ZIP archive,0.6532,0,7.5764,0.4316,unknown,gif,gz-test-044
+7755,gz,Gzip file,gz,Gzip file,0.4914,1,7.6213,0.3926,unknown,gz,gz-test-045
+7756,gz,Gzip file,zip,ZIP archive,0.6508,0,7.6293,0.4062,unknown,jpg,gz-test-045
+7757,gz,Gzip file,gz,Gzip file,0.9136,1,7.5003,0.3594,unknown,png,gz-test-045
+7758,gz,Gzip file,gz,Gzip file,0.5070,1,7.5747,0.4355,unknown,gif,gz-test-046
+7759,gz,Gzip file,gz,Gzip file,0.6520,1,7.5237,0.3340,unknown,png,gz-test-046
+7760,gz,Gzip file,png,PNG image,0.4042,0,7.5734,0.3457,unknown,png,gz-test-046
+7761,gz,Gzip file,zip,ZIP archive,0.5902,0,7.5347,0.3867,unknown,gz,gz-test-047
+7762,gz,Gzip file,gz,Gzip file,0.7209,1,7.5303,0.4160,unknown,jpg,gz-test-047
+7763,gz,Gzip file,png,PNG image,0.8215,0,7.5686,0.3711,unknown,png,gz-test-047
+7764,gz,Gzip file,zip,ZIP archive,0.6212,0,7.5599,0.3945,unknown,png,gz-test-048
+7765,gz,Gzip file,gif,GIF image,0.5807,0,7.5181,0.3770,unknown,png,gz-test-048
+7766,gz,Gzip file,png,PNG image,0.9070,0,7.5790,0.3594,unknown,gz,gz-test-048
+7767,gz,Gzip file,gz,Gzip file,0.7529,1,7.5513,0.3594,unknown,jpg,gz-test-049
+7768,gz,Gzip file,zip,ZIP archive,0.5244,0,7.5431,0.3945,unknown,jpg,gz-test-049
+7769,gz,Gzip file,gif,GIF image,0.3538,0,7.4881,0.3418,unknown,png,gz-test-049
+7770,wav,WAV audio,wav,WAV audio,0.9985,1,6.7081,0.2324,unknown,wav,wav-test-000
+7771,wav,WAV audio,wav,WAV audio,0.9983,1,7.0866,0.2402,unknown,wav,wav-test-000
+7772,wav,WAV audio,wav,WAV audio,0.9987,1,6.9928,0.2285,unknown,wav,wav-test-000
+7773,wav,WAV audio,bmp,BMP bitmap,0.9989,0,6.8586,0.5684,unknown,bmp,wav-test-001
+7774,wav,WAV audio,wav,WAV audio,0.5035,1,6.7446,0.4941,unknown,bmp,wav-test-001
+7775,wav,WAV audio,wav,WAV audio,0.9984,1,6.7750,0.4902,unknown,bmp,wav-test-001
+7776,wav,WAV audio,wav,WAV audio,0.9980,1,7.3873,0.3281,json,gz,wav-test-002
+7777,wav,WAV audio,wav,WAV audio,0.9981,1,7.2063,0.2148,unknown,wav,wav-test-002
+7778,wav,WAV audio,wav,WAV audio,0.9987,1,7.0479,0.2324,unknown,wav,wav-test-002
+7779,wav,WAV audio,wav,WAV audio,0.9991,1,6.6307,0.4824,unknown,bmp,wav-test-003
+7780,wav,WAV audio,wav,WAV audio,0.9990,1,6.3577,0.4961,unknown,bmp,wav-test-003
+7781,wav,WAV audio,wav,WAV audio,0.9990,1,6.3624,0.4844,unknown,bmp,wav-test-003
+7782,wav,WAV audio,wav,WAV audio,0.9989,1,4.0347,0.4512,unknown,bmp,wav-test-004
+7783,wav,WAV audio,wav,WAV audio,0.9989,1,4.7695,0.4746,unknown,bmp,wav-test-004
+7784,wav,WAV audio,wav,WAV audio,0.9989,1,4.4972,0.4785,unknown,bmp,wav-test-004
+7785,wav,WAV audio,wav,WAV audio,0.9983,1,7.1842,0.2520,unknown,wav,wav-test-005
+7786,wav,WAV audio,wav,WAV audio,0.9970,1,7.3635,0.2559,unknown,jpg,wav-test-005
+7787,wav,WAV audio,wav,WAV audio,0.9969,1,7.3575,0.2930,unknown,png,wav-test-005
+7788,wav,WAV audio,wav,WAV audio,0.9986,1,6.8776,0.2324,unknown,wav,wav-test-006
+7789,wav,WAV audio,zip,ZIP archive,0.4794,0,6.7867,0.2344,unknown,gif,wav-test-006
+7790,wav,WAV audio,wav,WAV audio,0.9985,1,6.7476,0.1992,unknown,wav,wav-test-006
+7791,wav,WAV audio,wav,WAV audio,0.9983,1,7.2831,0.2344,unknown,wav,wav-test-007
+7792,wav,WAV audio,wav,WAV audio,0.9985,1,7.0023,0.2109,unknown,wav,wav-test-007
+7793,wav,WAV audio,wav,WAV audio,0.9981,1,6.9909,0.2363,unknown,wav,wav-test-007
+7794,wav,WAV audio,wav,WAV audio,0.8701,1,7.4693,0.3125,unknown,gz,wav-test-008
+7795,wav,WAV audio,wav,WAV audio,0.9982,1,7.0603,0.2383,unknown,wav,wav-test-008
+7796,wav,WAV audio,wav,WAV audio,0.9980,1,7.2863,0.2422,unknown,wav,wav-test-008
+7797,wav,WAV audio,wav,WAV audio,0.9990,1,5.5654,0.4902,unknown,bmp,wav-test-009
+7798,wav,WAV audio,wav,WAV audio,0.9989,1,5.0172,0.4805,unknown,bmp,wav-test-009
+7799,wav,WAV audio,wav,WAV audio,0.9989,1,4.5636,0.4668,unknown,bmp,wav-test-009
+7800,wav,WAV audio,wav,WAV audio,0.9700,1,7.4948,0.3359,unknown,gz,wav-test-010
+7801,wav,WAV audio,wav,WAV audio,0.9968,1,7.3378,0.3125,unknown,jpg,wav-test-010
+7802,wav,WAV audio,wav,WAV audio,0.9661,1,7.5002,0.3516,unknown,png,wav-test-010
+7803,wav,WAV audio,wav,WAV audio,0.9985,1,6.9879,0.1699,unknown,wav,wav-test-011
+7804,wav,WAV audio,wav,WAV audio,0.9980,1,7.0639,0.2930,unknown,gif,wav-test-011
+7805,wav,WAV audio,wav,WAV audio,0.9981,1,7.2877,0.2695,unknown,jpg,wav-test-011
+7806,wav,WAV audio,wav,WAV audio,0.9990,1,6.6597,0.5020,unknown,bmp,wav-test-012
+7807,wav,WAV audio,wav,WAV audio,0.9989,1,6.4267,0.5176,unknown,bmp,wav-test-012
+7808,wav,WAV audio,wav,WAV audio,0.9988,1,6.6617,0.5273,unknown,bmp,wav-test-012
+7809,wav,WAV audio,wav,WAV audio,0.9987,1,7.1218,0.2305,unknown,wav,wav-test-013
+7810,wav,WAV audio,wav,WAV audio,0.9972,1,7.0182,0.2305,unknown,wav,wav-test-013
+7811,wav,WAV audio,wav,WAV audio,0.9988,1,6.9255,0.2168,unknown,wav,wav-test-013
+7812,wav,WAV audio,wav,WAV audio,0.9983,1,7.1806,0.2734,unknown,gif,wav-test-014
+7813,wav,WAV audio,wav,WAV audio,0.9987,1,6.6751,0.2051,unknown,wav,wav-test-014
+7814,wav,WAV audio,wav,WAV audio,0.9986,1,6.6430,0.2227,unknown,wav,wav-test-014
+7815,wav,WAV audio,wav,WAV audio,0.9987,1,7.1403,0.2207,unknown,wav,wav-test-015
+7816,wav,WAV audio,wav,WAV audio,0.9983,1,7.1713,0.2012,unknown,wav,wav-test-015
+7817,wav,WAV audio,wav,WAV audio,0.9984,1,7.2132,0.2422,unknown,wav,wav-test-015
+7818,wav,WAV audio,wav,WAV audio,0.9984,1,6.7050,0.2012,unknown,wav,wav-test-016
+7819,wav,WAV audio,wav,WAV audio,0.9981,1,7.0994,0.2441,unknown,wav,wav-test-016
+7820,wav,WAV audio,wav,WAV audio,0.9987,1,7.2302,0.2168,unknown,wav,wav-test-016
+7821,wav,WAV audio,wav,WAV audio,0.9987,1,6.5664,0.2207,unknown,wav,wav-test-017
+7822,wav,WAV audio,wav,WAV audio,0.9984,1,6.8797,0.2188,unknown,wav,wav-test-017
+7823,wav,WAV audio,wav,WAV audio,0.9988,1,6.7122,0.2461,unknown,wav,wav-test-017
+7824,wav,WAV audio,wav,WAV audio,0.9987,1,6.8829,0.2305,unknown,wav,wav-test-018
+7825,wav,WAV audio,wav,WAV audio,0.9981,1,7.1810,0.2852,unknown,gif,wav-test-018
+7826,wav,WAV audio,wav,WAV audio,0.9986,1,6.9097,0.2207,unknown,wav,wav-test-018
+7827,wav,WAV audio,wav,WAV audio,0.9981,1,7.1340,0.2227,unknown,wav,wav-test-019
+7828,wav,WAV audio,wav,WAV audio,0.9979,1,7.2118,0.2480,unknown,wav,wav-test-019
+7829,wav,WAV audio,wav,WAV audio,0.9985,1,6.3798,0.1895,unknown,wav,wav-test-019
+7830,wav,WAV audio,wav,WAV audio,0.9987,1,6.7881,0.2031,unknown,wav,wav-test-020
+7831,wav,WAV audio,wav,WAV audio,0.9985,1,7.1153,0.2207,unknown,wav,wav-test-020
+7832,wav,WAV audio,wav,WAV audio,0.9986,1,7.1384,0.2070,unknown,wav,wav-test-020
+7833,wav,WAV audio,wav,WAV audio,0.9976,1,7.3411,0.3008,unknown,jpg,wav-test-021
+7834,wav,WAV audio,wav,WAV audio,0.9985,1,7.1474,0.2461,unknown,wav,wav-test-021
+7835,wav,WAV audio,wav,WAV audio,0.9973,1,7.3318,0.2754,unknown,jpg,wav-test-021
+7836,wav,WAV audio,wav,WAV audio,0.9981,1,7.1379,0.2422,unknown,wav,wav-test-022
+7837,wav,WAV audio,wav,WAV audio,0.9983,1,7.1759,0.2305,unknown,wav,wav-test-022
+7838,wav,WAV audio,wav,WAV audio,0.9986,1,6.4804,0.1777,unknown,wav,wav-test-022
+7839,wav,WAV audio,wav,WAV audio,0.9990,1,5.4011,0.4824,unknown,bmp,wav-test-023
+7840,wav,WAV audio,wav,WAV audio,0.9990,1,5.7880,0.4844,unknown,bmp,wav-test-023
+7841,wav,WAV audio,wav,WAV audio,0.9990,1,5.6449,0.4863,unknown,bmp,wav-test-023
+7842,wav,WAV audio,wav,WAV audio,0.9290,1,6.4896,0.4902,unknown,bmp,wav-test-024
+7843,wav,WAV audio,wav,WAV audio,0.9990,1,6.2954,0.5039,unknown,bmp,wav-test-024
+7844,wav,WAV audio,wav,WAV audio,0.9989,1,4.5451,0.4375,unknown,bmp,wav-test-024
+7845,wav,WAV audio,wav,WAV audio,0.9986,1,6.6408,0.2090,unknown,wav,wav-test-025
+7846,wav,WAV audio,gz,Gzip file,0.4886,0,7.5185,0.3984,unknown,zip,wav-test-025
+7847,wav,WAV audio,wav,WAV audio,0.9985,1,7.0120,0.2148,unknown,wav,wav-test-025
+7848,wav,WAV audio,wav,WAV audio,0.9985,1,7.2675,0.2852,unknown,wav,wav-test-026
+7849,wav,WAV audio,wav,WAV audio,0.9983,1,7.1724,0.2227,unknown,wav,wav-test-026
+7850,wav,WAV audio,wav,WAV audio,0.9988,1,6.8225,0.2480,unknown,wav,wav-test-026
+7851,wav,WAV audio,wav,WAV audio,0.9958,1,7.3631,0.2793,unknown,png,wav-test-027
+7852,wav,WAV audio,wav,WAV audio,0.9387,1,7.5032,0.3535,unknown,png,wav-test-027
+7853,wav,WAV audio,wav,WAV audio,0.9987,1,7.0025,0.2383,unknown,wav,wav-test-027
+7854,wav,WAV audio,wav,WAV audio,0.9974,1,7.2307,0.2246,unknown,wav,wav-test-028
+7855,wav,WAV audio,wav,WAV audio,0.9984,1,7.2693,0.2363,unknown,wav,wav-test-028
+7856,wav,WAV audio,wav,WAV audio,0.9980,1,7.1885,0.2461,unknown,wav,wav-test-028
+7857,wav,WAV audio,wav,WAV audio,0.9927,1,7.4231,0.3008,unknown,jpg,wav-test-029
+7858,wav,WAV audio,wav,WAV audio,0.9988,1,7.1798,0.2402,unknown,wav,wav-test-029
+7859,wav,WAV audio,wav,WAV audio,0.9982,1,7.0501,0.2090,unknown,wav,wav-test-029
+7860,wav,WAV audio,wav,WAV audio,0.9989,1,5.1792,0.5000,unknown,bmp,wav-test-030
+7861,wav,WAV audio,wav,WAV audio,0.9991,1,6.0758,0.4980,unknown,bmp,wav-test-030
+7862,wav,WAV audio,wav,WAV audio,0.9990,1,6.2135,0.4961,unknown,bmp,wav-test-030
+7863,wav,WAV audio,wav,WAV audio,0.9978,1,7.2618,0.2578,unknown,wav,wav-test-031
+7864,wav,WAV audio,wav,WAV audio,0.9986,1,6.7958,0.2324,unknown,wav,wav-test-031
+7865,wav,WAV audio,wav,WAV audio,0.9985,1,7.0262,0.2246,unknown,wav,wav-test-031
+7866,wav,WAV audio,wav,WAV audio,0.9979,1,7.0794,0.2539,unknown,wav,wav-test-032
+7867,wav,WAV audio,wav,WAV audio,0.9984,1,6.3323,0.1875,unknown,wav,wav-test-032
+7868,wav,WAV audio,wav,WAV audio,0.9982,1,7.0469,0.2461,unknown,wav,wav-test-032
+7869,wav,WAV audio,wav,WAV audio,0.9981,1,7.0362,0.2363,unknown,wav,wav-test-033
+7870,wav,WAV audio,wav,WAV audio,0.9980,1,7.1747,0.1914,unknown,wav,wav-test-033
+7871,wav,WAV audio,wav,WAV audio,0.9982,1,7.1940,0.2539,unknown,wav,wav-test-033
+7872,wav,WAV audio,wav,WAV audio,0.9990,1,6.0395,0.4941,unknown,bmp,wav-test-034
+7873,wav,WAV audio,wav,WAV audio,0.9989,1,6.0806,0.4824,unknown,bmp,wav-test-034
+7874,wav,WAV audio,wav,WAV audio,0.9990,1,5.9925,0.4922,unknown,bmp,wav-test-034
+7875,wav,WAV audio,wav,WAV audio,0.9982,1,7.0187,0.2207,unknown,wav,wav-test-035
+7876,wav,WAV audio,wav,WAV audio,0.9986,1,7.0819,0.2168,unknown,wav,wav-test-035
+7877,wav,WAV audio,wav,WAV audio,0.9985,1,6.9017,0.2188,unknown,wav,wav-test-035
+7878,wav,WAV audio,gif,GIF image,0.7433,0,7.4932,0.3770,unknown,png,wav-test-036
+7879,wav,WAV audio,wav,WAV audio,0.9989,1,6.8144,0.2109,unknown,wav,wav-test-036
+7880,wav,WAV audio,wav,WAV audio,0.9976,1,7.1866,0.2637,unknown,wav,wav-test-036
+7881,wav,WAV audio,wav,WAV audio,0.9988,1,5.8742,0.5098,unknown,bmp,wav-test-037
+7882,wav,WAV audio,wav,WAV audio,0.9990,1,5.1982,0.4785,unknown,bmp,wav-test-037
+7883,wav,WAV audio,wav,WAV audio,0.9990,1,6.1157,0.4727,unknown,bmp,wav-test-037
+7884,wav,WAV audio,wav,WAV audio,0.9941,1,7.4007,0.3184,unknown,png,wav-test-038
+7885,wav,WAV audio,wav,WAV audio,0.9983,1,7.1868,0.2539,unknown,wav,wav-test-038
+7886,wav,WAV audio,wav,WAV audio,0.9982,1,7.1843,0.2129,unknown,wav,wav-test-038
+7887,wav,WAV audio,wav,WAV audio,0.9989,1,6.7650,0.4902,unknown,bmp,wav-test-039
+7888,wav,WAV audio,wav,WAV audio,0.9977,1,6.7386,0.5117,unknown,bmp,wav-test-039
+7889,wav,WAV audio,wav,WAV audio,0.9991,1,6.2492,0.4824,unknown,bmp,wav-test-039
+7890,wav,WAV audio,wav,WAV audio,0.9883,1,7.4546,0.3066,unknown,jpg,wav-test-040
+7891,wav,WAV audio,wav,WAV audio,0.9970,1,7.3575,0.3164,unknown,jpg,wav-test-040
+7892,wav,WAV audio,wav,WAV audio,0.9933,1,7.4103,0.2969,unknown,jpg,wav-test-040
+7893,wav,WAV audio,wav,WAV audio,0.9986,1,6.2002,0.1895,unknown,wav,wav-test-041
+7894,wav,WAV audio,wav,WAV audio,0.9986,1,6.6647,0.2422,unknown,wav,wav-test-041
+7895,wav,WAV audio,wav,WAV audio,0.9966,1,7.4015,0.3281,unknown,gz,wav-test-041
+7896,wav,WAV audio,wav,WAV audio,0.9990,1,5.7693,0.4883,unknown,bmp,wav-test-042
+7897,wav,WAV audio,wav,WAV audio,0.9990,1,5.8199,0.4961,unknown,bmp,wav-test-042
+7898,wav,WAV audio,wav,WAV audio,0.9989,1,4.9576,0.4570,unknown,bmp,wav-test-042
+7899,wav,WAV audio,wav,WAV audio,0.9979,1,7.2616,0.2520,unknown,wav,wav-test-043
+7900,wav,WAV audio,wav,WAV audio,0.9985,1,7.0849,0.2227,unknown,wav,wav-test-043
+7901,wav,WAV audio,wav,WAV audio,0.9985,1,7.2105,0.2344,unknown,wav,wav-test-043
+7902,wav,WAV audio,wav,WAV audio,0.9980,1,6.8520,0.2188,unknown,wav,wav-test-044
+7903,wav,WAV audio,wav,WAV audio,0.9984,1,7.1569,0.2207,unknown,wav,wav-test-044
+7904,wav,WAV audio,wav,WAV audio,0.9972,1,7.3201,0.2422,unknown,wav,wav-test-044
+7905,wav,WAV audio,zip,ZIP archive,0.7326,0,7.6222,0.3711,unknown,png,wav-test-045
+7906,wav,WAV audio,wav,WAV audio,0.9958,1,7.3949,0.3262,unknown,jpg,wav-test-045
+7907,wav,WAV audio,wav,WAV audio,0.9084,1,7.5030,0.3340,unknown,png,wav-test-045
+7908,wav,WAV audio,wav,WAV audio,0.9985,1,6.8002,0.2402,unknown,wav,wav-test-046
+7909,wav,WAV audio,wav,WAV audio,0.9981,1,7.2581,0.2441,unknown,wav,wav-test-046
+7910,wav,WAV audio,wav,WAV audio,0.9984,1,6.8304,0.2188,unknown,wav,wav-test-046
+7911,wav,WAV audio,bmp,BMP bitmap,0.9985,0,7.2440,0.5039,unknown,bmp,wav-test-047
+7912,wav,WAV audio,bmp,BMP bitmap,0.5060,0,6.8838,0.4941,unknown,bmp,wav-test-047
+7913,wav,WAV audio,bmp,BMP bitmap,0.9953,0,7.1028,0.4961,unknown,bmp,wav-test-047
+7914,wav,WAV audio,wav,WAV audio,0.9991,1,5.8569,0.4707,unknown,bmp,wav-test-048
+7915,wav,WAV audio,wav,WAV audio,0.9989,1,5.0093,0.4727,unknown,bmp,wav-test-048
+7916,wav,WAV audio,wav,WAV audio,0.9990,1,5.5925,0.4766,unknown,bmp,wav-test-048
+7917,wav,WAV audio,wav,WAV audio,0.9989,1,4.6878,0.4863,unknown,bmp,wav-test-049
+7918,wav,WAV audio,wav,WAV audio,0.9989,1,4.1307,0.4473,unknown,bmp,wav-test-049
+7919,wav,WAV audio,wav,WAV audio,0.9990,1,6.1368,0.4922,unknown,bmp,wav-test-049
+7920,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,1.0416,0.0254,unknown,elf,/usr/bin/lstmeval
+7921,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,5.3724,0.3008,unknown,wav,/usr/bin/lstmeval
+7922,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/lstmeval
+7923,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.6197,0.2812,unknown,elf,/usr/bin/mag
+7924,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,4.8157,0.2715,unknown,wav,/usr/bin/mag
+7925,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/mag
+7926,elf,Linux program (ELF),elf,Linux program (ELF),0.9981,1,5.7470,0.2832,unknown,elf,/usr/bin/numfmt
+7927,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.2877,0.2285,unknown,wav,/usr/bin/numfmt
+7928,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.4109,0.2812,unknown,wav,/usr/bin/numfmt
+7929,elf,Linux program (ELF),elf,Linux program (ELF),0.9985,1,5.8927,0.3340,unknown,wav,/usr/bin/gpgparsemail
+7930,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/gpgparsemail
+7931,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/gpgparsemail
+7932,elf,Linux program (ELF),elf,Linux program (ELF),0.9990,1,5.5508,0.2422,unknown,wav,/usr/bin/upmpost
+7933,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.2360,0.2539,unknown,wav,/usr/bin/upmpost
+7934,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,5.6855,0.2617,unknown,wav,/usr/bin/upmpost
+7935,elf,Linux program (ELF),elf,Linux program (ELF),0.9980,1,5.6762,0.2422,unknown,wav,/usr/bin/afm2tfm
+7936,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.4627,0.2988,unknown,wav,/usr/bin/afm2tfm
+7937,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.6476,0.2500,unknown,wav,/usr/bin/afm2tfm
+7938,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.6463,0.0312,unknown,elf,/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.22.0
+7939,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,0.9814,0.0000,unknown,elf,/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.22.0
+7940,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,0.9947,0.0000,unknown,elf,/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.22.0
+7941,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.9342,0.0254,unknown,elf,/usr/sbin/rtcwake
+7942,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.5323,0.2637,unknown,wav,/usr/sbin/rtcwake
+7943,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/sbin/rtcwake
+7944,elf,Linux program (ELF),elf,Linux program (ELF),0.9984,1,5.5139,0.2207,unknown,wav,/usr/bin/infocmp
+7945,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,2.4400,0.0723,unknown,elf,/usr/bin/infocmp
+7946,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.0735,0.2559,unknown,elf,/usr/bin/infocmp
+7947,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,3.1735,0.4121,unknown,elf,/usr/bin/fc-scan
+7948,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,1.3423,0.0312,unknown,elf,/usr/bin/fc-scan
+7949,elf,Linux program (ELF),elf,Linux program (ELF),0.9973,1,1.4661,0.0352,unknown,elf,/usr/bin/fc-scan
+7950,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.9016,0.0176,unknown,elf,/usr/lib/x86_64-linux-gnu/libnpth.so.0.1.2
+7951,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,4.6221,0.2285,unknown,elf,/usr/lib/x86_64-linux-gnu/libnpth.so.0.1.2
+7952,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/lib/x86_64-linux-gnu/libnpth.so.0.1.2
+7953,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,5.1088,0.8262,unknown,csv,/usr/bin/varlinkctl
+7954,elf,Linux program (ELF),zip,ZIP archive,0.3350,0,3.9821,1.0000,unknown,json,/usr/bin/varlinkctl
+7955,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,1.5221,0.0488,unknown,elf,/usr/bin/varlinkctl
+7956,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,1.5075,0.0645,unknown,elf,/usr/lib/x86_64-linux-gnu/libjxl_threads.so.0.7.0
+7957,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.4661,0.0078,unknown,elf,/usr/lib/x86_64-linux-gnu/libjxl_threads.so.0.7.0
+7958,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,1.3601,0.0371,unknown,elf,/usr/lib/x86_64-linux-gnu/libjxl_threads.so.0.7.0
+7959,elf,Linux program (ELF),elf,Linux program (ELF),0.9990,1,1.3615,0.0723,unknown,elf,/usr/bin/pdffonts
+7960,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,4.2761,0.9102,unknown,json,/usr/bin/pdffonts
+7961,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,1.5274,0.0469,unknown,elf,/usr/bin/pdffonts
+7962,elf,Linux program (ELF),elf,Linux program (ELF),0.9982,1,5.5012,0.2656,unknown,wav,/usr/bin/nl
+7963,elf,Linux program (ELF),elf,Linux program (ELF),0.9982,1,4.4454,0.1699,unknown,wav,/usr/bin/nl
+7964,elf,Linux program (ELF),elf,Linux program (ELF),0.9966,1,2.8078,0.3145,unknown,elf,/usr/bin/nl
+7965,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/lib/x86_64-linux-gnu/libabsl_civil_time.so.20220623.0.0
+7966,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/lib/x86_64-linux-gnu/libabsl_civil_time.so.20220623.0.0
+7967,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,4.9255,0.1484,unknown,elf,/usr/lib/x86_64-linux-gnu/libabsl_civil_time.so.20220623.0.0
+7968,elf,Linux program (ELF),elf,Linux program (ELF),0.9985,1,5.4111,0.2949,unknown,wav,/usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+7969,elf,Linux program (ELF),elf,Linux program (ELF),0.9985,1,5.2382,0.1953,unknown,wav,/usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+7970,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.7890,0.2051,unknown,wav,/usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+7971,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.4292,0.2168,unknown,wav,/usr/bin/chown
+7972,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.7118,0.2598,unknown,wav,/usr/bin/chown
+7973,elf,Linux program (ELF),elf,Linux program (ELF),0.5019,1,2.9967,0.0879,unknown,bmp,/usr/bin/chown
+7974,elf,Linux program (ELF),elf,Linux program (ELF),0.9788,1,6.2326,0.3262,unknown,wav,/usr/lib/x86_64-linux-gnu/libvpx.so.9.0.0
+7975,elf,Linux program (ELF),elf,Linux program (ELF),0.9984,1,5.4582,0.3633,unknown,wav,/usr/lib/x86_64-linux-gnu/libvpx.so.9.0.0
+7976,elf,Linux program (ELF),bmp,BMP bitmap,0.9984,0,3.9179,0.3711,unknown,elf,/usr/lib/x86_64-linux-gnu/libvpx.so.9.0.0
+7977,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,1.5733,0.0273,unknown,elf,/usr/bin/vfychain
+7978,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,1.6177,0.0547,unknown,elf,/usr/bin/vfychain
+7979,elf,Linux program (ELF),elf,Linux program (ELF),0.9983,1,5.8473,0.3223,unknown,wav,/usr/bin/vfychain
+7980,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,1.3585,0.0742,unknown,elf,/usr/bin/dbus-send
+7981,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,3.7182,0.2734,unknown,elf,/usr/bin/dbus-send
+7982,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.4723,0.0176,unknown,elf,/usr/bin/dbus-send
+7983,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/w
+7984,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.6095,0.2910,unknown,wav,/usr/bin/w
+7985,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,1.4032,0.0391,unknown,elf,/usr/bin/w
+7986,elf,Linux program (ELF),elf,Linux program (ELF),0.9983,1,6.2694,0.3242,unknown,wav,/usr/lib/x86_64-linux-gnu/libmvec.so.1
+7987,elf,Linux program (ELF),gif,GIF image,0.9587,0,7.0553,0.3848,unknown,gif,/usr/lib/x86_64-linux-gnu/libmvec.so.1
+7988,elf,Linux program (ELF),bmp,BMP bitmap,0.9818,0,7.1047,0.5566,unknown,gif,/usr/lib/x86_64-linux-gnu/libmvec.so.1
+7989,elf,Linux program (ELF),elf,Linux program (ELF),0.9984,1,5.1237,0.2227,unknown,wav,/usr/bin/dd
+7990,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.3340,0.1855,unknown,wav,/usr/bin/dd
+7991,elf,Linux program (ELF),elf,Linux program (ELF),0.9974,1,4.6514,0.9473,unknown,xml,/usr/bin/dd
+7992,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,1.3655,0.0586,unknown,elf,/usr/bin/pwd
+7993,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,5.7108,0.3145,unknown,wav,/usr/bin/pwd
+7994,elf,Linux program (ELF),elf,Linux program (ELF),0.9985,1,5.3708,0.2090,unknown,wav,/usr/bin/pwd
+7995,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,2.5430,0.1035,unknown,elf,/usr/lib/x86_64-linux-gnu/libSDL2-2.0.so.0.3000.0
+7996,elf,Linux program (ELF),elf,Linux program (ELF),0.9984,1,2.1042,0.0469,unknown,elf,/usr/lib/x86_64-linux-gnu/libSDL2-2.0.so.0.3000.0
+7997,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.7072,0.1816,unknown,wav,/usr/lib/x86_64-linux-gnu/libSDL2-2.0.so.0.3000.0
+7998,elf,Linux program (ELF),elf,Linux program (ELF),0.9984,1,5.5985,0.2539,unknown,wav,/usr/lib/x86_64-linux-gnu/libarchive.so.13.7.2
+7999,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.5379,0.3184,unknown,wav,/usr/lib/x86_64-linux-gnu/libarchive.so.13.7.2
+8000,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.5987,0.2480,unknown,wav,/usr/lib/x86_64-linux-gnu/libarchive.so.13.7.2
+8001,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.8380,0.3379,unknown,wav,/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+8002,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.5754,0.3066,unknown,wav,/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+8003,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.7784,0.3477,unknown,wav,/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+8004,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,1.3413,0.0840,unknown,elf,/usr/bin/systemd-delta
+8005,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,3.7219,0.2734,unknown,elf,/usr/bin/systemd-delta
+8006,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.2413,0.9141,unknown,csv,/usr/bin/systemd-delta
+8007,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,4.3096,0.2031,unknown,wav,/usr/bin/dpkg-divert
+8008,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,4.6257,0.2207,unknown,elf,/usr/bin/dpkg-divert
+8009,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,4.5259,0.9453,unknown,xml,/usr/bin/dpkg-divert
+8010,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,5.1118,0.2070,unknown,wav,/usr/lib/x86_64-linux-gnu/libzbar.so.0.3.0
+8011,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,5.8407,0.2949,unknown,wav,/usr/lib/x86_64-linux-gnu/libzbar.so.0.3.0
+8012,elf,Linux program (ELF),elf,Linux program (ELF),0.9985,1,4.7739,0.1758,unknown,elf,/usr/lib/x86_64-linux-gnu/libzbar.so.0.3.0
+8013,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.8445,0.2578,unknown,elf,/usr/bin/dvicopy
+8014,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/dvicopy
+8015,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,1.1248,0.0234,unknown,elf,/usr/bin/dvicopy
+8016,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.6751,0.2578,unknown,wav,/usr/lib/x86_64-linux-gnu/libXmuu.so.1.0.0
+8017,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,4.6513,0.2031,unknown,elf,/usr/lib/x86_64-linux-gnu/libXmuu.so.1.0.0
+8018,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/lib/x86_64-linux-gnu/libXmuu.so.1.0.0
+8019,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.6141,0.2480,unknown,wav,/usr/bin/realpath
+8020,elf,Linux program (ELF),elf,Linux program (ELF),0.9985,1,5.4855,0.2930,unknown,wav,/usr/bin/realpath
+8021,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/realpath
+8022,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,3.7247,0.2734,unknown,elf,/usr/bin/groups
+8023,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.8729,0.2910,unknown,wav,/usr/bin/groups
+8024,elf,Linux program (ELF),elf,Linux program (ELF),0.9973,1,2.0651,0.1504,unknown,elf,/usr/bin/groups
+8025,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,5.7674,0.3477,unknown,wav,/usr/bin/grep
+8026,elf,Linux program (ELF),elf,Linux program (ELF),0.9985,1,5.6702,0.3477,unknown,wav,/usr/bin/grep
+8027,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/grep
+8028,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.7036,0.2539,unknown,wav,/usr/lib/x86_64-linux-gnu/libmd4c.so.0.4.8
+8029,elf,Linux program (ELF),elf,Linux program (ELF),0.9985,1,5.6439,0.2422,unknown,wav,/usr/lib/x86_64-linux-gnu/libmd4c.so.0.4.8
+8030,elf,Linux program (ELF),elf,Linux program (ELF),0.9971,1,3.3294,0.4453,unknown,bmp,/usr/lib/x86_64-linux-gnu/libmd4c.so.0.4.8
+8031,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.7987,0.3379,unknown,wav,/usr/bin/ninja
+8032,elf,Linux program (ELF),elf,Linux program (ELF),0.9985,1,5.4499,0.3164,unknown,wav,/usr/bin/ninja
+8033,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.4538,0.3770,unknown,elf,/usr/bin/ninja
+8034,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.7076,0.3496,unknown,wav,/usr/lib/x86_64-linux-gnu/libcairo-script-interpreter.so.2.11800.0
+8035,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.1811,0.2520,unknown,wav,/usr/lib/x86_64-linux-gnu/libcairo-script-interpreter.so.2.11800.0
+8036,elf,Linux program (ELF),elf,Linux program (ELF),0.9983,1,4.7765,0.1953,unknown,elf,/usr/lib/x86_64-linux-gnu/libcairo-script-interpreter.so.2.11800.0
+8037,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.9082,0.0137,unknown,elf,/usr/bin/x86_64-linux-gnu-ranlib
+8038,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.5230,0.2793,unknown,wav,/usr/bin/x86_64-linux-gnu-ranlib
+8039,elf,Linux program (ELF),elf,Linux program (ELF),0.9984,1,5.1766,0.2539,unknown,wav,/usr/bin/x86_64-linux-gnu-ranlib
+8040,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,2.7448,0.0723,unknown,elf,/usr/lib/x86_64-linux-gnu/libOpenNI2.so.0
+8041,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.4865,0.2773,unknown,wav,/usr/lib/x86_64-linux-gnu/libOpenNI2.so.0
+8042,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.4593,0.3398,unknown,elf,/usr/lib/x86_64-linux-gnu/libOpenNI2.so.0
+8043,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.6875,0.3379,unknown,wav,/usr/sbin/runuser
+8044,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.8225,0.3320,unknown,wav,/usr/sbin/runuser
+8045,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,5.4276,0.1992,unknown,wav,/usr/sbin/runuser
+8046,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.8196,0.2715,unknown,wav,/usr/lib/x86_64-linux-gnu/libtesseract.so.5.0.3
+8047,elf,Linux program (ELF),elf,Linux program (ELF),0.9983,1,5.9300,0.3672,unknown,wav,/usr/lib/x86_64-linux-gnu/libtesseract.so.5.0.3
+8048,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.3063,0.2285,unknown,wav,/usr/lib/x86_64-linux-gnu/libtesseract.so.5.0.3
+8049,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.7291,0.2734,unknown,wav,/usr/lib/x86_64-linux-gnu/liblldb-18.so.1
+8050,elf,Linux program (ELF),elf,Linux program (ELF),0.9984,1,5.6716,0.3711,unknown,wav,/usr/lib/x86_64-linux-gnu/liblldb-18.so.1
+8051,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.3243,0.2871,unknown,wav,/usr/lib/x86_64-linux-gnu/liblldb-18.so.1
+8052,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.5603,0.2090,unknown,wav,/usr/bin/journalctl
+8053,elf,Linux program (ELF),elf,Linux program (ELF),0.9983,1,5.6596,0.2168,unknown,wav,/usr/bin/journalctl
+8054,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.0417,0.2363,unknown,elf,/usr/bin/journalctl
+8055,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.5349,0.2520,unknown,wav,/usr/lib/x86_64-linux-gnu/libkmod.so.2.4.1
+8056,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.8167,0.2715,unknown,wav,/usr/lib/x86_64-linux-gnu/libkmod.so.2.4.1
+8057,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,4.5069,0.1621,unknown,elf,/usr/lib/x86_64-linux-gnu/libkmod.so.2.4.1
+8058,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/echo
+8059,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.8237,0.2949,unknown,wav,/usr/bin/echo
+8060,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,4.4736,0.9492,unknown,json,/usr/bin/echo
+8061,elf,Linux program (ELF),elf,Linux program (ELF),0.9988,1,5.6709,0.3379,unknown,wav,/usr/bin/redis-check-rdb
+8062,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.8948,0.2559,unknown,wav,/usr/bin/redis-check-rdb
+8063,elf,Linux program (ELF),csv,CSV table,0.9983,0,4.5494,0.9863,unknown,txt,/usr/bin/redis-check-rdb
+8064,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/uptftopl
+8065,elf,Linux program (ELF),elf,Linux program (ELF),0.9986,1,5.6160,0.2734,unknown,elf,/usr/bin/uptftopl
+8066,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,1.5374,0.0449,unknown,elf,/usr/bin/uptftopl
+8067,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,5.5619,0.2871,unknown,wav,/usr/bin/qt-faststart
+8068,elf,Linux program (ELF),elf,Linux program (ELF),0.9987,1,1.8063,0.0508,unknown,elf,/usr/bin/qt-faststart
+8069,elf,Linux program (ELF),elf,Linux program (ELF),0.9989,1,0.0000,0.0000,unknown,elf,/usr/bin/qt-faststart
+8070,txt,Plain text,txt,Plain text,0.9989,1,4.5680,1.0000,unknown,txt,txt-test-000
+8071,txt,Plain text,html,Web page (HTML),0.9707,0,4.2373,1.0000,unknown,txt,txt-test-000
+8072,txt,Plain text,txt,Plain text,0.9989,1,4.5062,1.0000,unknown,txt,txt-test-000
+8073,txt,Plain text,txt,Plain text,0.6942,1,5.0085,1.0000,unknown,csv,txt-test-001
+8074,txt,Plain text,txt,Plain text,0.9989,1,4.8722,1.0000,unknown,csv,txt-test-001
+8075,txt,Plain text,txt,Plain text,0.9359,1,4.5686,0.9922,unknown,html,txt-test-001
+8076,txt,Plain text,txt,Plain text,0.9989,1,4.4505,1.0000,unknown,txt,txt-test-002
+8077,txt,Plain text,txt,Plain text,0.9989,1,4.7221,1.0000,unknown,html,txt-test-002
+8078,txt,Plain text,txt,Plain text,0.9989,1,5.2041,1.0000,unknown,csv,txt-test-002
+8079,txt,Plain text,html,Web page (HTML),0.9926,0,4.6542,1.0000,unknown,html,txt-test-003
+8080,txt,Plain text,html,Web page (HTML),0.8958,0,4.5300,1.0000,unknown,txt,txt-test-003
+8081,txt,Plain text,txt,Plain text,0.9977,1,4.8961,1.0000,unknown,csv,txt-test-003
+8082,txt,Plain text,txt,Plain text,0.9989,1,4.4727,1.0000,unknown,txt,txt-test-004
+8083,txt,Plain text,txt,Plain text,0.9988,1,5.1311,1.0000,unknown,csv,txt-test-004
+8084,txt,Plain text,txt,Plain text,0.9989,1,4.3910,1.0000,unknown,txt,txt-test-004
+8085,txt,Plain text,txt,Plain text,0.9989,1,5.0092,1.0000,unknown,xml,txt-test-005
+8086,txt,Plain text,txt,Plain text,0.9988,1,4.3014,1.0000,unknown,txt,txt-test-005
+8087,txt,Plain text,txt,Plain text,0.9176,1,4.6114,0.9844,unknown,html,txt-test-005
+8088,txt,Plain text,html,Web page (HTML),0.9266,0,4.9248,1.0000,json,html,txt-test-006
+8089,txt,Plain text,html,Web page (HTML),0.9743,0,5.0311,0.9961,unknown,html,txt-test-006
+8090,txt,Plain text,txt,Plain text,0.9981,1,4.5021,1.0000,unknown,txt,txt-test-006
+8091,txt,Plain text,txt,Plain text,0.9978,1,4.6430,1.0000,unknown,html,txt-test-007
+8092,txt,Plain text,html,Web page (HTML),0.9408,0,4.2532,1.0000,unknown,json,txt-test-007
+8093,txt,Plain text,txt,Plain text,0.9989,1,4.9840,1.0000,unknown,csv,txt-test-007
+8094,txt,Plain text,txt,Plain text,0.9989,1,4.5535,1.0000,unknown,txt,txt-test-008
+8095,txt,Plain text,txt,Plain text,0.8290,1,4.2417,1.0000,unknown,txt,txt-test-008
+8096,txt,Plain text,html,Web page (HTML),0.9488,0,4.2879,1.0000,unknown,txt,txt-test-008
+8097,txt,Plain text,txt,Plain text,0.9989,1,4.6708,1.0000,unknown,html,txt-test-009
+8098,txt,Plain text,txt,Plain text,0.9985,1,4.5510,0.9961,unknown,json,txt-test-009
+8099,txt,Plain text,txt,Plain text,0.9884,1,4.2033,1.0000,unknown,txt,txt-test-009
+8100,txt,Plain text,txt,Plain text,0.9989,1,4.6742,1.0000,unknown,html,txt-test-010
+8101,txt,Plain text,txt,Plain text,0.9989,1,4.2645,1.0000,unknown,txt,txt-test-010
+8102,txt,Plain text,html,Web page (HTML),0.9966,0,4.3137,1.0000,unknown,txt,txt-test-010
+8103,txt,Plain text,txt,Plain text,0.9989,1,4.7107,1.0000,unknown,html,txt-test-011
+8104,txt,Plain text,txt,Plain text,0.9989,1,5.1448,1.0000,unknown,csv,txt-test-011
+8105,txt,Plain text,txt,Plain text,0.9375,1,4.6011,0.9883,unknown,html,txt-test-011
+8106,txt,Plain text,txt,Plain text,0.9989,1,4.2501,1.0000,unknown,txt,txt-test-012
+8107,txt,Plain text,txt,Plain text,0.9987,1,4.7535,1.0000,unknown,html,txt-test-012
+8108,txt,Plain text,html,Web page (HTML),0.7370,0,4.2949,1.0000,unknown,txt,txt-test-012
+8109,txt,Plain text,txt,Plain text,0.8318,1,4.4264,1.0000,unknown,txt,txt-test-013
+8110,txt,Plain text,txt,Plain text,0.5218,1,4.3886,1.0000,unknown,txt,txt-test-013
+8111,txt,Plain text,txt,Plain text,0.9985,1,4.7594,1.0000,unknown,html,txt-test-013
+8112,txt,Plain text,txt,Plain text,0.9989,1,4.7967,1.0000,unknown,html,txt-test-014
+8113,txt,Plain text,txt,Plain text,0.9980,1,4.7162,1.0000,unknown,html,txt-test-014
+8114,txt,Plain text,txt,Plain text,0.9980,1,4.6152,0.9961,unknown,html,txt-test-014
+8115,txt,Plain text,txt,Plain text,0.9989,1,4.6535,1.0000,unknown,html,txt-test-015
+8116,txt,Plain text,txt,Plain text,0.9989,1,4.3423,1.0000,unknown,txt,txt-test-015
+8117,txt,Plain text,txt,Plain text,0.9989,1,4.3657,1.0000,unknown,txt,txt-test-015
+8118,txt,Plain text,txt,Plain text,0.9989,1,4.4019,1.0000,unknown,txt,txt-test-016
+8119,txt,Plain text,txt,Plain text,0.9987,1,4.2292,1.0000,unknown,txt,txt-test-016
+8120,txt,Plain text,txt,Plain text,0.8895,1,4.2663,1.0000,unknown,txt,txt-test-016
+8121,txt,Plain text,txt,Plain text,0.9987,1,4.2463,1.0000,unknown,txt,txt-test-017
+8122,txt,Plain text,txt,Plain text,0.9946,1,4.4069,0.9922,unknown,txt,txt-test-017
+8123,txt,Plain text,txt,Plain text,0.9963,1,4.7020,0.9902,unknown,html,txt-test-017
+8124,txt,Plain text,txt,Plain text,0.9989,1,4.7949,1.0000,unknown,csv,txt-test-018
+8125,txt,Plain text,html,Web page (HTML),0.5130,0,4.3416,1.0000,unknown,txt,txt-test-018
+8126,txt,Plain text,txt,Plain text,0.9949,1,4.5099,1.0000,unknown,txt,txt-test-018
+8127,txt,Plain text,txt,Plain text,0.9989,1,4.4895,1.0000,unknown,txt,txt-test-019
+8128,txt,Plain text,txt,Plain text,0.9989,1,4.6145,1.0000,unknown,html,txt-test-019
+8129,txt,Plain text,zip,ZIP archive,0.2344,0,4.7124,0.9922,unknown,html,txt-test-019
+8130,txt,Plain text,html,Web page (HTML),0.4750,0,4.7498,0.9922,unknown,html,txt-test-020
+8131,txt,Plain text,html,Web page (HTML),0.8630,0,4.5643,0.9922,unknown,html,txt-test-020
+8132,txt,Plain text,html,Web page (HTML),0.9477,0,4.5617,1.0000,unknown,html,txt-test-020
+8133,txt,Plain text,html,Web page (HTML),0.9402,0,4.2135,1.0000,unknown,txt,txt-test-021
+8134,txt,Plain text,html,Web page (HTML),0.6030,0,4.2436,1.0000,unknown,txt,txt-test-021
+8135,txt,Plain text,txt,Plain text,0.9976,1,4.2394,1.0000,unknown,txt,txt-test-021
+8136,txt,Plain text,txt,Plain text,0.9989,1,4.5353,1.0000,unknown,txt,txt-test-022
+8137,txt,Plain text,txt,Plain text,0.9989,1,5.0408,1.0000,unknown,xml,txt-test-022
+8138,txt,Plain text,txt,Plain text,0.9989,1,4.7362,1.0000,unknown,html,txt-test-022
+8139,txt,Plain text,txt,Plain text,0.9989,1,4.5594,1.0000,unknown,txt,txt-test-023
+8140,txt,Plain text,txt,Plain text,0.9989,1,4.9415,1.0000,unknown,csv,txt-test-023
+8141,txt,Plain text,txt,Plain text,0.9989,1,4.8479,1.0000,unknown,html,txt-test-023
+8142,txt,Plain text,txt,Plain text,0.9989,1,4.2657,1.0000,unknown,txt,txt-test-024
+8143,txt,Plain text,txt,Plain text,0.8569,1,4.7447,0.9922,unknown,html,txt-test-024
+8144,txt,Plain text,html,Web page (HTML),0.8802,0,4.6219,0.9805,unknown,html,txt-test-024
+8145,txt,Plain text,txt,Plain text,0.9989,1,4.6380,1.0000,unknown,html,txt-test-025
+8146,txt,Plain text,txt,Plain text,0.7363,1,4.2700,1.0000,unknown,txt,txt-test-025
+8147,txt,Plain text,html,Web page (HTML),0.9721,0,4.3820,1.0000,unknown,txt,txt-test-025
+8148,txt,Plain text,txt,Plain text,0.9989,1,4.3692,1.0000,unknown,txt,txt-test-026
+8149,txt,Plain text,html,Web page (HTML),0.9987,0,4.2452,1.0000,unknown,json,txt-test-026
+8150,txt,Plain text,txt,Plain text,0.9987,1,4.3186,1.0000,unknown,txt,txt-test-026
+8151,txt,Plain text,txt,Plain text,0.9989,1,4.4714,1.0000,unknown,txt,txt-test-027
+8152,txt,Plain text,txt,Plain text,0.9989,1,4.8820,1.0000,unknown,html,txt-test-027
+8153,txt,Plain text,txt,Plain text,0.9989,1,4.4682,1.0000,unknown,txt,txt-test-027
+8154,txt,Plain text,txt,Plain text,0.9989,1,4.5842,1.0000,unknown,html,txt-test-028
+8155,txt,Plain text,txt,Plain text,0.9982,1,4.3378,1.0000,unknown,txt,txt-test-028
+8156,txt,Plain text,txt,Plain text,0.9989,1,5.0775,1.0000,unknown,xml,txt-test-028
+8157,txt,Plain text,txt,Plain text,0.9986,1,4.4884,1.0000,unknown,txt,txt-test-029
+8158,txt,Plain text,txt,Plain text,0.9928,1,4.6796,0.9902,unknown,html,txt-test-029
+8159,txt,Plain text,txt,Plain text,0.9981,1,4.6141,0.9844,unknown,html,txt-test-029
+8160,txt,Plain text,txt,Plain text,0.9989,1,5.0830,1.0000,unknown,xml,txt-test-030
+8161,txt,Plain text,html,Web page (HTML),0.8839,0,4.6678,0.9961,unknown,html,txt-test-030
+8162,txt,Plain text,html,Web page (HTML),0.7398,0,4.6061,0.9961,unknown,html,txt-test-030
+8163,txt,Plain text,txt,Plain text,0.9989,1,4.6593,1.0000,unknown,html,txt-test-031
+8164,txt,Plain text,txt,Plain text,0.9989,1,4.5777,1.0000,unknown,txt,txt-test-031
+8165,txt,Plain text,txt,Plain text,0.9989,1,4.2216,1.0000,unknown,txt,txt-test-031
+8166,txt,Plain text,txt,Plain text,0.9989,1,4.6474,1.0000,unknown,csv,txt-test-032
+8167,txt,Plain text,txt,Plain text,0.9960,1,4.4561,0.9922,unknown,txt,txt-test-032
+8168,txt,Plain text,txt,Plain text,0.9981,1,4.5257,0.9902,unknown,txt,txt-test-032
+8169,txt,Plain text,txt,Plain text,0.9989,1,4.3209,1.0000,unknown,txt,txt-test-033
+8170,txt,Plain text,txt,Plain text,0.9989,1,4.2896,1.0000,unknown,txt,txt-test-033
+8171,txt,Plain text,txt,Plain text,0.9989,1,4.4260,1.0000,unknown,txt,txt-test-033
+8172,txt,Plain text,txt,Plain text,0.9769,1,4.2215,1.0000,unknown,txt,txt-test-034
+8173,txt,Plain text,txt,Plain text,0.9970,1,4.1766,1.0000,unknown,txt,txt-test-034
+8174,txt,Plain text,txt,Plain text,0.9823,1,4.3004,1.0000,unknown,txt,txt-test-034
+8175,txt,Plain text,txt,Plain text,0.9987,1,4.6890,0.9922,unknown,html,txt-test-035
+8176,txt,Plain text,txt,Plain text,0.9978,1,4.5987,0.9766,unknown,txt,txt-test-035
+8177,txt,Plain text,txt,Plain text,0.8168,1,4.7611,0.9941,unknown,html,txt-test-035
+8178,txt,Plain text,txt,Plain text,0.9981,1,4.4730,0.9961,unknown,txt,txt-test-036
+8179,txt,Plain text,txt,Plain text,0.9959,1,4.6235,0.9844,unknown,html,txt-test-036
+8180,txt,Plain text,txt,Plain text,0.9967,1,4.6926,0.9922,unknown,html,txt-test-036
+8181,txt,Plain text,txt,Plain text,0.9987,1,4.1675,1.0000,unknown,json,txt-test-037
+8182,txt,Plain text,txt,Plain text,0.9900,1,4.0716,1.0000,unknown,txt,txt-test-037
+8183,txt,Plain text,html,Web page (HTML),0.9988,0,4.2716,1.0000,unknown,txt,txt-test-037
+8184,txt,Plain text,txt,Plain text,0.9989,1,4.5897,1.0000,unknown,csv,txt-test-038
+8185,txt,Plain text,txt,Plain text,0.9989,1,4.8311,0.9961,unknown,html,txt-test-038
+8186,txt,Plain text,html,Web page (HTML),0.6903,0,4.6369,0.9961,unknown,html,txt-test-038
+8187,txt,Plain text,txt,Plain text,0.9989,1,4.9392,1.0000,unknown,csv,txt-test-039
+8188,txt,Plain text,txt,Plain text,0.9989,1,4.9048,1.0000,unknown,html,txt-test-039
+8189,txt,Plain text,txt,Plain text,0.9365,1,4.6036,0.9961,unknown,html,txt-test-039
+8190,txt,Plain text,html,Web page (HTML),0.9935,0,4.2631,1.0000,unknown,txt,txt-test-040
+8191,txt,Plain text,txt,Plain text,0.9537,1,4.3015,1.0000,unknown,txt,txt-test-040
+8192,txt,Plain text,txt,Plain text,0.9905,1,4.2594,1.0000,unknown,txt,txt-test-040
+8193,txt,Plain text,txt,Plain text,0.9989,1,4.6597,1.0000,unknown,html,txt-test-041
+8194,txt,Plain text,txt,Plain text,0.9989,1,4.5682,1.0000,unknown,txt,txt-test-041
+8195,txt,Plain text,txt,Plain text,0.9988,1,4.2316,1.0000,unknown,json,txt-test-041
+8196,txt,Plain text,txt,Plain text,0.9989,1,4.2895,1.0000,unknown,txt,txt-test-042
+8197,txt,Plain text,txt,Plain text,0.9615,1,4.7207,0.9922,unknown,html,txt-test-042
+8198,txt,Plain text,html,Web page (HTML),0.8714,0,4.4922,0.9961,unknown,txt,txt-test-042
+8199,txt,Plain text,txt,Plain text,0.9989,1,4.5992,1.0000,unknown,html,txt-test-043
+8200,txt,Plain text,txt,Plain text,0.9989,1,4.3750,1.0000,unknown,txt,txt-test-043
+8201,txt,Plain text,txt,Plain text,0.9989,1,4.7974,1.0000,unknown,html,txt-test-043
+8202,txt,Plain text,txt,Plain text,0.9989,1,4.3854,1.0000,unknown,txt,txt-test-044
+8203,txt,Plain text,txt,Plain text,0.9989,1,4.4893,1.0000,unknown,txt,txt-test-044
+8204,txt,Plain text,txt,Plain text,0.9989,1,4.3523,1.0000,unknown,txt,txt-test-044
+8205,txt,Plain text,txt,Plain text,0.9989,1,5.0596,1.0000,unknown,xml,txt-test-045
+8206,txt,Plain text,txt,Plain text,0.8852,1,4.7715,1.0000,unknown,html,txt-test-045
+8207,txt,Plain text,txt,Plain text,0.5121,1,4.3536,1.0000,unknown,txt,txt-test-045
+8208,txt,Plain text,txt,Plain text,0.9989,1,4.7324,1.0000,unknown,html,txt-test-046
+8209,txt,Plain text,txt,Plain text,0.9989,1,5.0260,1.0000,unknown,csv,txt-test-046
+8210,txt,Plain text,txt,Plain text,0.9989,1,4.6128,1.0000,unknown,html,txt-test-046
+8211,txt,Plain text,txt,Plain text,0.9989,1,4.8460,1.0000,unknown,html,txt-test-047
+8212,txt,Plain text,txt,Plain text,0.9178,1,4.1575,1.0000,unknown,json,txt-test-047
+8213,txt,Plain text,txt,Plain text,0.9989,1,5.0487,1.0000,unknown,xml,txt-test-047
+8214,txt,Plain text,html,Web page (HTML),0.9837,0,5.0367,1.0000,unknown,xml,txt-test-048
+8215,txt,Plain text,txt,Plain text,0.9989,1,4.6554,1.0000,unknown,html,txt-test-048
+8216,txt,Plain text,txt,Plain text,0.9989,1,4.3952,1.0000,unknown,txt,txt-test-048
+8217,txt,Plain text,txt,Plain text,0.9989,1,4.5628,1.0000,unknown,txt,txt-test-049
+8218,txt,Plain text,txt,Plain text,0.9989,1,4.3899,1.0000,unknown,txt,txt-test-049
+8219,txt,Plain text,txt,Plain text,0.9989,1,4.8701,1.0000,unknown,html,txt-test-049
+8220,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3344,1.0000,unknown,txt,html-test-000
+8221,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3967,1.0000,unknown,txt,html-test-000
+8222,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5862,1.0000,unknown,html,html-test-000
+8223,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.8838,1.0000,unknown,html,html-test-001
+8224,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.2667,1.0000,unknown,txt,html-test-001
+8225,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3276,1.0000,unknown,txt,html-test-001
+8226,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9270,1.0000,unknown,html,html-test-002
+8227,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3944,1.0000,unknown,txt,html-test-002
+8228,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6175,1.0000,unknown,html,html-test-002
+8229,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5886,1.0000,unknown,html,html-test-003
+8230,html,Web page (HTML),html,Web page (HTML),0.9988,1,4.8462,1.0000,unknown,html,html-test-003
+8231,html,Web page (HTML),txt,Plain text,0.5602,0,4.7015,1.0000,unknown,html,html-test-003
+8232,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7601,1.0000,unknown,html,html-test-004
+8233,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6335,1.0000,unknown,html,html-test-004
+8234,html,Web page (HTML),html,Web page (HTML),0.9983,1,4.3003,1.0000,unknown,json,html-test-004
+8235,html,Web page (HTML),txt,Plain text,0.7993,0,4.5419,0.9883,unknown,txt,html-test-005
+8236,html,Web page (HTML),txt,Plain text,0.9902,0,4.6410,0.9883,unknown,html,html-test-005
+8237,html,Web page (HTML),txt,Plain text,0.9411,0,4.6094,0.9941,unknown,html,html-test-005
+8238,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5807,1.0000,unknown,txt,html-test-006
+8239,html,Web page (HTML),html,Web page (HTML),0.9981,1,4.1404,1.0000,unknown,txt,html-test-006
+8240,html,Web page (HTML),txt,Plain text,0.8625,0,4.3230,1.0000,unknown,txt,html-test-006
+8241,html,Web page (HTML),txt,Plain text,0.7814,0,3.8551,1.0000,unknown,txt,html-test-007
+8242,html,Web page (HTML),html,Web page (HTML),0.9988,1,4.7856,1.0000,unknown,csv,html-test-007
+8243,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5714,1.0000,unknown,txt,html-test-007
+8244,html,Web page (HTML),html,Web page (HTML),0.9885,1,4.2120,1.0000,unknown,txt,html-test-008
+8245,html,Web page (HTML),html,Web page (HTML),0.5772,1,4.2246,1.0000,unknown,txt,html-test-008
+8246,html,Web page (HTML),txt,Plain text,0.9987,0,4.3532,1.0000,unknown,txt,html-test-008
+8247,html,Web page (HTML),zip,ZIP archive,0.2370,0,4.3357,1.0000,unknown,txt,html-test-009
+8248,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9797,1.0000,unknown,xml,html-test-009
+8249,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7667,1.0000,unknown,html,html-test-009
+8250,html,Web page (HTML),txt,Plain text,0.9982,0,4.2817,1.0000,unknown,txt,html-test-010
+8251,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.4137,1.0000,unknown,txt,html-test-010
+8252,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6066,1.0000,unknown,html,html-test-010
+8253,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9615,1.0000,unknown,html,html-test-011
+8254,html,Web page (HTML),txt,Plain text,0.9975,0,4.4957,0.9961,unknown,txt,html-test-011
+8255,html,Web page (HTML),txt,Plain text,0.9540,0,4.6098,0.9941,unknown,html,html-test-011
+8256,html,Web page (HTML),html,Web page (HTML),0.9974,1,4.9909,1.0000,unknown,html,html-test-012
+8257,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3202,1.0000,unknown,txt,html-test-012
+8258,html,Web page (HTML),txt,Plain text,0.9078,0,5.0353,0.9961,unknown,html,html-test-012
+8259,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9824,1.0000,unknown,html,html-test-013
+8260,html,Web page (HTML),html,Web page (HTML),0.8566,1,5.0262,1.0000,unknown,xml,html-test-013
+8261,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.2948,1.0000,unknown,txt,html-test-013
+8262,html,Web page (HTML),html,Web page (HTML),0.8596,1,4.4012,1.0000,unknown,txt,html-test-014
+8263,html,Web page (HTML),html,Web page (HTML),0.9985,1,5.0517,1.0000,unknown,xml,html-test-014
+8264,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.4834,1.0000,unknown,txt,html-test-014
+8265,html,Web page (HTML),txt,Plain text,0.7935,0,4.3530,1.0000,unknown,txt,html-test-015
+8266,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.2042,1.0000,unknown,xml,html-test-015
+8267,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6145,1.0000,unknown,json,html-test-015
+8268,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.1477,1.0000,unknown,csv,html-test-016
+8269,html,Web page (HTML),txt,Plain text,0.8994,0,4.9153,1.0000,unknown,html,html-test-016
+8270,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.0380,1.0000,unknown,csv,html-test-016
+8271,html,Web page (HTML),html,Web page (HTML),0.8885,1,5.0447,1.0000,unknown,html,html-test-017
+8272,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5696,1.0000,unknown,txt,html-test-017
+8273,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7558,1.0000,unknown,html,html-test-017
+8274,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.2931,1.0000,unknown,txt,html-test-018
+8275,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3445,1.0000,unknown,txt,html-test-018
+8276,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7922,1.0000,unknown,csv,html-test-018
+8277,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.0172,1.0000,unknown,csv,html-test-019
+8278,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.4483,1.0000,unknown,json,html-test-019
+8279,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7985,1.0000,unknown,html,html-test-019
+8280,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6740,1.0000,unknown,json,html-test-020
+8281,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7056,1.0000,unknown,html,html-test-020
+8282,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7093,1.0000,unknown,html,html-test-020
+8283,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5470,1.0000,unknown,txt,html-test-021
+8284,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.0162,1.0000,unknown,xml,html-test-021
+8285,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6625,1.0000,unknown,html,html-test-021
+8286,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.8714,1.0000,unknown,html,html-test-022
+8287,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7349,1.0000,unknown,html,html-test-022
+8288,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6260,1.0000,unknown,html,html-test-022
+8289,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7594,1.0000,unknown,html,html-test-023
+8290,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7581,1.0000,unknown,html,html-test-023
+8291,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9273,0.9961,unknown,xml,html-test-023
+8292,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9319,1.0000,unknown,html,html-test-024
+8293,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.0453,1.0000,unknown,xml,html-test-024
+8294,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6760,1.0000,unknown,html,html-test-024
+8295,html,Web page (HTML),txt,Plain text,0.5535,0,5.0615,0.9961,unknown,html,html-test-025
+8296,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9072,1.0000,unknown,html,html-test-025
+8297,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.8307,1.0000,unknown,html,html-test-025
+8298,html,Web page (HTML),html,Web page (HTML),0.6367,1,4.4026,1.0000,unknown,txt,html-test-026
+8299,html,Web page (HTML),txt,Plain text,0.7971,0,4.2424,1.0000,unknown,txt,html-test-026
+8300,html,Web page (HTML),txt,Plain text,0.9950,0,4.2016,1.0000,unknown,txt,html-test-026
+8301,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.8439,1.0000,unknown,html,html-test-027
+8302,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9175,1.0000,unknown,html,html-test-027
+8303,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7318,1.0000,unknown,html,html-test-027
+8304,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3457,1.0000,unknown,txt,html-test-028
+8305,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6293,1.0000,unknown,html,html-test-028
+8306,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.8158,1.0000,unknown,html,html-test-028
+8307,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6949,1.0000,unknown,html,html-test-029
+8308,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6559,1.0000,unknown,html,html-test-029
+8309,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9197,1.0000,unknown,html,html-test-029
+8310,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6386,1.0000,unknown,html,html-test-030
+8311,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5906,1.0000,unknown,html,html-test-030
+8312,html,Web page (HTML),html,Web page (HTML),0.9988,1,4.6015,1.0000,unknown,csv,html-test-030
+8313,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.4414,1.0000,unknown,txt,html-test-031
+8314,html,Web page (HTML),html,Web page (HTML),0.2951,1,4.9101,1.0000,unknown,csv,html-test-031
+8315,html,Web page (HTML),txt,Plain text,0.7975,0,4.2280,1.0000,unknown,json,html-test-031
+8316,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3216,1.0000,unknown,txt,html-test-032
+8317,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3580,1.0000,unknown,txt,html-test-032
+8318,html,Web page (HTML),html,Web page (HTML),0.9938,1,4.1616,1.0000,unknown,json,html-test-032
+8319,html,Web page (HTML),txt,Plain text,0.9980,0,4.1066,1.0000,unknown,txt,html-test-033
+8320,html,Web page (HTML),html,Web page (HTML),0.4935,1,4.1604,1.0000,unknown,txt,html-test-033
+8321,html,Web page (HTML),txt,Plain text,0.9931,0,4.1515,1.0000,unknown,txt,html-test-033
+8322,html,Web page (HTML),txt,Plain text,0.9835,0,4.2323,1.0000,unknown,json,html-test-034
+8323,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.0907,1.0000,unknown,xml,html-test-034
+8324,html,Web page (HTML),html,Web page (HTML),0.9985,1,5.0094,1.0000,unknown,xml,html-test-034
+8325,html,Web page (HTML),txt,Plain text,0.5972,0,4.2657,1.0000,unknown,json,html-test-035
+8326,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.1013,1.0000,unknown,html,html-test-035
+8327,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5970,1.0000,unknown,html,html-test-035
+8328,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7175,1.0000,unknown,html,html-test-036
+8329,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9533,1.0000,unknown,html,html-test-036
+8330,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.2231,1.0000,unknown,xml,html-test-036
+8331,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9769,1.0000,unknown,html,html-test-037
+8332,html,Web page (HTML),html,Web page (HTML),0.7705,1,4.6900,1.0000,unknown,html,html-test-037
+8333,html,Web page (HTML),txt,Plain text,0.7044,0,4.5365,1.0000,unknown,txt,html-test-037
+8334,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7739,1.0000,unknown,html,html-test-038
+8335,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9406,0.9961,unknown,csv,html-test-038
+8336,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5413,1.0000,unknown,txt,html-test-038
+8337,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7652,1.0000,unknown,html,html-test-039
+8338,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.0861,1.0000,unknown,csv,html-test-039
+8339,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.1954,1.0000,unknown,csv,html-test-039
+8340,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5706,1.0000,unknown,txt,html-test-040
+8341,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.4938,1.0000,unknown,txt,html-test-040
+8342,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6857,1.0000,unknown,html,html-test-040
+8343,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.0970,1.0000,unknown,xml,html-test-041
+8344,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.5585,1.0000,unknown,txt,html-test-041
+8345,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.4288,1.0000,unknown,txt,html-test-041
+8346,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9879,1.0000,unknown,csv,html-test-042
+8347,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.8149,1.0000,unknown,html,html-test-042
+8348,html,Web page (HTML),html,Web page (HTML),0.9986,1,5.1328,1.0000,unknown,csv,html-test-042
+8349,html,Web page (HTML),html,Web page (HTML),0.9970,1,4.1569,1.0000,unknown,txt,html-test-043
+8350,html,Web page (HTML),html,Web page (HTML),0.9820,1,4.4332,1.0000,unknown,txt,html-test-043
+8351,html,Web page (HTML),html,Web page (HTML),0.8930,1,4.2535,1.0000,unknown,txt,html-test-043
+8352,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.1547,1.0000,unknown,csv,html-test-044
+8353,html,Web page (HTML),html,Web page (HTML),0.9984,1,4.2349,1.0000,unknown,json,html-test-044
+8354,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3275,1.0000,unknown,json,html-test-044
+8355,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.2464,1.0000,unknown,csv,html-test-045
+8356,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9787,1.0000,unknown,xml,html-test-045
+8357,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.9107,1.0000,unknown,html,html-test-045
+8358,html,Web page (HTML),html,Web page (HTML),0.7816,1,4.2381,1.0000,unknown,txt,html-test-046
+8359,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6404,1.0000,unknown,html,html-test-046
+8360,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6464,1.0000,unknown,html,html-test-046
+8361,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.7227,1.0000,unknown,html,html-test-047
+8362,html,Web page (HTML),txt,Plain text,0.8514,0,4.7161,1.0000,unknown,html,html-test-047
+8363,html,Web page (HTML),html,Web page (HTML),0.9988,1,4.9758,1.0000,unknown,xml,html-test-047
+8364,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.3199,1.0000,unknown,txt,html-test-048
+8365,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.8856,1.0000,unknown,html,html-test-048
+8366,html,Web page (HTML),html,Web page (HTML),0.9989,1,5.0217,1.0000,unknown,csv,html-test-048
+8367,html,Web page (HTML),html,Web page (HTML),0.9989,1,4.6421,1.0000,unknown,html,html-test-049
+8368,html,Web page (HTML),txt,Plain text,0.9829,0,4.1697,1.0000,unknown,txt,html-test-049
+8369,html,Web page (HTML),txt,Plain text,0.9874,0,4.2589,1.0000,unknown,txt,html-test-049
+8370,json,JSON data,json,JSON data,0.9989,1,3.4768,1.0000,unknown,json,json-test-000
+8371,json,JSON data,json,JSON data,0.9989,1,3.3421,1.0000,unknown,json,json-test-000
+8372,json,JSON data,json,JSON data,0.9989,1,3.3370,1.0000,unknown,json,json-test-000
+8373,json,JSON data,json,JSON data,0.9989,1,3.9222,1.0000,unknown,json,json-test-001
+8374,json,JSON data,json,JSON data,0.9989,1,4.1311,1.0000,unknown,json,json-test-001
+8375,json,JSON data,json,JSON data,0.9989,1,4.0094,1.0000,unknown,json,json-test-001
+8376,json,JSON data,json,JSON data,0.9989,1,3.9631,1.0000,unknown,json,json-test-002
+8377,json,JSON data,json,JSON data,0.9989,1,4.1699,1.0000,unknown,json,json-test-002
+8378,json,JSON data,json,JSON data,0.9989,1,3.9136,1.0000,unknown,json,json-test-002
+8379,json,JSON data,json,JSON data,0.9989,1,3.7994,1.0000,unknown,json,json-test-003
+8380,json,JSON data,json,JSON data,0.9989,1,3.8747,1.0000,unknown,json,json-test-003
+8381,json,JSON data,json,JSON data,0.9989,1,3.7762,1.0000,unknown,json,json-test-003
+8382,json,JSON data,json,JSON data,0.9989,1,4.6806,1.0000,unknown,xml,json-test-004
+8383,json,JSON data,json,JSON data,0.9989,1,4.7842,1.0000,unknown,xml,json-test-004
+8384,json,JSON data,json,JSON data,0.9989,1,4.7728,1.0000,unknown,xml,json-test-004
+8385,json,JSON data,json,JSON data,0.9989,1,4.7682,1.0000,unknown,xml,json-test-005
+8386,json,JSON data,json,JSON data,0.9989,1,4.7650,1.0000,unknown,csv,json-test-005
+8387,json,JSON data,json,JSON data,0.9989,1,4.7111,1.0000,unknown,csv,json-test-005
+8388,json,JSON data,json,JSON data,0.9989,1,4.4104,1.0000,unknown,json,json-test-006
+8389,json,JSON data,json,JSON data,0.9989,1,4.3111,1.0000,unknown,json,json-test-006
+8390,json,JSON data,json,JSON data,0.9989,1,4.3025,1.0000,unknown,json,json-test-006
+8391,json,JSON data,json,JSON data,0.9989,1,4.3460,1.0000,unknown,json,json-test-007
+8392,json,JSON data,json,JSON data,0.9989,1,4.4133,1.0000,unknown,json,json-test-007
+8393,json,JSON data,json,JSON data,0.9989,1,4.3079,1.0000,unknown,json,json-test-007
+8394,json,JSON data,json,JSON data,0.9989,1,4.7452,1.0000,unknown,csv,json-test-008
+8395,json,JSON data,json,JSON data,0.9989,1,4.7071,1.0000,unknown,xml,json-test-008
+8396,json,JSON data,json,JSON data,0.9989,1,4.7837,1.0000,unknown,csv,json-test-008
+8397,json,JSON data,json,JSON data,0.9989,1,4.3058,1.0000,unknown,json,json-test-009
+8398,json,JSON data,json,JSON data,0.9989,1,4.3818,1.0000,unknown,json,json-test-009
+8399,json,JSON data,json,JSON data,0.9989,1,4.3334,1.0000,unknown,json,json-test-009
+8400,json,JSON data,json,JSON data,0.9989,1,3.3174,1.0000,unknown,json,json-test-010
+8401,json,JSON data,json,JSON data,0.9989,1,3.5461,1.0000,unknown,json,json-test-010
+8402,json,JSON data,json,JSON data,0.9989,1,3.4826,1.0000,unknown,json,json-test-010
+8403,json,JSON data,json,JSON data,0.9989,1,3.4004,1.0000,unknown,json,json-test-011
+8404,json,JSON data,json,JSON data,0.9989,1,3.4289,1.0000,unknown,json,json-test-011
+8405,json,JSON data,json,JSON data,0.9989,1,3.2840,1.0000,unknown,json,json-test-011
+8406,json,JSON data,json,JSON data,0.9989,1,4.3756,1.0000,unknown,json,json-test-012
+8407,json,JSON data,json,JSON data,0.9989,1,4.3140,1.0000,unknown,json,json-test-012
+8408,json,JSON data,json,JSON data,0.9989,1,4.3393,1.0000,unknown,json,json-test-012
+8409,json,JSON data,json,JSON data,0.9989,1,3.8132,1.0000,unknown,json,json-test-013
+8410,json,JSON data,json,JSON data,0.9989,1,3.7883,1.0000,unknown,json,json-test-013
+8411,json,JSON data,json,JSON data,0.9989,1,3.7172,1.0000,unknown,json,json-test-013
+8412,json,JSON data,json,JSON data,0.9989,1,4.3714,1.0000,unknown,json,json-test-014
+8413,json,JSON data,json,JSON data,0.9989,1,4.2710,1.0000,unknown,json,json-test-014
+8414,json,JSON data,json,JSON data,0.9989,1,4.3561,1.0000,unknown,json,json-test-014
+8415,json,JSON data,json,JSON data,0.9989,1,4.0741,1.0000,unknown,json,json-test-015
+8416,json,JSON data,json,JSON data,0.9989,1,4.1670,1.0000,unknown,json,json-test-015
+8417,json,JSON data,json,JSON data,0.9989,1,4.0586,1.0000,unknown,json,json-test-015
+8418,json,JSON data,json,JSON data,0.9989,1,4.3792,1.0000,unknown,json,json-test-016
+8419,json,JSON data,json,JSON data,0.9989,1,4.4101,1.0000,unknown,json,json-test-016
+8420,json,JSON data,json,JSON data,0.9989,1,4.2573,1.0000,unknown,json,json-test-016
+8421,json,JSON data,json,JSON data,0.9989,1,3.6218,1.0000,unknown,json,json-test-017
+8422,json,JSON data,json,JSON data,0.9989,1,3.5001,1.0000,unknown,json,json-test-017
+8423,json,JSON data,json,JSON data,0.9989,1,3.5317,1.0000,unknown,json,json-test-017
+8424,json,JSON data,json,JSON data,0.9989,1,4.0302,1.0000,unknown,json,json-test-018
+8425,json,JSON data,json,JSON data,0.9989,1,4.0050,1.0000,unknown,json,json-test-018
+8426,json,JSON data,json,JSON data,0.9989,1,4.0666,1.0000,unknown,json,json-test-018
+8427,json,JSON data,json,JSON data,0.9989,1,4.3777,1.0000,unknown,json,json-test-019
+8428,json,JSON data,json,JSON data,0.9989,1,4.2621,1.0000,unknown,json,json-test-019
+8429,json,JSON data,json,JSON data,0.9989,1,4.3767,1.0000,unknown,json,json-test-019
+8430,json,JSON data,json,JSON data,0.9989,1,4.0686,1.0000,unknown,json,json-test-020
+8431,json,JSON data,json,JSON data,0.9989,1,3.8943,1.0000,unknown,json,json-test-020
+8432,json,JSON data,json,JSON data,0.9989,1,3.9441,1.0000,unknown,json,json-test-020
+8433,json,JSON data,json,JSON data,0.9989,1,4.4767,1.0000,unknown,json,json-test-021
+8434,json,JSON data,json,JSON data,0.9989,1,4.4351,1.0000,unknown,json,json-test-021
+8435,json,JSON data,json,JSON data,0.9989,1,4.4120,1.0000,unknown,json,json-test-021
+8436,json,JSON data,json,JSON data,0.9989,1,4.3545,1.0000,unknown,json,json-test-022
+8437,json,JSON data,json,JSON data,0.9989,1,4.2911,1.0000,unknown,json,json-test-022
+8438,json,JSON data,json,JSON data,0.9989,1,4.2837,1.0000,unknown,json,json-test-022
+8439,json,JSON data,json,JSON data,0.9989,1,4.3998,1.0000,unknown,json,json-test-023
+8440,json,JSON data,json,JSON data,0.9989,1,4.3158,1.0000,unknown,json,json-test-023
+8441,json,JSON data,json,JSON data,0.9989,1,4.3066,1.0000,unknown,json,json-test-023
+8442,json,JSON data,json,JSON data,0.9989,1,4.7703,1.0000,unknown,csv,json-test-024
+8443,json,JSON data,json,JSON data,0.9989,1,4.7459,1.0000,unknown,csv,json-test-024
+8444,json,JSON data,json,JSON data,0.9989,1,4.7985,1.0000,unknown,csv,json-test-024
+8445,json,JSON data,json,JSON data,0.9989,1,4.7227,1.0000,unknown,xml,json-test-025
+8446,json,JSON data,json,JSON data,0.9989,1,4.7272,1.0000,unknown,xml,json-test-025
+8447,json,JSON data,json,JSON data,0.9989,1,4.7395,1.0000,unknown,xml,json-test-025
+8448,json,JSON data,json,JSON data,0.9989,1,4.5619,1.0000,unknown,json,json-test-026
+8449,json,JSON data,json,JSON data,0.9989,1,4.3961,1.0000,unknown,json,json-test-026
+8450,json,JSON data,json,JSON data,0.9989,1,4.4619,1.0000,unknown,json,json-test-026
+8451,json,JSON data,json,JSON data,0.9989,1,4.6592,1.0000,unknown,xml,json-test-027
+8452,json,JSON data,json,JSON data,0.9989,1,4.6707,1.0000,unknown,xml,json-test-027
+8453,json,JSON data,json,JSON data,0.9989,1,4.7342,1.0000,unknown,csv,json-test-027
+8454,json,JSON data,json,JSON data,0.9989,1,3.9728,1.0000,unknown,json,json-test-028
+8455,json,JSON data,json,JSON data,0.9989,1,4.0201,1.0000,unknown,json,json-test-028
+8456,json,JSON data,json,JSON data,0.9989,1,4.0951,1.0000,unknown,json,json-test-028
+8457,json,JSON data,json,JSON data,0.9989,1,4.0933,1.0000,unknown,json,json-test-029
+8458,json,JSON data,json,JSON data,0.9989,1,4.1230,1.0000,unknown,json,json-test-029
+8459,json,JSON data,json,JSON data,0.9989,1,4.1372,1.0000,unknown,json,json-test-029
+8460,json,JSON data,json,JSON data,0.9989,1,4.2762,1.0000,unknown,json,json-test-030
+8461,json,JSON data,json,JSON data,0.9989,1,4.2765,1.0000,unknown,json,json-test-030
+8462,json,JSON data,json,JSON data,0.9989,1,4.2964,1.0000,unknown,json,json-test-030
+8463,json,JSON data,json,JSON data,0.9989,1,4.7365,1.0000,unknown,xml,json-test-031
+8464,json,JSON data,json,JSON data,0.9989,1,4.7237,1.0000,unknown,csv,json-test-031
+8465,json,JSON data,json,JSON data,0.9989,1,4.7252,1.0000,unknown,csv,json-test-031
+8466,json,JSON data,json,JSON data,0.9989,1,4.0687,1.0000,unknown,json,json-test-032
+8467,json,JSON data,json,JSON data,0.9989,1,4.2544,1.0000,unknown,json,json-test-032
+8468,json,JSON data,json,JSON data,0.9989,1,4.1032,1.0000,unknown,json,json-test-032
+8469,json,JSON data,json,JSON data,0.9989,1,4.8092,1.0000,unknown,xml,json-test-033
+8470,json,JSON data,json,JSON data,0.9989,1,4.8662,1.0000,unknown,xml,json-test-033
+8471,json,JSON data,json,JSON data,0.9989,1,4.8657,1.0000,unknown,xml,json-test-033
+8472,json,JSON data,json,JSON data,0.9989,1,4.3473,1.0000,unknown,json,json-test-034
+8473,json,JSON data,json,JSON data,0.9989,1,4.2500,1.0000,unknown,json,json-test-034
+8474,json,JSON data,json,JSON data,0.9989,1,4.3427,1.0000,unknown,json,json-test-034
+8475,json,JSON data,json,JSON data,0.9989,1,4.3440,1.0000,unknown,json,json-test-035
+8476,json,JSON data,json,JSON data,0.9989,1,4.2960,1.0000,unknown,json,json-test-035
+8477,json,JSON data,json,JSON data,0.9989,1,4.4103,1.0000,unknown,json,json-test-035
+8478,json,JSON data,json,JSON data,0.9989,1,3.8853,1.0000,unknown,json,json-test-036
+8479,json,JSON data,json,JSON data,0.9989,1,3.8159,1.0000,unknown,json,json-test-036
+8480,json,JSON data,json,JSON data,0.9989,1,3.7607,1.0000,unknown,json,json-test-036
+8481,json,JSON data,json,JSON data,0.9989,1,4.7315,1.0000,unknown,xml,json-test-037
+8482,json,JSON data,json,JSON data,0.9989,1,4.7060,1.0000,unknown,xml,json-test-037
+8483,json,JSON data,json,JSON data,0.9989,1,4.7033,1.0000,unknown,csv,json-test-037
+8484,json,JSON data,json,JSON data,0.9989,1,4.7534,1.0000,unknown,csv,json-test-038
+8485,json,JSON data,json,JSON data,0.9989,1,4.7366,1.0000,unknown,csv,json-test-038
+8486,json,JSON data,json,JSON data,0.9989,1,4.7367,1.0000,unknown,csv,json-test-038
+8487,json,JSON data,json,JSON data,0.9989,1,4.6790,1.0000,unknown,xml,json-test-039
+8488,json,JSON data,json,JSON data,0.9989,1,4.7110,1.0000,unknown,csv,json-test-039
+8489,json,JSON data,json,JSON data,0.9989,1,4.7493,1.0000,unknown,csv,json-test-039
+8490,json,JSON data,json,JSON data,0.9989,1,4.7155,1.0000,unknown,xml,json-test-040
+8491,json,JSON data,json,JSON data,0.9989,1,4.7218,1.0000,unknown,xml,json-test-040
+8492,json,JSON data,json,JSON data,0.9989,1,4.6442,1.0000,unknown,xml,json-test-040
+8493,json,JSON data,json,JSON data,0.9989,1,3.3381,1.0000,unknown,json,json-test-041
+8494,json,JSON data,json,JSON data,0.9989,1,3.2710,1.0000,unknown,json,json-test-041
+8495,json,JSON data,json,JSON data,0.9989,1,3.2761,1.0000,unknown,json,json-test-041
+8496,json,JSON data,json,JSON data,0.9989,1,3.6919,1.0000,unknown,json,json-test-042
+8497,json,JSON data,json,JSON data,0.9989,1,3.6532,1.0000,unknown,json,json-test-042
+8498,json,JSON data,json,JSON data,0.9989,1,3.7083,1.0000,unknown,json,json-test-042
+8499,json,JSON data,json,JSON data,0.9989,1,3.4849,1.0000,unknown,json,json-test-043
+8500,json,JSON data,json,JSON data,0.9989,1,3.3053,1.0000,unknown,json,json-test-043
+8501,json,JSON data,json,JSON data,0.9989,1,3.5310,1.0000,unknown,json,json-test-043
+8502,json,JSON data,json,JSON data,0.9989,1,4.0284,1.0000,unknown,json,json-test-044
+8503,json,JSON data,json,JSON data,0.9989,1,4.0633,1.0000,unknown,json,json-test-044
+8504,json,JSON data,json,JSON data,0.9989,1,4.1180,1.0000,unknown,json,json-test-044
+8505,json,JSON data,json,JSON data,0.9989,1,4.7284,1.0000,unknown,xml,json-test-045
+8506,json,JSON data,json,JSON data,0.9989,1,4.7603,1.0000,unknown,xml,json-test-045
+8507,json,JSON data,json,JSON data,0.9989,1,4.7225,1.0000,unknown,xml,json-test-045
+8508,json,JSON data,json,JSON data,0.9989,1,4.3744,1.0000,unknown,json,json-test-046
+8509,json,JSON data,json,JSON data,0.9989,1,4.4121,1.0000,unknown,json,json-test-046
+8510,json,JSON data,json,JSON data,0.9989,1,4.4167,1.0000,unknown,json,json-test-046
+8511,json,JSON data,json,JSON data,0.9989,1,3.3070,1.0000,unknown,json,json-test-047
+8512,json,JSON data,json,JSON data,0.9989,1,3.4000,1.0000,unknown,json,json-test-047
+8513,json,JSON data,json,JSON data,0.9989,1,3.3059,1.0000,unknown,json,json-test-047
+8514,json,JSON data,json,JSON data,0.9989,1,3.7951,1.0000,unknown,json,json-test-048
+8515,json,JSON data,json,JSON data,0.9989,1,3.7602,1.0000,unknown,json,json-test-048
+8516,json,JSON data,json,JSON data,0.9989,1,3.7677,1.0000,unknown,json,json-test-048
+8517,json,JSON data,json,JSON data,0.9989,1,3.4119,1.0000,unknown,json,json-test-049
+8518,json,JSON data,json,JSON data,0.9989,1,3.3928,1.0000,unknown,json,json-test-049
+8519,json,JSON data,json,JSON data,0.9989,1,3.3609,1.0000,unknown,json,json-test-049
+8520,csv,CSV table,csv,CSV table,0.9989,1,5.0359,1.0000,unknown,csv,csv-test-000
+8521,csv,CSV table,csv,CSV table,0.9989,1,5.1186,1.0000,unknown,csv,csv-test-000
+8522,csv,CSV table,csv,CSV table,0.9989,1,5.0577,1.0000,unknown,csv,csv-test-000
+8523,csv,CSV table,csv,CSV table,0.9989,1,4.8586,1.0000,unknown,csv,csv-test-001
+8524,csv,CSV table,csv,CSV table,0.9989,1,4.8241,1.0000,unknown,csv,csv-test-001
+8525,csv,CSV table,csv,CSV table,0.9989,1,4.8030,1.0000,unknown,json,csv-test-001
+8526,csv,CSV table,csv,CSV table,0.9989,1,5.0285,1.0000,unknown,xml,csv-test-002
+8527,csv,CSV table,csv,CSV table,0.9989,1,5.0754,1.0000,unknown,csv,csv-test-002
+8528,csv,CSV table,csv,CSV table,0.9989,1,5.0190,1.0000,unknown,csv,csv-test-002
+8529,csv,CSV table,csv,CSV table,0.9989,1,5.2611,1.0000,unknown,csv,csv-test-003
+8530,csv,CSV table,csv,CSV table,0.9989,1,5.2374,1.0000,unknown,csv,csv-test-003
+8531,csv,CSV table,csv,CSV table,0.9989,1,5.2719,1.0000,unknown,csv,csv-test-003
+8532,csv,CSV table,csv,CSV table,0.9989,1,5.1670,1.0000,unknown,xml,csv-test-004
+8533,csv,CSV table,csv,CSV table,0.9989,1,5.1714,1.0000,unknown,xml,csv-test-004
+8534,csv,CSV table,csv,CSV table,0.9989,1,5.1380,1.0000,unknown,xml,csv-test-004
+8535,csv,CSV table,csv,CSV table,0.9989,1,4.9501,1.0000,unknown,csv,csv-test-005
+8536,csv,CSV table,csv,CSV table,0.9989,1,4.9182,1.0000,unknown,csv,csv-test-005
+8537,csv,CSV table,csv,CSV table,0.9989,1,4.9196,1.0000,unknown,csv,csv-test-005
+8538,csv,CSV table,csv,CSV table,0.9989,1,4.9856,1.0000,unknown,xml,csv-test-006
+8539,csv,CSV table,csv,CSV table,0.9989,1,5.0265,1.0000,unknown,xml,csv-test-006
+8540,csv,CSV table,csv,CSV table,0.9989,1,4.9943,1.0000,unknown,xml,csv-test-006
+8541,csv,CSV table,csv,CSV table,0.9989,1,4.9047,1.0000,unknown,csv,csv-test-007
+8542,csv,CSV table,csv,CSV table,0.9989,1,4.9856,1.0000,unknown,csv,csv-test-007
+8543,csv,CSV table,csv,CSV table,0.9989,1,4.9820,1.0000,unknown,csv,csv-test-007
+8544,csv,CSV table,csv,CSV table,0.9989,1,5.1951,1.0000,unknown,xml,csv-test-008
+8545,csv,CSV table,csv,CSV table,0.9989,1,5.2305,1.0000,unknown,xml,csv-test-008
+8546,csv,CSV table,csv,CSV table,0.9989,1,5.2157,1.0000,unknown,xml,csv-test-008
+8547,csv,CSV table,csv,CSV table,0.9989,1,5.1082,1.0000,unknown,csv,csv-test-009
+8548,csv,CSV table,csv,CSV table,0.9989,1,4.9992,1.0000,unknown,csv,csv-test-009
+8549,csv,CSV table,csv,CSV table,0.9989,1,5.0360,1.0000,unknown,csv,csv-test-009
+8550,csv,CSV table,csv,CSV table,0.9989,1,5.0986,1.0000,unknown,xml,csv-test-010
+8551,csv,CSV table,csv,CSV table,0.9989,1,5.1772,1.0000,unknown,xml,csv-test-010
+8552,csv,CSV table,csv,CSV table,0.9989,1,5.1633,1.0000,unknown,xml,csv-test-010
+8553,csv,CSV table,csv,CSV table,0.9989,1,4.9484,1.0000,unknown,csv,csv-test-011
+8554,csv,CSV table,csv,CSV table,0.9989,1,4.8727,1.0000,unknown,csv,csv-test-011
+8555,csv,CSV table,csv,CSV table,0.9989,1,4.8709,1.0000,unknown,csv,csv-test-011
+8556,csv,CSV table,csv,CSV table,0.9989,1,5.0360,1.0000,unknown,csv,csv-test-012
+8557,csv,CSV table,csv,CSV table,0.9989,1,5.0455,1.0000,unknown,csv,csv-test-012
+8558,csv,CSV table,csv,CSV table,0.9989,1,5.0224,1.0000,unknown,csv,csv-test-012
+8559,csv,CSV table,csv,CSV table,0.9989,1,5.1254,1.0000,unknown,csv,csv-test-013
+8560,csv,CSV table,csv,CSV table,0.9989,1,5.0655,1.0000,unknown,csv,csv-test-013
+8561,csv,CSV table,csv,CSV table,0.9989,1,5.1425,1.0000,unknown,csv,csv-test-013
+8562,csv,CSV table,csv,CSV table,0.9989,1,4.8336,1.0000,unknown,csv,csv-test-014
+8563,csv,CSV table,csv,CSV table,0.9989,1,4.8110,1.0000,unknown,csv,csv-test-014
+8564,csv,CSV table,csv,CSV table,0.9989,1,4.8923,1.0000,unknown,csv,csv-test-014
+8565,csv,CSV table,csv,CSV table,0.9989,1,5.1867,1.0000,unknown,csv,csv-test-015
+8566,csv,CSV table,csv,CSV table,0.9989,1,5.1534,1.0000,unknown,csv,csv-test-015
+8567,csv,CSV table,csv,CSV table,0.9989,1,5.1448,1.0000,unknown,csv,csv-test-015
+8568,csv,CSV table,csv,CSV table,0.9989,1,5.1170,1.0000,unknown,csv,csv-test-016
+8569,csv,CSV table,csv,CSV table,0.9989,1,5.1439,1.0000,unknown,csv,csv-test-016
+8570,csv,CSV table,csv,CSV table,0.9989,1,5.2157,1.0000,unknown,csv,csv-test-016
+8571,csv,CSV table,csv,CSV table,0.9989,1,4.6332,1.0000,unknown,json,csv-test-017
+8572,csv,CSV table,csv,CSV table,0.9989,1,4.6215,1.0000,unknown,json,csv-test-017
+8573,csv,CSV table,csv,CSV table,0.9989,1,4.6154,1.0000,unknown,json,csv-test-017
+8574,csv,CSV table,csv,CSV table,0.9989,1,5.1752,1.0000,unknown,csv,csv-test-018
+8575,csv,CSV table,csv,CSV table,0.9989,1,5.1223,1.0000,unknown,csv,csv-test-018
+8576,csv,CSV table,csv,CSV table,0.9989,1,5.2228,1.0000,unknown,csv,csv-test-018
+8577,csv,CSV table,csv,CSV table,0.9989,1,5.1562,1.0000,unknown,csv,csv-test-019
+8578,csv,CSV table,csv,CSV table,0.9989,1,5.1487,1.0000,unknown,csv,csv-test-019
+8579,csv,CSV table,csv,CSV table,0.9989,1,5.1216,1.0000,unknown,csv,csv-test-019
+8580,csv,CSV table,csv,CSV table,0.9989,1,5.0630,1.0000,unknown,csv,csv-test-020
+8581,csv,CSV table,csv,CSV table,0.9989,1,5.1196,1.0000,unknown,csv,csv-test-020
+8582,csv,CSV table,csv,CSV table,0.9989,1,5.1458,1.0000,unknown,csv,csv-test-020
+8583,csv,CSV table,csv,CSV table,0.9989,1,5.1194,1.0000,unknown,csv,csv-test-021
+8584,csv,CSV table,csv,CSV table,0.9989,1,5.1070,1.0000,unknown,csv,csv-test-021
+8585,csv,CSV table,csv,CSV table,0.9989,1,5.1012,1.0000,unknown,csv,csv-test-021
+8586,csv,CSV table,csv,CSV table,0.9989,1,5.0919,1.0000,unknown,csv,csv-test-022
+8587,csv,CSV table,csv,CSV table,0.9989,1,5.0341,1.0000,unknown,csv,csv-test-022
+8588,csv,CSV table,csv,CSV table,0.9989,1,5.0111,1.0000,unknown,csv,csv-test-022
+8589,csv,CSV table,csv,CSV table,0.9989,1,5.1795,1.0000,unknown,csv,csv-test-023
+8590,csv,CSV table,csv,CSV table,0.9989,1,5.2056,1.0000,unknown,csv,csv-test-023
+8591,csv,CSV table,csv,CSV table,0.9989,1,5.1918,1.0000,unknown,csv,csv-test-023
+8592,csv,CSV table,csv,CSV table,0.9989,1,5.2109,1.0000,unknown,csv,csv-test-024
+8593,csv,CSV table,csv,CSV table,0.9989,1,5.1747,1.0000,unknown,csv,csv-test-024
+8594,csv,CSV table,csv,CSV table,0.9989,1,5.1663,1.0000,unknown,csv,csv-test-024
+8595,csv,CSV table,csv,CSV table,0.9989,1,5.1004,1.0000,unknown,csv,csv-test-025
+8596,csv,CSV table,csv,CSV table,0.9989,1,5.1590,1.0000,unknown,csv,csv-test-025
+8597,csv,CSV table,csv,CSV table,0.9989,1,5.0948,1.0000,unknown,csv,csv-test-025
+8598,csv,CSV table,csv,CSV table,0.9989,1,5.2188,1.0000,unknown,csv,csv-test-026
+8599,csv,CSV table,csv,CSV table,0.9989,1,5.1166,1.0000,unknown,csv,csv-test-026
+8600,csv,CSV table,csv,CSV table,0.9989,1,5.2035,1.0000,unknown,csv,csv-test-026
+8601,csv,CSV table,csv,CSV table,0.9989,1,4.5129,1.0000,unknown,json,csv-test-027
+8602,csv,CSV table,csv,CSV table,0.9989,1,4.5609,1.0000,unknown,json,csv-test-027
+8603,csv,CSV table,csv,CSV table,0.9989,1,4.6064,1.0000,unknown,json,csv-test-027
+8604,csv,CSV table,csv,CSV table,0.9989,1,4.9575,1.0000,unknown,csv,csv-test-028
+8605,csv,CSV table,csv,CSV table,0.9989,1,4.9687,1.0000,unknown,csv,csv-test-028
+8606,csv,CSV table,csv,CSV table,0.9989,1,4.9882,1.0000,unknown,csv,csv-test-028
+8607,csv,CSV table,csv,CSV table,0.9989,1,3.7988,1.0000,unknown,json,csv-test-029
+8608,csv,CSV table,csv,CSV table,0.9989,1,3.7907,1.0000,unknown,json,csv-test-029
+8609,csv,CSV table,csv,CSV table,0.9989,1,3.7767,1.0000,unknown,json,csv-test-029
+8610,csv,CSV table,csv,CSV table,0.9989,1,5.1500,1.0000,unknown,csv,csv-test-030
+8611,csv,CSV table,csv,CSV table,0.9989,1,5.1514,1.0000,unknown,csv,csv-test-030
+8612,csv,CSV table,csv,CSV table,0.9989,1,5.1666,1.0000,unknown,csv,csv-test-030
+8613,csv,CSV table,csv,CSV table,0.9989,1,5.1626,1.0000,unknown,xml,csv-test-031
+8614,csv,CSV table,csv,CSV table,0.9989,1,5.1923,1.0000,unknown,xml,csv-test-031
+8615,csv,CSV table,csv,CSV table,0.9989,1,5.2478,1.0000,unknown,xml,csv-test-031
+8616,csv,CSV table,csv,CSV table,0.9989,1,4.8183,1.0000,unknown,csv,csv-test-032
+8617,csv,CSV table,csv,CSV table,0.9989,1,4.7831,1.0000,unknown,json,csv-test-032
+8618,csv,CSV table,csv,CSV table,0.9989,1,4.7389,1.0000,unknown,json,csv-test-032
+8619,csv,CSV table,csv,CSV table,0.9989,1,4.7260,1.0000,unknown,json,csv-test-033
+8620,csv,CSV table,csv,CSV table,0.9989,1,4.7828,1.0000,unknown,json,csv-test-033
+8621,csv,CSV table,csv,CSV table,0.9989,1,4.7599,1.0000,unknown,json,csv-test-033
+8622,csv,CSV table,csv,CSV table,0.9989,1,5.1426,1.0000,unknown,csv,csv-test-034
+8623,csv,CSV table,csv,CSV table,0.9989,1,5.1614,1.0000,unknown,csv,csv-test-034
+8624,csv,CSV table,csv,CSV table,0.9989,1,5.1106,1.0000,unknown,csv,csv-test-034
+8625,csv,CSV table,csv,CSV table,0.9989,1,4.2568,1.0000,unknown,json,csv-test-035
+8626,csv,CSV table,csv,CSV table,0.9989,1,4.2623,1.0000,unknown,json,csv-test-035
+8627,csv,CSV table,csv,CSV table,0.9989,1,4.2444,1.0000,unknown,json,csv-test-035
+8628,csv,CSV table,csv,CSV table,0.9989,1,5.1142,1.0000,unknown,xml,csv-test-036
+8629,csv,CSV table,csv,CSV table,0.9989,1,5.1132,1.0000,unknown,xml,csv-test-036
+8630,csv,CSV table,csv,CSV table,0.9989,1,5.1779,1.0000,unknown,xml,csv-test-036
+8631,csv,CSV table,csv,CSV table,0.9989,1,5.0160,1.0000,unknown,csv,csv-test-037
+8632,csv,CSV table,csv,CSV table,0.9989,1,5.0522,1.0000,unknown,csv,csv-test-037
+8633,csv,CSV table,csv,CSV table,0.9989,1,5.0503,1.0000,unknown,csv,csv-test-037
+8634,csv,CSV table,csv,CSV table,0.9989,1,4.1968,1.0000,unknown,json,csv-test-038
+8635,csv,CSV table,csv,CSV table,0.9989,1,4.1947,1.0000,unknown,json,csv-test-038
+8636,csv,CSV table,csv,CSV table,0.9989,1,4.1706,1.0000,unknown,json,csv-test-038
+8637,csv,CSV table,csv,CSV table,0.9989,1,5.0112,1.0000,unknown,csv,csv-test-039
+8638,csv,CSV table,csv,CSV table,0.9989,1,5.0148,1.0000,unknown,csv,csv-test-039
+8639,csv,CSV table,csv,CSV table,0.9989,1,5.0402,1.0000,unknown,csv,csv-test-039
+8640,csv,CSV table,csv,CSV table,0.9989,1,5.1258,1.0000,unknown,csv,csv-test-040
+8641,csv,CSV table,csv,CSV table,0.9989,1,5.1403,1.0000,unknown,csv,csv-test-040
+8642,csv,CSV table,csv,CSV table,0.9989,1,5.1646,1.0000,unknown,csv,csv-test-040
+8643,csv,CSV table,csv,CSV table,0.9989,1,5.1660,1.0000,unknown,csv,csv-test-041
+8644,csv,CSV table,csv,CSV table,0.9989,1,5.1690,1.0000,unknown,csv,csv-test-041
+8645,csv,CSV table,csv,CSV table,0.9989,1,5.1449,1.0000,unknown,csv,csv-test-041
+8646,csv,CSV table,csv,CSV table,0.9989,1,5.0575,1.0000,unknown,csv,csv-test-042
+8647,csv,CSV table,csv,CSV table,0.9989,1,5.1359,1.0000,unknown,csv,csv-test-042
+8648,csv,CSV table,csv,CSV table,0.9989,1,5.1829,1.0000,unknown,csv,csv-test-042
+8649,csv,CSV table,csv,CSV table,0.9989,1,5.1741,1.0000,unknown,xml,csv-test-043
+8650,csv,CSV table,csv,CSV table,0.9989,1,5.1738,1.0000,unknown,xml,csv-test-043
+8651,csv,CSV table,csv,CSV table,0.9989,1,5.2133,1.0000,unknown,xml,csv-test-043
+8652,csv,CSV table,csv,CSV table,0.9989,1,5.1419,1.0000,unknown,csv,csv-test-044
+8653,csv,CSV table,csv,CSV table,0.9989,1,5.0281,1.0000,unknown,csv,csv-test-044
+8654,csv,CSV table,csv,CSV table,0.9989,1,5.1865,1.0000,unknown,csv,csv-test-044
+8655,csv,CSV table,csv,CSV table,0.9989,1,5.1910,1.0000,unknown,xml,csv-test-045
+8656,csv,CSV table,csv,CSV table,0.9989,1,5.1914,1.0000,unknown,xml,csv-test-045
+8657,csv,CSV table,csv,CSV table,0.9989,1,5.1426,1.0000,unknown,xml,csv-test-045
+8658,csv,CSV table,csv,CSV table,0.9989,1,4.9405,1.0000,unknown,csv,csv-test-046
+8659,csv,CSV table,csv,CSV table,0.9989,1,4.9208,1.0000,unknown,csv,csv-test-046
+8660,csv,CSV table,csv,CSV table,0.9989,1,5.0010,1.0000,unknown,csv,csv-test-046
+8661,csv,CSV table,csv,CSV table,0.9989,1,5.0369,1.0000,unknown,xml,csv-test-047
+8662,csv,CSV table,csv,CSV table,0.9989,1,5.0361,1.0000,unknown,csv,csv-test-047
+8663,csv,CSV table,csv,CSV table,0.9989,1,5.0417,1.0000,unknown,xml,csv-test-047
+8664,csv,CSV table,csv,CSV table,0.9989,1,5.0556,1.0000,unknown,csv,csv-test-048
+8665,csv,CSV table,csv,CSV table,0.9989,1,5.0717,1.0000,unknown,csv,csv-test-048
+8666,csv,CSV table,csv,CSV table,0.9989,1,5.0862,1.0000,unknown,csv,csv-test-048
+8667,csv,CSV table,csv,CSV table,0.9989,1,4.9908,1.0000,unknown,xml,csv-test-049
+8668,csv,CSV table,csv,CSV table,0.9989,1,4.9984,1.0000,unknown,xml,csv-test-049
+8669,csv,CSV table,csv,CSV table,0.9989,1,5.0795,1.0000,unknown,xml,csv-test-049
+8670,xml,XML data,xml,XML data,0.9989,1,4.7432,1.0000,unknown,xml,xml-test-000
+8671,xml,XML data,xml,XML data,0.9989,1,4.7108,1.0000,unknown,xml,xml-test-000
+8672,xml,XML data,xml,XML data,0.9989,1,4.7278,1.0000,unknown,xml,xml-test-000
+8673,xml,XML data,xml,XML data,0.9989,1,4.3537,1.0000,unknown,json,xml-test-001
+8674,xml,XML data,xml,XML data,0.9989,1,4.5446,1.0000,unknown,xml,xml-test-001
+8675,xml,XML data,xml,XML data,0.9989,1,4.6427,1.0000,unknown,xml,xml-test-001
+8676,xml,XML data,xml,XML data,0.9989,1,4.8287,1.0000,unknown,xml,xml-test-002
+8677,xml,XML data,xml,XML data,0.9989,1,4.7841,1.0000,unknown,xml,xml-test-002
+8678,xml,XML data,xml,XML data,0.9989,1,4.7631,1.0000,unknown,xml,xml-test-002
+8679,xml,XML data,xml,XML data,0.9989,1,4.4853,1.0000,unknown,xml,xml-test-003
+8680,xml,XML data,xml,XML data,0.9989,1,4.5522,1.0000,unknown,xml,xml-test-003
+8681,xml,XML data,xml,XML data,0.9989,1,4.5326,1.0000,unknown,xml,xml-test-003
+8682,xml,XML data,xml,XML data,0.9989,1,4.9563,1.0000,unknown,xml,xml-test-004
+8683,xml,XML data,xml,XML data,0.9989,1,4.8500,1.0000,unknown,xml,xml-test-004
+8684,xml,XML data,xml,XML data,0.9989,1,4.8599,1.0000,unknown,xml,xml-test-004
+8685,xml,XML data,xml,XML data,0.9989,1,4.5186,1.0000,unknown,xml,xml-test-005
+8686,xml,XML data,xml,XML data,0.9989,1,4.7142,1.0000,unknown,xml,xml-test-005
+8687,xml,XML data,xml,XML data,0.9989,1,4.5144,1.0000,unknown,xml,xml-test-005
+8688,xml,XML data,xml,XML data,0.9989,1,5.0145,1.0000,unknown,xml,xml-test-006
+8689,xml,XML data,xml,XML data,0.9989,1,4.9947,1.0000,unknown,xml,xml-test-006
+8690,xml,XML data,xml,XML data,0.9989,1,5.0038,1.0000,unknown,xml,xml-test-006
+8691,xml,XML data,xml,XML data,0.9989,1,4.5394,1.0000,unknown,xml,xml-test-007
+8692,xml,XML data,xml,XML data,0.9989,1,4.7744,1.0000,unknown,xml,xml-test-007
+8693,xml,XML data,xml,XML data,0.9989,1,4.4599,1.0000,unknown,xml,xml-test-007
+8694,xml,XML data,xml,XML data,0.9989,1,4.9060,1.0000,unknown,xml,xml-test-008
+8695,xml,XML data,xml,XML data,0.9989,1,5.0121,1.0000,unknown,xml,xml-test-008
+8696,xml,XML data,xml,XML data,0.9989,1,5.0355,1.0000,unknown,xml,xml-test-008
+8697,xml,XML data,xml,XML data,0.9989,1,4.7628,1.0000,unknown,xml,xml-test-009
+8698,xml,XML data,xml,XML data,0.9989,1,4.7554,1.0000,unknown,xml,xml-test-009
+8699,xml,XML data,xml,XML data,0.9989,1,4.8155,1.0000,unknown,xml,xml-test-009
+8700,xml,XML data,xml,XML data,0.9989,1,4.5985,1.0000,unknown,xml,xml-test-010
+8701,xml,XML data,xml,XML data,0.9989,1,4.6372,1.0000,unknown,xml,xml-test-010
+8702,xml,XML data,xml,XML data,0.9989,1,4.5931,1.0000,unknown,xml,xml-test-010
+8703,xml,XML data,xml,XML data,0.9989,1,4.5940,1.0000,unknown,xml,xml-test-011
+8704,xml,XML data,xml,XML data,0.9989,1,4.5162,1.0000,unknown,xml,xml-test-011
+8705,xml,XML data,xml,XML data,0.9989,1,4.3857,1.0000,unknown,json,xml-test-011
+8706,xml,XML data,xml,XML data,0.9989,1,4.7394,1.0000,unknown,xml,xml-test-012
+8707,xml,XML data,xml,XML data,0.9989,1,4.7155,1.0000,unknown,xml,xml-test-012
+8708,xml,XML data,xml,XML data,0.9989,1,4.8052,1.0000,unknown,xml,xml-test-012
+8709,xml,XML data,xml,XML data,0.9989,1,4.9671,1.0000,unknown,xml,xml-test-013
+8710,xml,XML data,xml,XML data,0.9989,1,4.9414,1.0000,unknown,xml,xml-test-013
+8711,xml,XML data,xml,XML data,0.9989,1,5.0342,1.0000,unknown,xml,xml-test-013
+8712,xml,XML data,xml,XML data,0.9989,1,4.6799,1.0000,unknown,csv,xml-test-014
+8713,xml,XML data,xml,XML data,0.9989,1,4.6099,1.0000,unknown,csv,xml-test-014
+8714,xml,XML data,xml,XML data,0.9989,1,4.4881,1.0000,unknown,xml,xml-test-014
+8715,xml,XML data,xml,XML data,0.9989,1,4.6215,1.0000,unknown,xml,xml-test-015
+8716,xml,XML data,xml,XML data,0.9989,1,4.5305,1.0000,unknown,xml,xml-test-015
+8717,xml,XML data,xml,XML data,0.9989,1,4.6339,1.0000,unknown,xml,xml-test-015
+8718,xml,XML data,xml,XML data,0.9989,1,4.4623,1.0000,unknown,xml,xml-test-016
+8719,xml,XML data,xml,XML data,0.9989,1,4.4573,1.0000,unknown,xml,xml-test-016
+8720,xml,XML data,xml,XML data,0.9989,1,4.5954,1.0000,unknown,xml,xml-test-016
+8721,xml,XML data,xml,XML data,0.9989,1,4.9547,1.0000,unknown,xml,xml-test-017
+8722,xml,XML data,xml,XML data,0.9989,1,4.8627,1.0000,unknown,xml,xml-test-017
+8723,xml,XML data,xml,XML data,0.9989,1,4.9445,1.0000,unknown,xml,xml-test-017
+8724,xml,XML data,xml,XML data,0.9989,1,4.8852,1.0000,unknown,xml,xml-test-018
+8725,xml,XML data,xml,XML data,0.9989,1,4.8807,1.0000,unknown,xml,xml-test-018
+8726,xml,XML data,xml,XML data,0.9989,1,4.8677,1.0000,unknown,xml,xml-test-018
+8727,xml,XML data,xml,XML data,0.9989,1,4.7995,1.0000,unknown,xml,xml-test-019
+8728,xml,XML data,xml,XML data,0.9989,1,4.8588,1.0000,unknown,xml,xml-test-019
+8729,xml,XML data,xml,XML data,0.9989,1,4.7774,1.0000,unknown,xml,xml-test-019
+8730,xml,XML data,xml,XML data,0.9989,1,4.8344,1.0000,unknown,xml,xml-test-020
+8731,xml,XML data,xml,XML data,0.9989,1,4.9270,1.0000,unknown,xml,xml-test-020
+8732,xml,XML data,xml,XML data,0.9989,1,4.8748,1.0000,unknown,xml,xml-test-020
+8733,xml,XML data,xml,XML data,0.9989,1,4.5379,1.0000,unknown,xml,xml-test-021
+8734,xml,XML data,xml,XML data,0.9989,1,4.4418,1.0000,unknown,xml,xml-test-021
+8735,xml,XML data,xml,XML data,0.9989,1,4.6617,1.0000,unknown,xml,xml-test-021
+8736,xml,XML data,xml,XML data,0.9989,1,4.7424,1.0000,unknown,xml,xml-test-022
+8737,xml,XML data,xml,XML data,0.9989,1,4.7286,1.0000,unknown,xml,xml-test-022
+8738,xml,XML data,xml,XML data,0.9989,1,4.8204,1.0000,unknown,xml,xml-test-022
+8739,xml,XML data,xml,XML data,0.9989,1,4.7487,1.0000,unknown,xml,xml-test-023
+8740,xml,XML data,xml,XML data,0.9989,1,4.7510,1.0000,unknown,xml,xml-test-023
+8741,xml,XML data,xml,XML data,0.9989,1,4.7000,1.0000,unknown,xml,xml-test-023
+8742,xml,XML data,xml,XML data,0.9989,1,4.5734,1.0000,unknown,xml,xml-test-024
+8743,xml,XML data,xml,XML data,0.9989,1,4.5998,1.0000,unknown,xml,xml-test-024
+8744,xml,XML data,xml,XML data,0.9989,1,4.5350,1.0000,unknown,xml,xml-test-024
+8745,xml,XML data,xml,XML data,0.9989,1,4.8466,1.0000,unknown,html,xml-test-025
+8746,xml,XML data,xml,XML data,0.9989,1,4.8475,1.0000,unknown,html,xml-test-025
+8747,xml,XML data,xml,XML data,0.9989,1,4.9035,1.0000,unknown,xml,xml-test-025
+8748,xml,XML data,xml,XML data,0.9989,1,4.7497,1.0000,unknown,xml,xml-test-026
+8749,xml,XML data,xml,XML data,0.9989,1,4.7940,1.0000,unknown,xml,xml-test-026
+8750,xml,XML data,xml,XML data,0.9987,1,4.8142,1.0000,unknown,xml,xml-test-026
+8751,xml,XML data,xml,XML data,0.9989,1,4.5961,1.0000,unknown,xml,xml-test-027
+8752,xml,XML data,xml,XML data,0.9989,1,4.5780,1.0000,unknown,xml,xml-test-027
+8753,xml,XML data,xml,XML data,0.9989,1,4.5644,1.0000,unknown,xml,xml-test-027
+8754,xml,XML data,xml,XML data,0.9989,1,4.7955,1.0000,unknown,xml,xml-test-028
+8755,xml,XML data,xml,XML data,0.9989,1,4.8817,1.0000,unknown,xml,xml-test-028
+8756,xml,XML data,xml,XML data,0.9989,1,4.8467,1.0000,unknown,xml,xml-test-028
+8757,xml,XML data,xml,XML data,0.9989,1,4.9391,1.0000,unknown,xml,xml-test-029
+8758,xml,XML data,xml,XML data,0.9989,1,4.9664,1.0000,unknown,xml,xml-test-029
+8759,xml,XML data,xml,XML data,0.9989,1,5.0182,1.0000,unknown,xml,xml-test-029
+8760,xml,XML data,xml,XML data,0.9989,1,4.7474,1.0000,unknown,xml,xml-test-030
+8761,xml,XML data,xml,XML data,0.9989,1,4.7945,1.0000,unknown,xml,xml-test-030
+8762,xml,XML data,xml,XML data,0.9989,1,4.7547,1.0000,unknown,xml,xml-test-030
+8763,xml,XML data,xml,XML data,0.9989,1,4.6550,1.0000,unknown,xml,xml-test-031
+8764,xml,XML data,xml,XML data,0.9989,1,4.5290,1.0000,unknown,xml,xml-test-031
+8765,xml,XML data,xml,XML data,0.9989,1,4.5740,1.0000,unknown,csv,xml-test-031
+8766,xml,XML data,xml,XML data,0.9989,1,4.5145,1.0000,unknown,xml,xml-test-032
+8767,xml,XML data,xml,XML data,0.9989,1,4.3363,1.0000,unknown,json,xml-test-032
+8768,xml,XML data,xml,XML data,0.9989,1,4.5923,1.0000,unknown,xml,xml-test-032
+8769,xml,XML data,xml,XML data,0.9989,1,4.9322,1.0000,unknown,xml,xml-test-033
+8770,xml,XML data,xml,XML data,0.9989,1,4.8851,1.0000,unknown,xml,xml-test-033
+8771,xml,XML data,xml,XML data,0.9989,1,4.9958,1.0000,unknown,xml,xml-test-033
+8772,xml,XML data,xml,XML data,0.9989,1,4.4064,1.0000,unknown,json,xml-test-034
+8773,xml,XML data,xml,XML data,0.9989,1,4.5918,1.0000,unknown,xml,xml-test-034
+8774,xml,XML data,xml,XML data,0.9989,1,4.6236,1.0000,unknown,xml,xml-test-034
+8775,xml,XML data,xml,XML data,0.9989,1,4.4577,1.0000,unknown,xml,xml-test-035
+8776,xml,XML data,xml,XML data,0.9989,1,4.4152,1.0000,unknown,xml,xml-test-035
+8777,xml,XML data,xml,XML data,0.9989,1,4.7257,1.0000,unknown,xml,xml-test-035
+8778,xml,XML data,xml,XML data,0.9989,1,4.9014,1.0000,unknown,xml,xml-test-036
+8779,xml,XML data,xml,XML data,0.9989,1,4.8619,1.0000,unknown,xml,xml-test-036
+8780,xml,XML data,xml,XML data,0.9989,1,4.9412,1.0000,unknown,xml,xml-test-036
+8781,xml,XML data,xml,XML data,0.9989,1,4.8507,1.0000,unknown,xml,xml-test-037
+8782,xml,XML data,xml,XML data,0.9989,1,4.8872,1.0000,unknown,xml,xml-test-037
+8783,xml,XML data,xml,XML data,0.9989,1,4.7201,1.0000,unknown,xml,xml-test-037
+8784,xml,XML data,xml,XML data,0.9989,1,4.6475,1.0000,unknown,xml,xml-test-038
+8785,xml,XML data,xml,XML data,0.9989,1,4.6551,1.0000,unknown,xml,xml-test-038
+8786,xml,XML data,xml,XML data,0.9989,1,4.6041,1.0000,unknown,xml,xml-test-038
+8787,xml,XML data,xml,XML data,0.9989,1,4.7026,1.0000,unknown,xml,xml-test-039
+8788,xml,XML data,xml,XML data,0.9989,1,4.7573,1.0000,unknown,xml,xml-test-039
+8789,xml,XML data,xml,XML data,0.9989,1,4.6769,1.0000,unknown,xml,xml-test-039
+8790,xml,XML data,xml,XML data,0.9989,1,4.9856,1.0000,unknown,xml,xml-test-040
+8791,xml,XML data,xml,XML data,0.9989,1,4.9761,1.0000,unknown,xml,xml-test-040
+8792,xml,XML data,xml,XML data,0.9989,1,4.8701,1.0000,unknown,xml,xml-test-040
+8793,xml,XML data,xml,XML data,0.9989,1,4.5175,1.0000,unknown,xml,xml-test-041
+8794,xml,XML data,xml,XML data,0.9989,1,4.5467,1.0000,unknown,xml,xml-test-041
+8795,xml,XML data,xml,XML data,0.9989,1,4.5856,1.0000,unknown,csv,xml-test-041
+8796,xml,XML data,xml,XML data,0.9989,1,4.8520,1.0000,unknown,xml,xml-test-042
+8797,xml,XML data,xml,XML data,0.9989,1,4.7722,1.0000,unknown,xml,xml-test-042
+8798,xml,XML data,xml,XML data,0.9989,1,4.7413,1.0000,unknown,xml,xml-test-042
+8799,xml,XML data,xml,XML data,0.9989,1,4.9399,1.0000,unknown,xml,xml-test-043
+8800,xml,XML data,xml,XML data,0.9989,1,4.8990,1.0000,unknown,xml,xml-test-043
+8801,xml,XML data,xml,XML data,0.9989,1,4.9308,1.0000,unknown,xml,xml-test-043
+8802,xml,XML data,xml,XML data,0.9989,1,4.7791,1.0000,unknown,xml,xml-test-044
+8803,xml,XML data,xml,XML data,0.9989,1,4.8441,1.0000,unknown,xml,xml-test-044
+8804,xml,XML data,xml,XML data,0.9989,1,4.8470,1.0000,unknown,xml,xml-test-044
+8805,xml,XML data,xml,XML data,0.9989,1,4.5806,1.0000,unknown,xml,xml-test-045
+8806,xml,XML data,xml,XML data,0.9989,1,4.4370,1.0000,unknown,json,xml-test-045
+8807,xml,XML data,xml,XML data,0.9989,1,4.4010,1.0000,unknown,json,xml-test-045
+8808,xml,XML data,xml,XML data,0.9989,1,4.5767,1.0000,unknown,xml,xml-test-046
+8809,xml,XML data,xml,XML data,0.9989,1,4.3783,1.0000,unknown,json,xml-test-046
+8810,xml,XML data,xml,XML data,0.9989,1,4.5396,1.0000,unknown,xml,xml-test-046
+8811,xml,XML data,xml,XML data,0.9989,1,4.6529,1.0000,unknown,xml,xml-test-047
+8812,xml,XML data,xml,XML data,0.9989,1,4.5325,1.0000,unknown,xml,xml-test-047
+8813,xml,XML data,xml,XML data,0.9989,1,4.4776,1.0000,unknown,xml,xml-test-047
+8814,xml,XML data,xml,XML data,0.9989,1,4.8808,1.0000,unknown,xml,xml-test-048
+8815,xml,XML data,xml,XML data,0.9989,1,4.9301,1.0000,unknown,xml,xml-test-048
+8816,xml,XML data,xml,XML data,0.9989,1,4.9995,1.0000,unknown,xml,xml-test-048
+8817,xml,XML data,xml,XML data,0.9989,1,4.8586,1.0000,unknown,xml,xml-test-049
+8818,xml,XML data,xml,XML data,0.9989,1,4.7512,1.0000,unknown,html,xml-test-049
+8819,xml,XML data,xml,XML data,0.9989,1,4.8321,1.0000,unknown,xml,xml-test-049

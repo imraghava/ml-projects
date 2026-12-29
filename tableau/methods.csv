@@ -1,0 +1,4 @@
+method,accuracy,macro_f1,unknown_share
+Magic-number check (header-based tools),0,0,99.4
+Entropy nearest-centroid rule,50.7,49.3,0
+"ML.NET: Boosted trees (FastTree, one-vs-all), 200 trees x 31 leaves",82.1,82.3,0

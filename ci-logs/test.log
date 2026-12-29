@@ -1,0 +1,76 @@
+Test run for /home/runner/work/ml-projects/ml-projects/22-fragment-detective/tests/FragmentDetective.Tests/bin/Release/net10.0/FragmentDetective.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.06]   Discovering: FragmentDetective.Tests
+[xUnit.net 00:00:00.12]   Discovered:  FragmentDetective.Tests
+[xUnit.net 00:00:00.13]   Starting:    FragmentDetective.Tests
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/runner/work/ml-projects/ml-projects/22-fragment-detective/src/FragmentDetective.Web
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/health - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType0`2' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/health - 200 - application/json;+charset=utf-8 87.9643ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/info - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/info'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType1`4' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/info'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/info - 200 - application/json;+charset=utf-8 7.1273ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://localhost/api/scan - multipart/form-data;+boundary="724b9cde-8a72-4c32-aac1-aea7e27edfb4" 4417
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /api/scan'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType7`7' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /api/scan'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://localhost/api/scan - 200 - application/json;+charset=utf-8 84.5510ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://localhost/api/evidence - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /api/evidence'
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+      Writing value of type '<>f__AnonymousType9`4' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /api/evidence'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://localhost/api/evidence - 200 - application/json;+charset=utf-8 261.6457ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+  Passed FeatureTests.Entropy_is_zero_for_a_constant_block_and_eight_for_all_byte_values [6 ms]
+  Passed FeatureTests.Text_is_printable_and_jpeg_stuffing_is_counted [1 ms]
+  Passed FeatureTests.Histogram_sums_to_one [3 ms]
+  Passed FeatureTests.Extra_feature_names_match_the_count [3 ms]
+  Passed BaselineTests.Magic_numbers_are_recognised_only_at_the_start [1 ms]
+  Passed DataAndModelTests.Dataset_has_three_splits_with_no_file_in_two_of_them [41 ms]
+  Passed ApiTests.Health_info_scan_and_evidence_work [871 ms]
+[xUnit.net 00:00:03.41]   Finished:    FragmentDetective.Tests
+  Passed DataAndModelTests.A_small_model_learns_far_better_than_chance_and_saves_and_loads [3 s]
+
+Test Run Successful.
+Total tests: 8
+     Passed: 8
+ Total time: 3.8010 Seconds

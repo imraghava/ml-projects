@@ -1,0 +1,26 @@
+[
+  {
+    "file": "00.png",
+    "caption": "Deleted files leave\nblocks behind",
+    "sec": 3,
+    "name": "start"
+  },
+  {
+    "file": "01.png",
+    "caption": "What file was\neach block from?",
+    "sec": 5,
+    "name": "evidence"
+  },
+  {
+    "file": "02.png",
+    "caption": "The model's top\nthree guesses",
+    "sec": 4,
+    "name": "detail"
+  },
+  {
+    "file": "03.png",
+    "caption": "Tested on files\nit never saw",
+    "sec": 5,
+    "name": "results"
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "evidence_right": 65,
+  "steps": [
+    {
+      "frame": 0,
+      "caption": "Blocks left on a disk after files are deleted",
+      "hold": 4,
+      "name": "start"
+    },
+    {
+      "frame": 1,
+      "caption": "Top: what each block really is. Bottom: the model's guess",
+      "hold": 5,
+      "name": "evidence"
+    },
+    {
+      "frame": 2,
+      "caption": "Tap a block: the model's top three guesses",
+      "hold": 5,
+      "name": "detail_right"
+    },
+    {
+      "frame": 3,
+      "caption": "Its mistakes are honest ones: look-alike formats",
+      "hold": 5,
+      "name": "detail_wrong"
+    },
+    {
+      "frame": 4,
+      "caption": "The model vs a magic-number check, on unseen blocks",
+      "hold": 5,
+      "name": "score"
+    },
+    {
+      "frame": 5,
+      "caption": "Or scan your own file, block by block",
+      "hold": 3,
+      "name": "scan0"
+    },
+    {
+      "frame": 6,
+      "caption": "A Word file is a ZIP holding XML and an image",
+      "hold": 6,
+      "name": "scan"
+    },
+    {
+      "frame": 7,
+      "caption": "Every block identified on its own, no header needed",
+      "hold": 5,
+      "name": "scan_detail"
+    },
+    {
+      "frame": 8,
+      "caption": "Measured on files the model never saw",
+      "hold": 7,
+      "name": "results"
+    },
+    {
+      "frame": 9,
+      "caption": "Per file type: what it gets right and confuses",
+      "hold": 6,
+      "name": "per_type"
+    },
+    {
+      "frame": 10,
+      "caption": "Compressed formats are the hard ones",
+      "hold": 6,
+      "name": "confusion"
+    }
+  ]
+}

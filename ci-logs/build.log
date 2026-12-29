@@ -1,0 +1,15 @@
+  Determining projects to restore...
+  Restored /home/runner/work/ml-projects/ml-projects/22-fragment-detective/src/FragmentDetective.Web/FragmentDetective.Web.csproj (in 1.23 sec).
+  Restored /home/runner/work/ml-projects/ml-projects/22-fragment-detective/src/FragmentDetective.Trainer/FragmentDetective.Trainer.csproj (in 1.32 sec).
+  Restored /home/runner/work/ml-projects/ml-projects/22-fragment-detective/src/FragmentDetective.Core/FragmentDetective.Core.csproj (in 1.32 sec).
+  Restored /home/runner/work/ml-projects/ml-projects/22-fragment-detective/tests/FragmentDetective.Tests/FragmentDetective.Tests.csproj (in 1.52 sec).
+  FragmentDetective.Core -> /home/runner/work/ml-projects/ml-projects/22-fragment-detective/src/FragmentDetective.Core/bin/Release/net10.0/FragmentDetective.Core.dll
+  FragmentDetective.Trainer -> /home/runner/work/ml-projects/ml-projects/22-fragment-detective/src/FragmentDetective.Trainer/bin/Release/net10.0/FragmentDetective.Trainer.dll
+  FragmentDetective.Web -> /home/runner/work/ml-projects/ml-projects/22-fragment-detective/src/FragmentDetective.Web/bin/Release/net10.0/FragmentDetective.Web.dll
+  FragmentDetective.Tests -> /home/runner/work/ml-projects/ml-projects/22-fragment-detective/tests/FragmentDetective.Tests/bin/Release/net10.0/FragmentDetective.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.23

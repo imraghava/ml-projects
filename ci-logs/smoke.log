@@ -1,0 +1,4 @@
+evidence: Model: 65 of 84 right · magic-number check: 0 of 84
+scan: notes.txt: 10,680 bytes, 21 blocks
+results: Magic-number check (header-based tools) 0.0% Entropy nearest-centroid rule 50.7% ML.NET: Boosted trees (FastTree, one-vs-all), 200 trees x 31 leaves 82.1%
+site works

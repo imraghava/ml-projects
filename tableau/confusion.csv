@@ -1,0 +1,197 @@
+actual_type,actual_name,predicted_type,predicted_name,blocks,share_of_actual
+jpg,JPEG photo,jpg,JPEG photo,133,0.8867
+jpg,JPEG photo,png,PNG image,2,0.0133
+jpg,JPEG photo,gif,GIF image,2,0.0133
+jpg,JPEG photo,bmp,BMP bitmap,0,0.0000
+jpg,JPEG photo,pdf,PDF document,0,0.0000
+jpg,JPEG photo,zip,ZIP archive,3,0.0200
+jpg,JPEG photo,gz,Gzip file,10,0.0667
+jpg,JPEG photo,wav,WAV audio,0,0.0000
+jpg,JPEG photo,elf,Linux program (ELF),0,0.0000
+jpg,JPEG photo,txt,Plain text,0,0.0000
+jpg,JPEG photo,html,Web page (HTML),0,0.0000
+jpg,JPEG photo,json,JSON data,0,0.0000
+jpg,JPEG photo,csv,CSV table,0,0.0000
+jpg,JPEG photo,xml,XML data,0,0.0000
+png,PNG image,jpg,JPEG photo,0,0.0000
+png,PNG image,png,PNG image,91,0.6067
+png,PNG image,gif,GIF image,4,0.0267
+png,PNG image,bmp,BMP bitmap,0,0.0000
+png,PNG image,pdf,PDF document,0,0.0000
+png,PNG image,zip,ZIP archive,31,0.2067
+png,PNG image,gz,Gzip file,24,0.1600
+png,PNG image,wav,WAV audio,0,0.0000
+png,PNG image,elf,Linux program (ELF),0,0.0000
+png,PNG image,txt,Plain text,0,0.0000
+png,PNG image,html,Web page (HTML),0,0.0000
+png,PNG image,json,JSON data,0,0.0000
+png,PNG image,csv,CSV table,0,0.0000
+png,PNG image,xml,XML data,0,0.0000
+gif,GIF image,jpg,JPEG photo,1,0.0067
+gif,GIF image,png,PNG image,6,0.0400
+gif,GIF image,gif,GIF image,129,0.8600
+gif,GIF image,bmp,BMP bitmap,0,0.0000
+gif,GIF image,pdf,PDF document,0,0.0000
+gif,GIF image,zip,ZIP archive,5,0.0333
+gif,GIF image,gz,Gzip file,9,0.0600
+gif,GIF image,wav,WAV audio,0,0.0000
+gif,GIF image,elf,Linux program (ELF),0,0.0000
+gif,GIF image,txt,Plain text,0,0.0000
+gif,GIF image,html,Web page (HTML),0,0.0000
+gif,GIF image,json,JSON data,0,0.0000
+gif,GIF image,csv,CSV table,0,0.0000
+gif,GIF image,xml,XML data,0,0.0000
+bmp,BMP bitmap,jpg,JPEG photo,0,0.0000
+bmp,BMP bitmap,png,PNG image,0,0.0000
+bmp,BMP bitmap,gif,GIF image,5,0.0333
+bmp,BMP bitmap,bmp,BMP bitmap,141,0.9400
+bmp,BMP bitmap,pdf,PDF document,0,0.0000
+bmp,BMP bitmap,zip,ZIP archive,0,0.0000
+bmp,BMP bitmap,gz,Gzip file,0,0.0000
+bmp,BMP bitmap,wav,WAV audio,1,0.0067
+bmp,BMP bitmap,elf,Linux program (ELF),3,0.0200
+bmp,BMP bitmap,txt,Plain text,0,0.0000
+bmp,BMP bitmap,html,Web page (HTML),0,0.0000
+bmp,BMP bitmap,json,JSON data,0,0.0000
+bmp,BMP bitmap,csv,CSV table,0,0.0000
+bmp,BMP bitmap,xml,XML data,0,0.0000
+pdf,PDF document,jpg,JPEG photo,0,0.0000
+pdf,PDF document,png,PNG image,0,0.0000
+pdf,PDF document,gif,GIF image,0,0.0000
+pdf,PDF document,bmp,BMP bitmap,0,0.0000
+pdf,PDF document,pdf,PDF document,147,0.9800
+pdf,PDF document,zip,ZIP archive,0,0.0000
+pdf,PDF document,gz,Gzip file,2,0.0133
+pdf,PDF document,wav,WAV audio,0,0.0000
+pdf,PDF document,elf,Linux program (ELF),0,0.0000
+pdf,PDF document,txt,Plain text,1,0.0067
+pdf,PDF document,html,Web page (HTML),0,0.0000
+pdf,PDF document,json,JSON data,0,0.0000
+pdf,PDF document,csv,CSV table,0,0.0000
+pdf,PDF document,xml,XML data,0,0.0000
+zip,ZIP archive,jpg,JPEG photo,1,0.0067
+zip,ZIP archive,png,PNG image,36,0.2400
+zip,ZIP archive,gif,GIF image,5,0.0333
+zip,ZIP archive,bmp,BMP bitmap,0,0.0000
+zip,ZIP archive,pdf,PDF document,0,0.0000
+zip,ZIP archive,zip,ZIP archive,47,0.3133
+zip,ZIP archive,gz,Gzip file,61,0.4067
+zip,ZIP archive,wav,WAV audio,0,0.0000
+zip,ZIP archive,elf,Linux program (ELF),0,0.0000
+zip,ZIP archive,txt,Plain text,0,0.0000
+zip,ZIP archive,html,Web page (HTML),0,0.0000
+zip,ZIP archive,json,JSON data,0,0.0000
+zip,ZIP archive,csv,CSV table,0,0.0000
+zip,ZIP archive,xml,XML data,0,0.0000
+gz,Gzip file,jpg,JPEG photo,1,0.0067
+gz,Gzip file,png,PNG image,44,0.2933
+gz,Gzip file,gif,GIF image,11,0.0733
+gz,Gzip file,bmp,BMP bitmap,0,0.0000
+gz,Gzip file,pdf,PDF document,0,0.0000
+gz,Gzip file,zip,ZIP archive,42,0.2800
+gz,Gzip file,gz,Gzip file,52,0.3467
+gz,Gzip file,wav,WAV audio,0,0.0000
+gz,Gzip file,elf,Linux program (ELF),0,0.0000
+gz,Gzip file,txt,Plain text,0,0.0000
+gz,Gzip file,html,Web page (HTML),0,0.0000
+gz,Gzip file,json,JSON data,0,0.0000
+gz,Gzip file,csv,CSV table,0,0.0000
+gz,Gzip file,xml,XML data,0,0.0000
+wav,WAV audio,jpg,JPEG photo,0,0.0000
+wav,WAV audio,png,PNG image,0,0.0000
+wav,WAV audio,gif,GIF image,1,0.0067
+wav,WAV audio,bmp,BMP bitmap,4,0.0267
+wav,WAV audio,pdf,PDF document,0,0.0000
+wav,WAV audio,zip,ZIP archive,2,0.0133
+wav,WAV audio,gz,Gzip file,1,0.0067
+wav,WAV audio,wav,WAV audio,142,0.9467
+wav,WAV audio,elf,Linux program (ELF),0,0.0000
+wav,WAV audio,txt,Plain text,0,0.0000
+wav,WAV audio,html,Web page (HTML),0,0.0000
+wav,WAV audio,json,JSON data,0,0.0000
+wav,WAV audio,csv,CSV table,0,0.0000
+wav,WAV audio,xml,XML data,0,0.0000
+elf,Linux program (ELF),jpg,JPEG photo,0,0.0000
+elf,Linux program (ELF),png,PNG image,0,0.0000
+elf,Linux program (ELF),gif,GIF image,1,0.0067
+elf,Linux program (ELF),bmp,BMP bitmap,2,0.0133
+elf,Linux program (ELF),pdf,PDF document,0,0.0000
+elf,Linux program (ELF),zip,ZIP archive,1,0.0067
+elf,Linux program (ELF),gz,Gzip file,0,0.0000
+elf,Linux program (ELF),wav,WAV audio,0,0.0000
+elf,Linux program (ELF),elf,Linux program (ELF),145,0.9667
+elf,Linux program (ELF),txt,Plain text,0,0.0000
+elf,Linux program (ELF),html,Web page (HTML),0,0.0000
+elf,Linux program (ELF),json,JSON data,0,0.0000
+elf,Linux program (ELF),csv,CSV table,1,0.0067
+elf,Linux program (ELF),xml,XML data,0,0.0000
+txt,Plain text,jpg,JPEG photo,0,0.0000
+txt,Plain text,png,PNG image,0,0.0000
+txt,Plain text,gif,GIF image,0,0.0000
+txt,Plain text,bmp,BMP bitmap,0,0.0000
+txt,Plain text,pdf,PDF document,0,0.0000
+txt,Plain text,zip,ZIP archive,1,0.0067
+txt,Plain text,gz,Gzip file,0,0.0000
+txt,Plain text,wav,WAV audio,0,0.0000
+txt,Plain text,elf,Linux program (ELF),0,0.0000
+txt,Plain text,txt,Plain text,124,0.8267
+txt,Plain text,html,Web page (HTML),25,0.1667
+txt,Plain text,json,JSON data,0,0.0000
+txt,Plain text,csv,CSV table,0,0.0000
+txt,Plain text,xml,XML data,0,0.0000
+html,Web page (HTML),jpg,JPEG photo,0,0.0000
+html,Web page (HTML),png,PNG image,0,0.0000
+html,Web page (HTML),gif,GIF image,0,0.0000
+html,Web page (HTML),bmp,BMP bitmap,0,0.0000
+html,Web page (HTML),pdf,PDF document,0,0.0000
+html,Web page (HTML),zip,ZIP archive,1,0.0067
+html,Web page (HTML),gz,Gzip file,0,0.0000
+html,Web page (HTML),wav,WAV audio,0,0.0000
+html,Web page (HTML),elf,Linux program (ELF),0,0.0000
+html,Web page (HTML),txt,Plain text,25,0.1667
+html,Web page (HTML),html,Web page (HTML),124,0.8267
+html,Web page (HTML),json,JSON data,0,0.0000
+html,Web page (HTML),csv,CSV table,0,0.0000
+html,Web page (HTML),xml,XML data,0,0.0000
+json,JSON data,jpg,JPEG photo,0,0.0000
+json,JSON data,png,PNG image,0,0.0000
+json,JSON data,gif,GIF image,0,0.0000
+json,JSON data,bmp,BMP bitmap,0,0.0000
+json,JSON data,pdf,PDF document,0,0.0000
+json,JSON data,zip,ZIP archive,0,0.0000
+json,JSON data,gz,Gzip file,0,0.0000
+json,JSON data,wav,WAV audio,0,0.0000
+json,JSON data,elf,Linux program (ELF),0,0.0000
+json,JSON data,txt,Plain text,0,0.0000
+json,JSON data,html,Web page (HTML),0,0.0000
+json,JSON data,json,JSON data,150,1.0000
+json,JSON data,csv,CSV table,0,0.0000
+json,JSON data,xml,XML data,0,0.0000
+csv,CSV table,jpg,JPEG photo,0,0.0000
+csv,CSV table,png,PNG image,0,0.0000
+csv,CSV table,gif,GIF image,0,0.0000
+csv,CSV table,bmp,BMP bitmap,0,0.0000
+csv,CSV table,pdf,PDF document,0,0.0000
+csv,CSV table,zip,ZIP archive,0,0.0000
+csv,CSV table,gz,Gzip file,0,0.0000
+csv,CSV table,wav,WAV audio,0,0.0000
+csv,CSV table,elf,Linux program (ELF),0,0.0000
+csv,CSV table,txt,Plain text,0,0.0000
+csv,CSV table,html,Web page (HTML),0,0.0000
+csv,CSV table,json,JSON data,0,0.0000
+csv,CSV table,csv,CSV table,150,1.0000
+csv,CSV table,xml,XML data,0,0.0000
+xml,XML data,jpg,JPEG photo,0,0.0000
+xml,XML data,png,PNG image,0,0.0000
+xml,XML data,gif,GIF image,0,0.0000
+xml,XML data,bmp,BMP bitmap,0,0.0000
+xml,XML data,pdf,PDF document,0,0.0000
+xml,XML data,zip,ZIP archive,0,0.0000
+xml,XML data,gz,Gzip file,0,0.0000
+xml,XML data,wav,WAV audio,0,0.0000
+xml,XML data,elf,Linux program (ELF),0,0.0000
+xml,XML data,txt,Plain text,0,0.0000
+xml,XML data,html,Web page (HTML),0,0.0000
+xml,XML data,json,JSON data,0,0.0000
+xml,XML data,csv,CSV table,0,0.0000
+xml,XML data,xml,XML data,150,1.0000
