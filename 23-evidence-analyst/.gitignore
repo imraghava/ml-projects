@@ -1,0 +1,8 @@
+__pycache__/
+ci-logs/
+demo/frames/
+demo/composed/
+demo/images/
+demo/reel.mp4
+demo/still_*.png
+demo/scenes/

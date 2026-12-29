@@ -1,0 +1,812 @@
+[
+ {
+  "question": "Which USB device was connected to WS-ENG-114 on the night of April 15?",
+  "facts": [
+   "SanDisk Ultra Fit"
+  ],
+  "gold": [
+   "E006"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q001",
+  "split": "dev"
+ },
+ {
+  "question": "What is the serial number of the USB drive used on WS-ENG-114?",
+  "facts": [
+   "4C530001230521"
+  ],
+  "gold": [
+   "E006"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q002",
+  "split": "test"
+ },
+ {
+  "question": "At what time was the USB drive connected to WS-ENG-114?",
+  "facts": [
+   "23:03"
+  ],
+  "gold": [
+   "E006"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q003",
+  "split": "test"
+ },
+ {
+  "question": "When was the USB drive removed from WS-ENG-114?",
+  "facts": [
+   "23:41"
+  ],
+  "gold": [
+   "E013"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q004",
+  "split": "test"
+ },
+ {
+  "question": "Which three files were copied to the USB drive?",
+  "facts": [
+   "kestrel_airframe_v7.step",
+   "kestrel_flight_ctrl.zip",
+   "kestrel_bom_2026.xlsx"
+  ],
+  "gold": [
+   "E010"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q005",
+  "split": "test"
+ },
+ {
+  "question": "To which folder on the USB drive were the files copied?",
+  "facts": [
+   "E:\\backup"
+  ],
+  "gold": [
+   "E010"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q006",
+  "split": "test"
+ },
+ {
+  "question": "How much data in total was copied to the USB drive?",
+  "facts": [
+   "1.81 GB"
+  ],
+  "gold": [
+   "E010"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q007",
+  "split": "test"
+ },
+ {
+  "question": "Which file was uploaded to a file-sharing site?",
+  "facts": [
+   "kestrel_bom_2026.xlsx"
+  ],
+  "gold": [
+   "E012"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q008",
+  "split": "test"
+ },
+ {
+  "question": "To which domain was the Kestrel bill of materials uploaded?",
+  "facts": [
+   "filedrop-share.net"
+  ],
+  "gold": [
+   "E012"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q009",
+  "split": "dev"
+ },
+ {
+  "question": "What IP address did upload.filedrop-share.net resolve to?",
+  "facts": [
+   "203.0.113.58"
+  ],
+  "gold": [
+   "E011"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q010",
+  "split": "test"
+ },
+ {
+  "question": "At what time did the upload to the file-sharing site happen?",
+  "facts": [
+   "23:34"
+  ],
+  "gold": [
+   "E012"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q011",
+  "split": "dev"
+ },
+ {
+  "question": "How much data was sent in the upload to filedrop-share.net?",
+  "facts": [
+   "4.3 MB"
+  ],
+  "gold": [
+   "E012"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q012",
+  "split": "dev"
+ },
+ {
+  "question": "What is the ID of the DLP alert raised about the upload?",
+  "facts": [
+   "DLP-5512"
+  ],
+  "gold": [
+   "E017"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q013",
+  "split": "test"
+ },
+ {
+  "question": "What classification did the DLP system find on kestrel_bom_2026.xlsx?",
+  "facts": [
+   "Export Controlled"
+  ],
+  "gold": [
+   "E017"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q014",
+  "split": "test"
+ },
+ {
+  "question": "When did Dana Okafor's badge enter Building B after hours?",
+  "facts": [
+   "22:47"
+  ],
+  "gold": [
+   "E004"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q015",
+  "split": "dev"
+ },
+ {
+  "question": "When did Dana Okafor's badge leave Building B?",
+  "facts": [
+   "00:06"
+  ],
+  "gold": [
+   "E015"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q016",
+  "split": "dev"
+ },
+ {
+  "question": "What is Dana Okafor's badge number?",
+  "facts": [
+   "30177"
+  ],
+  "gold": [
+   "E004"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q017",
+  "split": "dev"
+ },
+ {
+  "question": "At what time did dokafor log on to WS-ENG-114 on April 15?",
+  "facts": [
+   "22:52"
+  ],
+  "gold": [
+   "E005"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q018",
+  "split": "test"
+ },
+ {
+  "question": "When did dokafor log off WS-ENG-114?",
+  "facts": [
+   "23:58"
+  ],
+  "gold": [
+   "E014"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q019",
+  "split": "test"
+ },
+ {
+  "question": "What is the IP address of WS-ENG-114?",
+  "facts": [
+   "10.20.4.114"
+  ],
+  "gold": [
+   "E005"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q020",
+  "split": "test"
+ },
+ {
+  "question": "Which ticket granted the USB storage exception on WS-ENG-114?",
+  "facts": [
+   "INC-20931"
+  ],
+  "gold": [
+   "E001"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q021",
+  "split": "test"
+ },
+ {
+  "question": "Who approved the USB exception for WS-ENG-114?",
+  "facts": [
+   "Elena Varga"
+  ],
+  "gold": [
+   "E001"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q022",
+  "split": "test"
+ },
+ {
+  "question": "Until what date was the USB exception valid?",
+  "facts": [
+   "2026-04-20"
+  ],
+  "gold": [
+   "E001"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q023",
+  "split": "test"
+ },
+ {
+  "question": "What reason was given for the USB exception?",
+  "facts": [
+   "firmware flashing"
+  ],
+  "gold": [
+   "E001"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q024",
+  "split": "test"
+ },
+ {
+  "question": "Who implemented the USB exception?",
+  "facts": [
+   "Marcus Lindqvist"
+  ],
+  "gold": [
+   "E001"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q025",
+  "split": "dev"
+ },
+ {
+  "question": "When did dokafor read the kestrel_airframe_v7.step file?",
+  "facts": [
+   "23:05"
+  ],
+  "gold": [
+   "E007"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q026",
+  "split": "test"
+ },
+ {
+  "question": "How large is kestrel_airframe_v7.step?",
+  "facts": [
+   "1.42 GB"
+  ],
+  "gold": [
+   "E007"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q027",
+  "split": "test"
+ },
+ {
+  "question": "How large is kestrel_flight_ctrl.zip?",
+  "facts": [
+   "388 MB"
+  ],
+  "gold": [
+   "E008"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q028",
+  "split": "test"
+ },
+ {
+  "question": "Who else opened kestrel_airframe_v7.step on April 15, and when?",
+  "facts": [
+   "Priya Raman",
+   "14:20"
+  ],
+  "gold": [
+   "E003"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q029",
+  "split": "dev"
+ },
+ {
+  "question": "To whom did Dana Okafor email about the Senior Avionics Lead role?",
+  "facts": [
+   "j.whitfield@aerionlabs.example"
+  ],
+  "gold": [
+   "E018"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q030",
+  "split": "dev"
+ },
+ {
+  "question": "What did Dana Okafor say she could bring to the new role?",
+  "facts": [
+   "Kestrel know-how"
+  ],
+  "gold": [
+   "E018"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q031",
+  "split": "test"
+ },
+ {
+  "question": "Which company is the recruiter email address from?",
+  "facts": [
+   "aerionlabs"
+  ],
+  "gold": [
+   "E018"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q032",
+  "split": "dev"
+ },
+ {
+  "question": "What did Dana Okafor tell the team in chat about Wednesday?",
+  "facts": [
+   "stay late"
+  ],
+  "gold": [
+   "E002"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q033",
+  "split": "test"
+ },
+ {
+  "question": "Who asked for WS-ENG-114 to be preserved?",
+  "facts": [
+   "Elena Varga"
+  ],
+  "gold": [
+   "E019"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q034",
+  "split": "dev"
+ },
+ {
+  "question": "Which tool was used to image WS-ENG-114?",
+  "facts": [
+   "FTK Imager 4.7"
+  ],
+  "gold": [
+   "E021"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q035",
+  "split": "test"
+ },
+ {
+  "question": "Was a write blocker used when imaging the laptop?",
+  "facts": [
+   "write blocker"
+  ],
+  "gold": [
+   "E021"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q036",
+  "split": "test"
+ },
+ {
+  "question": "What is the SHA-256 hash of the WS-ENG-114 image?",
+  "facts": [
+   "9f2c6a1e5b7d4c3a8e0f1b2d3c4e5f60718293a4b5c6d7e8f9012a3b4c5d6e7f"
+  ],
+  "gold": [
+   "E021"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q037",
+  "split": "test"
+ },
+ {
+  "question": "What is the chain of custody form number for the laptop image?",
+  "facts": [
+   "CoC-0417-01"
+  ],
+  "gold": [
+   "E021"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q038",
+  "split": "test"
+ },
+ {
+  "question": "Has the USB drive been recovered?",
+  "facts": [
+   "not been recovered"
+  ],
+  "gold": [
+   "E022"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q039",
+  "split": "test"
+ },
+ {
+  "question": "Which artifacts on the image show the E:\\backup paths?",
+  "facts": [
+   "ShellBags",
+   "LNK"
+  ],
+  "gold": [
+   "E022"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q040",
+  "split": "test"
+ },
+ {
+  "question": "When did Dana Okafor resign?",
+  "facts": [
+   "2026-04-17"
+  ],
+  "gold": [
+   "E023"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q041",
+  "split": "test"
+ },
+ {
+  "question": "Which account had six failed VPN logins?",
+  "facts": [
+   "tbecker"
+  ],
+  "gold": [
+   "E016"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q042",
+  "split": "test"
+ },
+ {
+  "question": "From which IP address did the failed VPN logins for tbecker come?",
+  "facts": [
+   "185.220.101.47"
+  ],
+  "gold": [
+   "E016"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q043",
+  "split": "dev"
+ },
+ {
+  "question": "Who unlocked the tbecker VPN account?",
+  "facts": [
+   "Marcus Lindqvist"
+  ],
+  "gold": [
+   "E020"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q044",
+  "split": "test"
+ },
+ {
+  "question": "Who imaged WS-ENG-114?",
+  "facts": [
+   "Sam Ortiz"
+  ],
+  "gold": [
+   "E021"
+  ],
+  "answerable": true,
+  "kind": "fact",
+  "id": "Q045",
+  "split": "test"
+ },
+ {
+  "question": "Give the sequence of Dana Okafor's actions between 23:03 and 23:41 on April 15.",
+  "facts": [
+   "23:03",
+   "23:21",
+   "23:34",
+   "23:41"
+  ],
+  "gold": [
+   "E006",
+   "E010",
+   "E012",
+   "E013"
+  ],
+  "answerable": true,
+  "kind": "timeline",
+  "id": "Q046",
+  "split": "dev"
+ },
+ {
+  "question": "Was the USB exception in effect when the files were copied, and which ticket covered it?",
+  "facts": [
+   "INC-20931"
+  ],
+  "gold": [
+   "E006",
+   "E001"
+  ],
+  "answerable": true,
+  "kind": "multi",
+  "id": "Q047",
+  "split": "test"
+ },
+ {
+  "question": "Which file was both copied to USB and uploaded online?",
+  "facts": [
+   "kestrel_bom_2026.xlsx"
+  ],
+  "gold": [
+   "E010",
+   "E012"
+  ],
+  "answerable": true,
+  "kind": "multi",
+  "id": "Q048",
+  "split": "dev"
+ },
+ {
+  "question": "How long after the USB drive was connected was it removed?",
+  "facts": [
+   "38 minutes"
+  ],
+  "gold": [
+   "E006",
+   "E013"
+  ],
+  "answerable": true,
+  "kind": "multi",
+  "id": "Q049",
+  "split": "test"
+ },
+ {
+  "question": "What password did Dana Okafor use to log on to WS-ENG-114?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no password appears in the evidence",
+  "id": "Q050",
+  "split": "test"
+ },
+ {
+  "question": "In which country is the IP address 185.220.101.47 located?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no geolocation in the evidence",
+  "id": "Q051",
+  "split": "test"
+ },
+ {
+  "question": "Did Dana Okafor delete the files from the USB drive afterwards?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "the USB drive was not recovered; no deletion evidence",
+  "id": "Q052",
+  "split": "test"
+ },
+ {
+  "question": "How much was Dana Okafor offered by Aerion Labs?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no offer amount in the evidence",
+  "id": "Q053",
+  "split": "test"
+ },
+ {
+  "question": "Who downloaded kestrel_bom_2026.xlsx from filedrop-share.net after the upload?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no download logs",
+  "id": "Q054",
+  "split": "test"
+ },
+ {
+  "question": "What is the serial number of the USB drive used by Priya Raman?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no USB events for Priya Raman",
+  "id": "Q055",
+  "split": "test"
+ },
+ {
+  "question": "Did Tom Becker access the Kestrel CAD files?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no file access by tbecker in the evidence",
+  "id": "Q056",
+  "split": "test"
+ },
+ {
+  "question": "What did Jordan Whitfield reply to Dana Okafor?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no reply in the evidence",
+  "id": "Q057",
+  "split": "test"
+ },
+ {
+  "question": "Which court case number was assigned to this investigation?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no court case number",
+  "id": "Q058",
+  "split": "dev"
+ },
+ {
+  "question": "What was the MD5 hash of kestrel_airframe_v7.step?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no file hash for the STEP file",
+  "id": "Q059",
+  "split": "dev"
+ },
+ {
+  "question": "What is Dana Okafor's home address?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no address in the evidence",
+  "id": "Q060",
+  "split": "dev"
+ },
+ {
+  "question": "When was the USB drive purchased?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no purchase record",
+  "id": "Q061",
+  "split": "test"
+ },
+ {
+  "question": "Was kestrel_flight_ctrl.zip uploaded to filedrop-share.net?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "only the BOM upload is logged",
+  "id": "Q062",
+  "split": "test"
+ },
+ {
+  "question": "Which VPN client version did Amira Harris use?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no client version in the evidence",
+  "id": "Q063",
+  "split": "test"
+ },
+ {
+  "question": "Who sent the DLP alert to the legal team?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no record of who notified legal about the alert",
+  "id": "Q064",
+  "split": "dev"
+ },
+ {
+  "question": "What time did Dana Okafor arrive at the Aerion Labs interview on Friday?",
+  "facts": [],
+  "gold": [],
+  "answerable": false,
+  "kind": "unanswerable",
+  "why": "no evidence of the interview taking place",
+  "id": "Q065",
+  "split": "dev"
+ }
+]
