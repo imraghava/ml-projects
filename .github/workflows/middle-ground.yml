@@ -1,0 +1,44 @@
+name: Middle Ground (project 25)
+
+# Tests the privacy scrub, the safety screen, the store and the checks on the AI's read; clicks through the app in a
+# real browser; publishes it to a Hugging Face Space with a private data set; checks the live Space.
+
+on:
+  push:
+    branches: [main]
+    paths: ["25-middle-ground/**", ".github/workflows/middle-ground.yml"]
+  pull_request:
+    paths: ["25-middle-ground/**"]
+  workflow_dispatch:
+
+jobs:
+  test-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: 25-middle-ground
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -q "gradio==6.33.0" "huggingface_hub>=0.30" pytest playwright
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Click through the app in a real browser (local, no AI token)
+        run: |
+          python -m playwright install --with-deps chromium > /dev/null
+          (MG_LOCAL_ADMIN=1 MG_DATA=/tmp/mg python app.py > /tmp/app.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:7860/ > /dev/null && break; sleep 2; done
+          python scripts/smoke_app.py http://127.0.0.1:7860/ /tmp/shots --admin || { cat /tmp/app.log; exit 1; }
+      - name: Publish to Hugging Face
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MG_HF_TOKEN: ${{ secrets.MG_HF_TOKEN }}
+        run: python hf/deploy.py
+      - name: Check the live Space
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: python scripts/check_live.py

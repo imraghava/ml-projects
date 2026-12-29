@@ -1,0 +1,2 @@
+# Gradio itself is installed by the Space (sdk_version in README.md).
+huggingface_hub>=0.30
