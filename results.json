@@ -1,0 +1,1186 @@
+{
+  "data": {
+    "block_bytes": 512,
+    "types": 14,
+    "train_blocks": 5040,
+    "validation_blocks": 1680,
+    "test_blocks": 2100,
+    "blocks_per_file": 3,
+    "features": 274
+  },
+  "model_choice": [
+    {
+      "setting": "Maximum entropy (SDCA), L2 1e-4",
+      "validation_accuracy": 75.7,
+      "seconds": 3.3
+    },
+    {
+      "setting": "Maximum entropy (SDCA), L2 1e-2",
+      "validation_accuracy": 61.4,
+      "seconds": 0.3
+    },
+    {
+      "setting": "Boosted trees (FastTree, one-vs-all), 100 trees x 20 leaves",
+      "validation_accuracy": 83,
+      "seconds": 24.3
+    },
+    {
+      "setting": "Boosted trees (FastTree, one-vs-all), 200 trees x 31 leaves",
+      "validation_accuracy": 83.1,
+      "seconds": 62.6
+    }
+  ],
+  "chosen": "Boosted trees (FastTree, one-vs-all), 200 trees x 31 leaves",
+  "test": {
+    "methods": [
+      {
+        "method": "Magic-number check (header-based tools)",
+        "accuracy": 0,
+        "macro_f1": 0,
+        "unknown": 99.4
+      },
+      {
+        "method": "Entropy nearest-centroid rule",
+        "accuracy": 50.7,
+        "macro_f1": 49.3,
+        "unknown": 0
+      },
+      {
+        "method": "ML.NET: Boosted trees (FastTree, one-vs-all), 200 trees x 31 leaves",
+        "accuracy": 82.1,
+        "macro_f1": 82.3,
+        "unknown": 0
+      }
+    ],
+    "top2_accuracy": 91.1,
+    "chance": 7.1,
+    "per_type": [
+      {
+        "type": "jpg",
+        "name": "JPEG photo",
+        "blocks": 150,
+        "precision": 97.8,
+        "recall": 88.7,
+        "f1": 93,
+        "entropy_rule_recall": 15.3,
+        "most_confused_with": "gz"
+      },
+      {
+        "type": "png",
+        "name": "PNG image",
+        "blocks": 150,
+        "precision": 50.8,
+        "recall": 60.7,
+        "f1": 55.3,
+        "entropy_rule_recall": 54.7,
+        "most_confused_with": "zip"
+      },
+      {
+        "type": "gif",
+        "name": "GIF image",
+        "blocks": 150,
+        "precision": 81.6,
+        "recall": 86,
+        "f1": 83.8,
+        "entropy_rule_recall": 64.7,
+        "most_confused_with": "gz"
+      },
+      {
+        "type": "bmp",
+        "name": "BMP bitmap",
+        "blocks": 150,
+        "precision": 95.9,
+        "recall": 94,
+        "f1": 94.9,
+        "entropy_rule_recall": 37.3,
+        "most_confused_with": "gif"
+      },
+      {
+        "type": "pdf",
+        "name": "PDF document",
+        "blocks": 150,
+        "precision": 100,
+        "recall": 98,
+        "f1": 99,
+        "entropy_rule_recall": 96.7,
+        "most_confused_with": "gz"
+      },
+      {
+        "type": "zip",
+        "name": "ZIP archive",
+        "blocks": 150,
+        "precision": 35.3,
+        "recall": 31.3,
+        "f1": 33.2,
+        "entropy_rule_recall": 6,
+        "most_confused_with": "gz"
+      },
+      {
+        "type": "gz",
+        "name": "Gzip file",
+        "blocks": 150,
+        "precision": 32.7,
+        "recall": 34.7,
+        "f1": 33.7,
+        "entropy_rule_recall": 18.7,
+        "most_confused_with": "png"
+      },
+      {
+        "type": "wav",
+        "name": "WAV audio",
+        "blocks": 150,
+        "precision": 99.3,
+        "recall": 94.7,
+        "f1": 96.9,
+        "entropy_rule_recall": 52,
+        "most_confused_with": "bmp"
+      },
+      {
+        "type": "elf",
+        "name": "Linux program (ELF)",
+        "blocks": 150,
+        "precision": 98,
+        "recall": 96.7,
+        "f1": 97.3,
+        "entropy_rule_recall": 44.7,
+        "most_confused_with": "bmp"
+      },
+      {
+        "type": "txt",
+        "name": "Plain text",
+        "blocks": 150,
+        "precision": 82.7,
+        "recall": 82.7,
+        "f1": 82.7,
+        "entropy_rule_recall": 47.3,
+        "most_confused_with": "html"
+      },
+      {
+        "type": "html",
+        "name": "Web page (HTML)",
+        "blocks": 150,
+        "precision": 83.2,
+        "recall": 82.7,
+        "f1": 82.9,
+        "entropy_rule_recall": 41.3,
+        "most_confused_with": "txt"
+      },
+      {
+        "type": "json",
+        "name": "JSON data",
+        "blocks": 150,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100,
+        "entropy_rule_recall": 74,
+        "most_confused_with": ""
+      },
+      {
+        "type": "csv",
+        "name": "CSV table",
+        "blocks": 150,
+        "precision": 99.3,
+        "recall": 100,
+        "f1": 99.7,
+        "entropy_rule_recall": 66,
+        "most_confused_with": ""
+      },
+      {
+        "type": "xml",
+        "name": "XML data",
+        "blocks": 150,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100,
+        "entropy_rule_recall": 90.7,
+        "most_confused_with": ""
+      }
+    ],
+    "confusion": [
+      {
+        "actual": "jpg",
+        "predicted": "jpg",
+        "count": 133
+      },
+      {
+        "actual": "jpg",
+        "predicted": "png",
+        "count": 2
+      },
+      {
+        "actual": "jpg",
+        "predicted": "gif",
+        "count": 2
+      },
+      {
+        "actual": "jpg",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "jpg",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "jpg",
+        "predicted": "zip",
+        "count": 3
+      },
+      {
+        "actual": "jpg",
+        "predicted": "gz",
+        "count": 10
+      },
+      {
+        "actual": "jpg",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "jpg",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "jpg",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "jpg",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "jpg",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "jpg",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "jpg",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "png",
+        "count": 91
+      },
+      {
+        "actual": "png",
+        "predicted": "gif",
+        "count": 4
+      },
+      {
+        "actual": "png",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "zip",
+        "count": 31
+      },
+      {
+        "actual": "png",
+        "predicted": "gz",
+        "count": 24
+      },
+      {
+        "actual": "png",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "png",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "gif",
+        "predicted": "jpg",
+        "count": 1
+      },
+      {
+        "actual": "gif",
+        "predicted": "png",
+        "count": 6
+      },
+      {
+        "actual": "gif",
+        "predicted": "gif",
+        "count": 129
+      },
+      {
+        "actual": "gif",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "gif",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "gif",
+        "predicted": "zip",
+        "count": 5
+      },
+      {
+        "actual": "gif",
+        "predicted": "gz",
+        "count": 9
+      },
+      {
+        "actual": "gif",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "gif",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "gif",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "gif",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "gif",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "gif",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "gif",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "png",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "gif",
+        "count": 5
+      },
+      {
+        "actual": "bmp",
+        "predicted": "bmp",
+        "count": 141
+      },
+      {
+        "actual": "bmp",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "zip",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "gz",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "wav",
+        "count": 1
+      },
+      {
+        "actual": "bmp",
+        "predicted": "elf",
+        "count": 3
+      },
+      {
+        "actual": "bmp",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "bmp",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "png",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "gif",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "pdf",
+        "count": 147
+      },
+      {
+        "actual": "pdf",
+        "predicted": "zip",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "gz",
+        "count": 2
+      },
+      {
+        "actual": "pdf",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "txt",
+        "count": 1
+      },
+      {
+        "actual": "pdf",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "pdf",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "zip",
+        "predicted": "jpg",
+        "count": 1
+      },
+      {
+        "actual": "zip",
+        "predicted": "png",
+        "count": 36
+      },
+      {
+        "actual": "zip",
+        "predicted": "gif",
+        "count": 5
+      },
+      {
+        "actual": "zip",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "zip",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "zip",
+        "predicted": "zip",
+        "count": 47
+      },
+      {
+        "actual": "zip",
+        "predicted": "gz",
+        "count": 61
+      },
+      {
+        "actual": "zip",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "zip",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "zip",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "zip",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "zip",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "zip",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "zip",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "gz",
+        "predicted": "jpg",
+        "count": 1
+      },
+      {
+        "actual": "gz",
+        "predicted": "png",
+        "count": 44
+      },
+      {
+        "actual": "gz",
+        "predicted": "gif",
+        "count": 11
+      },
+      {
+        "actual": "gz",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "gz",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "gz",
+        "predicted": "zip",
+        "count": 42
+      },
+      {
+        "actual": "gz",
+        "predicted": "gz",
+        "count": 52
+      },
+      {
+        "actual": "gz",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "gz",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "gz",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "gz",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "gz",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "gz",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "gz",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "wav",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "wav",
+        "predicted": "png",
+        "count": 0
+      },
+      {
+        "actual": "wav",
+        "predicted": "gif",
+        "count": 1
+      },
+      {
+        "actual": "wav",
+        "predicted": "bmp",
+        "count": 4
+      },
+      {
+        "actual": "wav",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "wav",
+        "predicted": "zip",
+        "count": 2
+      },
+      {
+        "actual": "wav",
+        "predicted": "gz",
+        "count": 1
+      },
+      {
+        "actual": "wav",
+        "predicted": "wav",
+        "count": 142
+      },
+      {
+        "actual": "wav",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "wav",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "wav",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "wav",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "wav",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "wav",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "elf",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "elf",
+        "predicted": "png",
+        "count": 0
+      },
+      {
+        "actual": "elf",
+        "predicted": "gif",
+        "count": 1
+      },
+      {
+        "actual": "elf",
+        "predicted": "bmp",
+        "count": 2
+      },
+      {
+        "actual": "elf",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "elf",
+        "predicted": "zip",
+        "count": 1
+      },
+      {
+        "actual": "elf",
+        "predicted": "gz",
+        "count": 0
+      },
+      {
+        "actual": "elf",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "elf",
+        "predicted": "elf",
+        "count": 145
+      },
+      {
+        "actual": "elf",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "elf",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "elf",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "elf",
+        "predicted": "csv",
+        "count": 1
+      },
+      {
+        "actual": "elf",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "png",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "gif",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "zip",
+        "count": 1
+      },
+      {
+        "actual": "txt",
+        "predicted": "gz",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "txt",
+        "count": 124
+      },
+      {
+        "actual": "txt",
+        "predicted": "html",
+        "count": 25
+      },
+      {
+        "actual": "txt",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "txt",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "png",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "gif",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "zip",
+        "count": 1
+      },
+      {
+        "actual": "html",
+        "predicted": "gz",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "txt",
+        "count": 25
+      },
+      {
+        "actual": "html",
+        "predicted": "html",
+        "count": 124
+      },
+      {
+        "actual": "html",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "html",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "png",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "gif",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "zip",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "gz",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "json",
+        "count": 150
+      },
+      {
+        "actual": "json",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "json",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "png",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "gif",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "zip",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "gz",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "csv",
+        "predicted": "csv",
+        "count": 150
+      },
+      {
+        "actual": "csv",
+        "predicted": "xml",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "jpg",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "png",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "gif",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "bmp",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "pdf",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "zip",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "gz",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "wav",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "elf",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "txt",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "html",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "json",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "csv",
+        "count": 0
+      },
+      {
+        "actual": "xml",
+        "predicted": "xml",
+        "count": 150
+      }
+    ]
+  },
+  "speed": {
+    "train_seconds": 68.3,
+    "ms_per_block": 0.11
+  }
+}
