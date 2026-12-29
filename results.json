@@ -1,0 +1,979 @@
+{
+  "config": {
+    "fishers": 5,
+    "max_boats": 3,
+    "seasons": 50,
+    "capacity": 100,
+    "growth": 0.5,
+    "catch_per_boat": 0.04,
+    "price": 1,
+    "boat_cost": 0.3,
+    "collapse_below": 10,
+    "shock": [0.6, 1.4],
+    "start": [40, 100],
+    "boat_limit": 1,
+    "inspect_chance": 0.5,
+    "episodes": 4000,
+    "alpha": 0.1,
+    "gamma": 0.95,
+    "epsilon": [0.3, 0.02],
+    "populations": 3,
+    "validation_lakes": 100,
+    "test_lakes": 200,
+    "validation_seeds": "10001-10100",
+    "test_seeds": "20001-20200"
+  },
+  "validation": [
+    {
+      "rule": {
+        "kind": "open",
+        "param": 0,
+        "label": "Open access (no rules)"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 37.3,
+        "mean_profit": 163.9,
+        "mean_final_stock": 10.6,
+        "mean_boats": 1.72,
+        "over_limit_pct": 54.1,
+        "mean_collapse_season": 9.8
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 100,
+        "mean_profit": 66.6,
+        "mean_final_stock": 0,
+        "mean_boats": 3,
+        "over_limit_pct": 100,
+        "mean_collapse_season": 3.9
+      }
+    },
+    {
+      "rule": {
+        "kind": "quota",
+        "param": 0.1,
+        "label": "Catch quota: 10% of the fish a season"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 350.3,
+        "mean_final_stock": 85.8,
+        "mean_boats": 1,
+        "over_limit_pct": 0.2,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 350.5,
+        "mean_final_stock": 85.8,
+        "mean_boats": 1,
+        "over_limit_pct": 0,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "quota",
+        "param": 0.15,
+        "label": "Catch quota: 15% of the fish a season"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 489.5,
+        "mean_final_stock": 75.2,
+        "mean_boats": 1,
+        "over_limit_pct": 0.3,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 489.7,
+        "mean_final_stock": 75.2,
+        "mean_boats": 1,
+        "over_limit_pct": 0,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "quota",
+        "param": 0.2,
+        "label": "Catch quota: 20% of the fish a season"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 552.7,
+        "mean_final_stock": 61.5,
+        "mean_boats": 1,
+        "over_limit_pct": 0.3,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 552.1,
+        "mean_final_stock": 61.3,
+        "mean_boats": 1,
+        "over_limit_pct": 0,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "quota",
+        "param": 0.25,
+        "label": "Catch quota: 25% of the fish a season"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 467.9,
+        "mean_final_stock": 48.3,
+        "mean_boats": 1.85,
+        "over_limit_pct": 76.4,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 437.4,
+        "mean_final_stock": 43.2,
+        "mean_boats": 2,
+        "over_limit_pct": 99.9,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "quota",
+        "param": 0.3,
+        "label": "Catch quota: 30% of the fish a season"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 412.4,
+        "mean_final_stock": 37.6,
+        "mean_boats": 1.75,
+        "over_limit_pct": 77.3,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 288.4,
+        "mean_final_stock": 20.9,
+        "mean_boats": 1.99,
+        "over_limit_pct": 99.3,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "quota",
+        "param": 0.4,
+        "label": "Catch quota: 40% of the fish a season"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 242.5,
+        "mean_final_stock": 19.2,
+        "mean_boats": 1.61,
+        "over_limit_pct": 58.5,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 100,
+        "mean_profit": 103.2,
+        "mean_final_stock": 0,
+        "mean_boats": 2,
+        "over_limit_pct": 100,
+        "mean_collapse_season": 11.8
+      }
+    },
+    {
+      "rule": {
+        "kind": "tax",
+        "param": 0.1,
+        "label": "Landing tax: 0.10 per tonne"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 33.3,
+        "mean_profit": 171.4,
+        "mean_final_stock": 11.5,
+        "mean_boats": 1.66,
+        "over_limit_pct": 46.8,
+        "mean_collapse_season": 9.2
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 100,
+        "mean_profit": 66.6,
+        "mean_final_stock": 0,
+        "mean_boats": 3,
+        "over_limit_pct": 100,
+        "mean_collapse_season": 3.9
+      }
+    },
+    {
+      "rule": {
+        "kind": "tax",
+        "param": 0.2,
+        "label": "Landing tax: 0.20 per tonne"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 214.2,
+        "mean_final_stock": 16.9,
+        "mean_boats": 1.44,
+        "over_limit_pct": 48.4,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 100,
+        "mean_profit": 66.6,
+        "mean_final_stock": 0,
+        "mean_boats": 3,
+        "over_limit_pct": 100,
+        "mean_collapse_season": 3.9
+      }
+    },
+    {
+      "rule": {
+        "kind": "tax",
+        "param": 0.3,
+        "label": "Landing tax: 0.30 per tonne"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 230,
+        "mean_final_stock": 17.7,
+        "mean_boats": 1.33,
+        "over_limit_pct": 37.6,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 100,
+        "mean_profit": 66.9,
+        "mean_final_stock": 0,
+        "mean_boats": 2.94,
+        "over_limit_pct": 98,
+        "mean_collapse_season": 4
+      }
+    },
+    {
+      "rule": {
+        "kind": "tax",
+        "param": 0.4,
+        "label": "Landing tax: 0.40 per tonne"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 220.2,
+        "mean_final_stock": 17.4,
+        "mean_boats": 1.39,
+        "over_limit_pct": 37.1,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 100,
+        "mean_profit": 68.5,
+        "mean_final_stock": 0,
+        "mean_boats": 2.74,
+        "over_limit_pct": 91.2,
+        "mean_collapse_season": 4.6
+      }
+    },
+    {
+      "rule": {
+        "kind": "tax",
+        "param": 0.5,
+        "label": "Landing tax: 0.50 per tonne"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 427.9,
+        "mean_final_stock": 37.8,
+        "mean_boats": 1.3,
+        "over_limit_pct": 38.5,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 100,
+        "mean_profit": 78.1,
+        "mean_final_stock": 0,
+        "mean_boats": 2.21,
+        "over_limit_pct": 73.8,
+        "mean_collapse_season": 7.8
+      }
+    },
+    {
+      "rule": {
+        "kind": "tax",
+        "param": 0.6,
+        "label": "Landing tax: 0.60 per tonne"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 384.1,
+        "mean_final_stock": 31.7,
+        "mean_boats": 1.29,
+        "over_limit_pct": 46.4,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 13,
+        "mean_profit": 218.1,
+        "mean_final_stock": 15.3,
+        "mean_boats": 1.31,
+        "over_limit_pct": 43.6,
+        "mean_collapse_season": 26.3
+      }
+    },
+    {
+      "rule": {
+        "kind": "fines",
+        "param": 0.5,
+        "label": "One boat each, inspected, fine 0.5 per extra boat"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 232,
+        "mean_final_stock": 17.9,
+        "mean_boats": 1.32,
+        "over_limit_pct": 42.7,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 100,
+        "mean_profit": 69.5,
+        "mean_final_stock": 0,
+        "mean_boats": 2.61,
+        "over_limit_pct": 80.3,
+        "mean_collapse_season": 5.3
+      }
+    },
+    {
+      "rule": {
+        "kind": "fines",
+        "param": 1,
+        "label": "One boat each, inspected, fine 1.0 per extra boat"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 240.1,
+        "mean_final_stock": 19.6,
+        "mean_boats": 1.54,
+        "over_limit_pct": 46.3,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 203.3,
+        "mean_final_stock": 16.6,
+        "mean_boats": 1.48,
+        "over_limit_pct": 24.1,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "fines",
+        "param": 2,
+        "label": "One boat each, inspected, fine 2.0 per extra boat"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 424.2,
+        "mean_final_stock": 36.4,
+        "mean_boats": 1.33,
+        "over_limit_pct": 22.7,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 321.8,
+        "mean_final_stock": 27.2,
+        "mean_boats": 1.38,
+        "over_limit_pct": 19.1,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "fines",
+        "param": 4,
+        "label": "One boat each, inspected, fine 4.0 per extra boat"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 538.8,
+        "mean_final_stock": 53.7,
+        "mean_boats": 1.12,
+        "over_limit_pct": 9.7,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 493.9,
+        "mean_final_stock": 45.2,
+        "mean_boats": 1.18,
+        "over_limit_pct": 9.2,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "fines",
+        "param": 8,
+        "label": "One boat each, inspected, fine 8.0 per extra boat"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 552.2,
+        "mean_final_stock": 61.3,
+        "mean_boats": 1,
+        "over_limit_pct": 0.1,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 552.1,
+        "mean_final_stock": 61.3,
+        "mean_boats": 1,
+        "over_limit_pct": 0,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "closure",
+        "param": 20,
+        "label": "Closed season below 20 tonnes"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 241.6,
+        "mean_final_stock": 18.6,
+        "mean_boats": 1.26,
+        "over_limit_pct": 41.9,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 241.6,
+        "mean_final_stock": 18.6,
+        "mean_boats": 1.26,
+        "over_limit_pct": 41.9,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "closure",
+        "param": 30,
+        "label": "Closed season below 30 tonnes"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 344.7,
+        "mean_final_stock": 27.4,
+        "mean_boats": 1.16,
+        "over_limit_pct": 38.6,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 344.7,
+        "mean_final_stock": 27.5,
+        "mean_boats": 1.16,
+        "over_limit_pct": 38.6,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "closure",
+        "param": 40,
+        "label": "Closed season below 40 tonnes"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 426.1,
+        "mean_final_stock": 36.9,
+        "mean_boats": 1.06,
+        "over_limit_pct": 35.3,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 426,
+        "mean_final_stock": 36.9,
+        "mean_boats": 1.06,
+        "over_limit_pct": 35.3,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "closure",
+        "param": 50,
+        "label": "Closed season below 50 tonnes"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 485.3,
+        "mean_final_stock": 43.4,
+        "mean_boats": 0.97,
+        "over_limit_pct": 32.3,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 485.3,
+        "mean_final_stock": 43.4,
+        "mean_boats": 0.97,
+        "over_limit_pct": 32.3,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "closure",
+        "param": 60,
+        "label": "Closed season below 60 tonnes"
+      },
+      "learned": {
+        "lakes": 300,
+        "collapse_pct": 0,
+        "mean_profit": 521.2,
+        "mean_final_stock": 50.2,
+        "mean_boats": 0.88,
+        "over_limit_pct": 29.3,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 100,
+        "collapse_pct": 0,
+        "mean_profit": 521.4,
+        "mean_final_stock": 50.2,
+        "mean_boats": 0.88,
+        "over_limit_pct": 29.2,
+        "mean_collapse_season": null
+      }
+    }
+  ],
+  "chosen": [
+    {
+      "kind": "open",
+      "param": 0,
+      "label": "Open access (no rules)"
+    },
+    {
+      "kind": "quota",
+      "param": 0.2,
+      "label": "Catch quota: 20% of the fish a season"
+    },
+    {
+      "kind": "tax",
+      "param": 0.5,
+      "label": "Landing tax: 0.50 per tonne"
+    },
+    {
+      "kind": "fines",
+      "param": 8,
+      "label": "One boat each, inspected, fine 8.0 per extra boat"
+    },
+    {
+      "kind": "closure",
+      "param": 60,
+      "label": "Closed season below 60 tonnes"
+    }
+  ],
+  "best": {
+    "kind": "quota",
+    "param": 0.2,
+    "label": "Catch quota: 20% of the fish a season"
+  },
+  "test": [
+    {
+      "rule": {
+        "kind": "open",
+        "param": 0,
+        "label": "Open access (no rules)"
+      },
+      "learned": {
+        "lakes": 600,
+        "collapse_pct": 37,
+        "mean_profit": 162.9,
+        "mean_final_stock": 10.8,
+        "mean_boats": 1.72,
+        "over_limit_pct": 54.2,
+        "mean_collapse_season": 9.2
+      },
+      "greedy": {
+        "lakes": 200,
+        "collapse_pct": 100,
+        "mean_profit": 65.2,
+        "mean_final_stock": 0,
+        "mean_boats": 3,
+        "over_limit_pct": 100,
+        "mean_collapse_season": 3.8
+      }
+    },
+    {
+      "rule": {
+        "kind": "quota",
+        "param": 0.2,
+        "label": "Catch quota: 20% of the fish a season"
+      },
+      "learned": {
+        "lakes": 600,
+        "collapse_pct": 0,
+        "mean_profit": 549.3,
+        "mean_final_stock": 62.7,
+        "mean_boats": 1,
+        "over_limit_pct": 0.4,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 200,
+        "collapse_pct": 0,
+        "mean_profit": 548.6,
+        "mean_final_stock": 62.6,
+        "mean_boats": 1,
+        "over_limit_pct": 0,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "tax",
+        "param": 0.5,
+        "label": "Landing tax: 0.50 per tonne"
+      },
+      "learned": {
+        "lakes": 600,
+        "collapse_pct": 0,
+        "mean_profit": 425.3,
+        "mean_final_stock": 38.7,
+        "mean_boats": 1.3,
+        "over_limit_pct": 38.3,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 200,
+        "collapse_pct": 100,
+        "mean_profit": 75.5,
+        "mean_final_stock": 0,
+        "mean_boats": 2.31,
+        "over_limit_pct": 77.1,
+        "mean_collapse_season": 7.3
+      }
+    },
+    {
+      "rule": {
+        "kind": "fines",
+        "param": 8,
+        "label": "One boat each, inspected, fine 8.0 per extra boat"
+      },
+      "learned": {
+        "lakes": 600,
+        "collapse_pct": 0,
+        "mean_profit": 548.7,
+        "mean_final_stock": 62.6,
+        "mean_boats": 1,
+        "over_limit_pct": 0.2,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 200,
+        "collapse_pct": 0,
+        "mean_profit": 548.6,
+        "mean_final_stock": 62.6,
+        "mean_boats": 1,
+        "over_limit_pct": 0,
+        "mean_collapse_season": null
+      }
+    },
+    {
+      "rule": {
+        "kind": "closure",
+        "param": 60,
+        "label": "Closed season below 60 tonnes"
+      },
+      "learned": {
+        "lakes": 600,
+        "collapse_pct": 0,
+        "mean_profit": 518.1,
+        "mean_final_stock": 52.3,
+        "mean_boats": 0.87,
+        "over_limit_pct": 29.1,
+        "mean_collapse_season": null
+      },
+      "greedy": {
+        "lakes": 200,
+        "collapse_pct": 0,
+        "mean_profit": 518.2,
+        "mean_final_stock": 52.1,
+        "mean_boats": 0.87,
+        "over_limit_pct": 29.1,
+        "mean_collapse_season": null
+      }
+    }
+  ],
+  "test_one_boat_promise": {
+    "lakes": 200,
+    "collapse_pct": 0,
+    "mean_profit": 548.6,
+    "mean_final_stock": 62.6,
+    "mean_boats": 1,
+    "over_limit_pct": 0,
+    "mean_collapse_season": null
+  },
+  "curves": {
+    "open": [
+      {
+        "episode": 200,
+        "collapse_pct": 56.5,
+        "profit": 190
+      },
+      {
+        "episode": 400,
+        "collapse_pct": 60.5,
+        "profit": 165.9
+      },
+      {
+        "episode": 600,
+        "collapse_pct": 60.5,
+        "profit": 161.1
+      },
+      {
+        "episode": 800,
+        "collapse_pct": 53,
+        "profit": 172.2
+      },
+      {
+        "episode": 1000,
+        "collapse_pct": 53,
+        "profit": 167.4
+      },
+      {
+        "episode": 1200,
+        "collapse_pct": 57,
+        "profit": 162.8
+      },
+      {
+        "episode": 1400,
+        "collapse_pct": 55,
+        "profit": 167.9
+      },
+      {
+        "episode": 1600,
+        "collapse_pct": 49.5,
+        "profit": 173.3
+      },
+      {
+        "episode": 1800,
+        "collapse_pct": 43.5,
+        "profit": 178.4
+      },
+      {
+        "episode": 2000,
+        "collapse_pct": 47,
+        "profit": 170.6
+      },
+      {
+        "episode": 2200,
+        "collapse_pct": 34,
+        "profit": 191.5
+      },
+      {
+        "episode": 2400,
+        "collapse_pct": 40.5,
+        "profit": 181.6
+      },
+      {
+        "episode": 2600,
+        "collapse_pct": 34,
+        "profit": 189.3
+      },
+      {
+        "episode": 2800,
+        "collapse_pct": 31,
+        "profit": 188.7
+      },
+      {
+        "episode": 3000,
+        "collapse_pct": 35,
+        "profit": 177.1
+      },
+      {
+        "episode": 3200,
+        "collapse_pct": 32.5,
+        "profit": 181.5
+      },
+      {
+        "episode": 3400,
+        "collapse_pct": 17.5,
+        "profit": 201
+      },
+      {
+        "episode": 3600,
+        "collapse_pct": 26,
+        "profit": 188.9
+      },
+      {
+        "episode": 3800,
+        "collapse_pct": 27,
+        "profit": 178.1
+      },
+      {
+        "episode": 4000,
+        "collapse_pct": 14,
+        "profit": 204.2
+      }
+    ],
+    "best": [
+      {
+        "episode": 200,
+        "collapse_pct": 0,
+        "profit": 515.7
+      },
+      {
+        "episode": 400,
+        "collapse_pct": 0,
+        "profit": 528.3
+      },
+      {
+        "episode": 600,
+        "collapse_pct": 0,
+        "profit": 529.5
+      },
+      {
+        "episode": 800,
+        "collapse_pct": 0,
+        "profit": 530.9
+      },
+      {
+        "episode": 1000,
+        "collapse_pct": 0,
+        "profit": 538
+      },
+      {
+        "episode": 1200,
+        "collapse_pct": 0,
+        "profit": 535.4
+      },
+      {
+        "episode": 1400,
+        "collapse_pct": 0,
+        "profit": 538.4
+      },
+      {
+        "episode": 1600,
+        "collapse_pct": 0,
+        "profit": 541.2
+      },
+      {
+        "episode": 1800,
+        "collapse_pct": 0,
+        "profit": 537.6
+      },
+      {
+        "episode": 2000,
+        "collapse_pct": 0,
+        "profit": 541.7
+      },
+      {
+        "episode": 2200,
+        "collapse_pct": 0,
+        "profit": 538
+      },
+      {
+        "episode": 2400,
+        "collapse_pct": 0,
+        "profit": 543.7
+      },
+      {
+        "episode": 2600,
+        "collapse_pct": 0,
+        "profit": 540.2
+      },
+      {
+        "episode": 2800,
+        "collapse_pct": 0,
+        "profit": 543.8
+      },
+      {
+        "episode": 3000,
+        "collapse_pct": 0,
+        "profit": 549.2
+      },
+      {
+        "episode": 3200,
+        "collapse_pct": 0,
+        "profit": 552.2
+      },
+      {
+        "episode": 3400,
+        "collapse_pct": 0,
+        "profit": 551.5
+      },
+      {
+        "episode": 3600,
+        "collapse_pct": 0,
+        "profit": 548.2
+      },
+      {
+        "episode": 3800,
+        "collapse_pct": 0,
+        "profit": 548.6
+      },
+      {
+        "episode": 4000,
+        "collapse_pct": 0,
+        "profit": 550.2
+      }
+    ]
+  },
+  "fingerprint": "3896.722072|519.246620|false|61.590680",
+  "seconds": 5.7
+}

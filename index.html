@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tragedy of the Commons: AI fishers share a lake</title>
+  <meta name="description" content="Five AI fishers share one lake. Watch them learn with Q-learning, see open access collapse the fish, and test the rules that stop it. Scala in your browser with Scala.js.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎣 Tragedy of the Commons</h1>
+    <p class="sub">Five AI fishers share one lake. Each one learns (Q-learning) to make money for itself. Without rules, the fish run out. Which rule stops the collapse?</p>
+    <p id="status" class="status">Starting Scala…</p>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" id="tab-lake" aria-selected="true" data-panel="lake">The lake</button>
+    <button role="tab" id="tab-you" aria-selected="false" data-panel="you">You fish</button>
+    <button role="tab" id="tab-results" aria-selected="false" data-panel="results">Results</button>
+  </nav>
+
+  <main>
+    <section id="lake" class="panel">
+      <div class="card controls">
+        <label>Rule
+          <select id="kind">
+            <option value="open">Open access (no rules)</option>
+            <option value="quota">Catch quota</option>
+            <option value="tax">Landing tax</option>
+            <option value="fines">One boat each + inspections and fines</option>
+            <option value="closure">Closed season when fish are low</option>
+          </select>
+        </label>
+        <label>Setting <select id="param"></select></label>
+        <button id="train" class="primary">Train 5 AI fishers</button>
+        <p id="rule-help" class="hint"></p>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>1 · Learning</h2>
+          <p class="hint">Each fisher plays 4,000 practice lakes of 50 seasons. Red: share of practice lakes that collapsed. Blue: money made (all five).</p>
+          <canvas id="curve" width="560" height="220"></canvas>
+          <div class="bar"><div id="progress"></div></div>
+          <p id="train-out" class="out"></p>
+        </div>
+        <div class="card">
+          <h2>2 · What they learned</h2>
+          <p class="hint">Boats each fisher sends, by how many tonnes of fish are in the lake.</p>
+          <div id="policy" class="policy"><p class="hint">Train the fishers first.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3 · Fish a new lake</h2>
+        <div class="row">
+          <button id="fish" disabled>Fish a new lake (50 seasons)</button>
+          <span id="lake-status" class="out"></span>
+        </div>
+        <div class="grid2">
+          <canvas id="water" width="560" height="300" aria-label="the lake"></canvas>
+          <div>
+            <canvas id="stockchart" width="560" height="200"></canvas>
+            <table id="fishers" class="fishers"></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4 · Same lake, three kinds of fishers</h2>
+        <p class="hint">The same start and the same weather, fished by the trained AI (green), by myopic fishers who grab what pays this season (red), and by five fishers who keep a promise of one boat each (gray).</p>
+        <canvas id="compare" width="1100" height="240"></canvas>
+        <p id="compare-out" class="out"></p>
+      </div>
+    </section>
+
+    <section id="you" class="panel" hidden>
+      <div class="card">
+        <h2>You are fisher 1</h2>
+        <p class="hint">The other four are the AI fishers you trained, under the same rule (now: <b id="you-rule">train them on the first tab</b>). Each season choose how many boats to send. A boat costs 0.3 and catches 4% of the fish.</p>
+        <div class="row">
+          <button class="boats" data-b="0">0 boats</button>
+          <button class="boats" data-b="1">1 boat</button>
+          <button class="boats" data-b="2">2 boats</button>
+          <button class="boats" data-b="3">3 boats</button>
+          <button id="you-new">New lake</button>
+        </div>
+        <div class="grid2">
+          <canvas id="you-water" width="560" height="300"></canvas>
+          <div>
+            <p id="you-status" class="big"></p>
+            <table id="you-table" class="fishers"></table>
+            <p id="you-log" class="out"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="panel" hidden>
+      <div class="card">
+        <h2>Measured honestly</h2>
+        <p class="hint" id="res-intro"></p>
+        <table id="res-test" class="res"></table>
+        <p id="res-best" class="out"></p>
+      </div>
+      <div class="card">
+        <h2>Every rule the finder tried (validation lakes)</h2>
+        <table id="res-val" class="res small"></table>
+      </div>
+      <div class="card">
+        <h2>How it works</h2>
+        <ul class="how">
+          <li><b>The lake</b> holds up to 100 tonnes and regrows fastest at half full (logistic growth), with random good and bad years. Below 10 tonnes it can't recover: collapse.</li>
+          <li><b>The fishers</b> each send 0–3 boats a season. A boat costs 0.3 and catches 4% of the fish, so it pays for itself until the lake is almost empty. That is the trap.</li>
+          <li><b>The AI</b>: each fisher is a separate Q-learning agent. It only sees how full the lake is and its own profit. It never talks to the others.</li>
+          <li><b>The rule finder</b> trains three groups of fishers under 23 rule settings, picks each rule's best setting on 100 validation lakes, and measures it once on 200 test lakes it never used.</li>
+          <li>Everything runs here, in your browser: the simulation and the learning are Scala, compiled to JavaScript by Scala.js. Nothing is sent anywhere.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/imraghava/ml-projects/tree/main/24-tragedy-commons">Code, tests and results on GitHub</a> · Raghava Mahankali
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
