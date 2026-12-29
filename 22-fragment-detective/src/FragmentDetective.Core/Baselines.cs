@@ -7,9 +7,10 @@ public static class Baselines
     /// What header-based tools such as the Unix `file` command do: look for a known "magic number" at the start.
     /// A block from the middle of a file almost never starts with one, so this mostly answers "unknown".
     /// </summary>
-    public static string MagicBytes(ReadOnlySpan<byte> b)
+    public static string MagicBytes(ReadOnlySpan<byte> span)
     {
-        bool Starts(params byte[] m) => b.Length >= m.Length && b[..m.Length].SequenceEqual(m);
+        var b = span.ToArray();
+        bool Starts(params byte[] m) => b.Length >= m.Length && b.AsSpan(0, m.Length).SequenceEqual(m);
         bool StartsText(string s) => Starts(System.Text.Encoding.ASCII.GetBytes(s));
         if (Starts(0xFF, 0xD8, 0xFF)) return "jpg";
         if (Starts(0x89, 0x50, 0x4E, 0x47)) return "png";
