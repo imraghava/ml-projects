@@ -16,7 +16,7 @@ Then a **rule finder** asks: which rule should the lake have? It trains three se
 
 ## Try it yourself
 
-**No install:** open [huggingface.co/spaces/imraghava/tragedy-commons](https://huggingface.co/spaces/imraghava/tragedy-commons). The whole app is about 200 kB.
+**No install:** open [huggingface.co/spaces/imraghava/tragedy-commons](https://huggingface.co/spaces/imraghava/tragedy-commons). The whole app is about 600 kB (most of it the Scala code compiled to JavaScript) and trains five fishers in well under a second.
 
 - **The lake:** pick a rule and a setting and press **Train 5 AI fishers**. The learning curve shows how often their practice lakes collapsed; the table shows what each fisher learned (boats by fish in the lake). Then **Fish a new lake** and watch 50 seasons, and see the same lake fished by the trained AI, by myopic fishers and by one-boat promise keepers.
 - **You fish:** take the place of fisher 1 next to four trained AI fishers. Choose your boats each season and see whether being greedy pays.

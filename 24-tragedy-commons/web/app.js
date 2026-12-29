@@ -142,17 +142,18 @@ async function train() {
   const s = J(Commons.start(kind, param, 1, EPISODES));
   $("#you-rule").textContent = s.rule;
   curve = [];
-  const t0 = performance.now();
+  let compute = 0;
   for (;;) {
-    const r = J(Commons.train(200));
+    const t0 = performance.now();
+    const r = J(Commons.train(100));
+    compute += performance.now() - t0;
     curve.push(r); drawCurve();
     $("#progress").style.width = `${(100 * r.episode) / EPISODES}%`;
-    $("#train-out").textContent = `${s.rule}: ${r.episode.toLocaleString()} practice lakes · last 200: ${r.collapse_pct}% collapsed, profit ${r.profit}`;
+    $("#train-out").textContent = `${s.rule}: ${r.episode.toLocaleString()} practice lakes · last 100: ${r.collapse_pct}% collapsed, profit ${r.profit}`;
     if (r.done) break;
-    await new Promise((ok) => setTimeout(ok, 0));
+    await new Promise((ok) => setTimeout(ok, 30)); // a short pause per 100 lakes, so you can watch the curve grow
   }
-  const secs = ((performance.now() - t0) / 1000).toFixed(1);
-  $("#train-out").textContent += ` · trained in ${secs} s`;
+  $("#train-out").textContent += ` · Scala.js compute time ${(compute / 1000).toFixed(2)} s`;
   showPolicy();
   trained = true; busy = false; document.body.dataset.trained = "1";
   $("#train").disabled = false; $("#fish").disabled = false;
