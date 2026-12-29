@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fragment Detective: what file did this block come from?</title>
+  <meta name="description" content="Digital forensics with ML.NET: identify the file type of a 512-byte block recovered from a disk, even with no header. C# and ASP.NET Core.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="logo">🔎</span> Fragment Detective</h1>
+    <p class="sub">When files are deleted, pieces of them stay on the disk with nothing to say what they were. Forensic examiners call recovering them <b>file carving</b>. This tool looks at each 512-byte block and an <b>ML.NET</b> model trained in C# guesses which of 14 file types it came from, even from the middle of a file, where there's no header to read.</p>
+    <p id="status">Loading…</p>
+  </header>
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-tab="evidence">Evidence image</button>
+    <button role="tab" aria-selected="false" data-tab="scan">Scan your own file</button>
+    <button role="tab" aria-selected="false" data-tab="results">Results</button>
+  </nav>
+  <main>
+    <section id="tab-evidence" class="tab">
+      <p class="lead">A pretend disk image: <b>84 blocks</b> from 28 files the model never saw in training, in random file order, like what's left after a deletion. Top row: what each block really is. Bottom row: what the model says. Tap a block for details.</p>
+      <div class="buttons"><button id="ev-run" class="primary">Identify every block</button><span id="ev-score" class="score"></span></div>
+      <div id="ev-map" class="map"></div>
+      <div id="legend" class="legend"></div>
+      <div id="ev-detail" class="card"></div>
+    </section>
+
+    <section id="tab-scan" class="tab" hidden>
+      <p class="lead">Pick any file (up to 8 MB). It's read in memory on the server, split into 512-byte blocks, and every block is identified on its own, as if the file's name and header were lost. Nothing is stored.</p>
+      <div class="buttons">
+        <label class="file primary"><input type="file" id="file"> Choose a file</label>
+        <span id="scan-status" class="muted small"></span>
+      </div>
+      <div id="scan-summary" class="card"></div>
+      <div id="scan-map" class="map"></div>
+      <div id="scan-detail" class="card"></div>
+    </section>
+
+    <section id="tab-results" class="tab" hidden>
+      <div id="results"><p class="muted">Loading the measured results…</p></div>
+    </section>
+  </main>
+  <footer>
+    <p class="small muted">Project 22 of <a href="https://github.com/imraghava/ml-projects">ml-projects</a> by Raghava Mahankali · <a href="https://github.com/imraghava/ml-projects/tree/main/22-fragment-detective">code, data and results</a> · <a href="https://public.tableau.com/app/profile/raghava">Tableau dashboards</a> · C#, ASP.NET Core and ML.NET</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

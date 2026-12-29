@@ -1,0 +1,103 @@
+name: Fragment Detective (project 22)
+
+# Builds the C# solution, trains and measures the ML.NET fragment classifier, runs the tests, starts the app and
+# checks it in Chromium (and records the demo frames), deploys it to a Hugging Face Docker Space, checks the live
+# Space, and publishes the results, Tableau data and demo frames to the ci/fragment-detective branch.
+
+on:
+  push:
+    branches: [main]
+    paths: ["22-fragment-detective/**", ".github/workflows/fragment-detective.yml"]
+  pull_request:
+    paths: ["22-fragment-detective/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fragment-detective-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-train-test-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: 22-fragment-detective
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          mkdir -p ci-logs
+          dotnet build FragmentDetective.slnx -c Release 2>&1 | tee ci-logs/build.log
+      - name: Train and measure the ML.NET model
+        run: dotnet run -c Release --no-build --project src/FragmentDetective.Trainer 2>&1 | tee ci-logs/train.log
+      - name: Test
+        run: dotnet test FragmentDetective.slnx -c Release --no-build --logger "console;verbosity=normal" 2>&1 | tee ci-logs/test.log
+      - name: Start the app
+        run: |
+          nohup dotnet run -c Release --no-build --project src/FragmentDetective.Web --urls http://127.0.0.1:5000 > ci-logs/app.log 2>&1 &
+          for i in $(seq 90); do curl -sf http://127.0.0.1:5000/health && exit 0; sleep 2; done
+          echo "app did not start"; cat ci-logs/app.log; exit 1
+      - name: Check the app in a real browser and record the demo frames
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          python scripts/smoke_site.py http://127.0.0.1:5000/ 2>&1 | tee ci-logs/smoke.log
+          python demo/capture_frames.py http://127.0.0.1:5000/ 2>&1 | tee ci-logs/demo.log
+          python demo/capture_mobile.py http://127.0.0.1:5000/ 2>&1 | tee -a ci-logs/demo.log
+      - name: Build the Hugging Face Space folder
+        run: |
+          dotnet publish src/FragmentDetective.Web -c Release -o hf/app 2>&1 | tee ci-logs/publish.log
+          mkdir -p hf/app/data hf/app/models hf/app/reports
+          cp data/fragments.bin data/fragments.csv hf/app/data/
+          cp models/fragment-model.zip hf/app/models/
+          cp reports/results.json hf/app/reports/
+      - name: Publish results, Tableau data and demo frames to the ci/fragment-detective branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out=$(mktemp -d)
+          cp -r ci-logs reports tableau "$out/" 2>/dev/null || true
+          mkdir -p "$out/demo" && cp -r demo/frames demo/frames_mobile "$out/demo/" 2>/dev/null || true
+          echo "${GITHUB_SHA}" > "$out/SOURCE_COMMIT"
+          cd "$out" && git init -q -b ci/fragment-detective && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "CI outputs for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/fragment-detective
+      - name: Publish to Hugging Face
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          repo = "imraghava/fragment-detective"
+          api.create_repo(repo, repo_type="space", space_sdk="docker", exist_ok=True)
+          api.upload_folder(folder_path="hf", repo_id=repo, repo_type="space", delete_patterns=["app/**"],
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
+          print(f"Published: https://huggingface.co/spaces/{repo}")
+          PY
+      - name: Check the live Space (Docker build takes a few minutes)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          space=https://imraghava-fragment-detective.hf.space
+          sleep 60
+          for i in $(seq 1 60); do
+            if curl -sf "$space/health" > /dev/null; then echo "Space is up"; break; fi
+            sleep 15
+          done
+          curl -sf "$space/health"
+          python scripts/smoke_site.py "$space/"

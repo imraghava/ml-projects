@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FragmentDetective.Core/FragmentDetective.Core.csproj" />
+    <Project Path="src/FragmentDetective.Trainer/FragmentDetective.Trainer.csproj" />
+    <Project Path="src/FragmentDetective.Web/FragmentDetective.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FragmentDetective.Tests/FragmentDetective.Tests.csproj" />
+  </Folder>
+</Solution>
