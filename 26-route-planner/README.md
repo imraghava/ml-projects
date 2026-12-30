@@ -18,7 +18,7 @@ For an honest benchmark there is also **A\* with landmarks (ALT)**, a known exac
 
 ## Try it yourself
 
-**No install:** open [huggingface.co/spaces/imraghava/route-planner](https://huggingface.co/spaces/imraghava/route-planner). The app is about 1.6 MB (most of it the street graph) and runs offline after the first visit.
+**No install:** open [huggingface.co/spaces/imraghava/route-planner](https://huggingface.co/spaces/imraghava/route-planner). The app is about 1.7 MB (most of it the street graph) and runs offline after the first visit.
 
 - **Race:** pick a start and a destination from the list (Wrigley Field, Midway, O'Hare, Navy Pier, Hyde Park and more) or tap any map twice. All four searches run on the same trip and each map fills in the intersections its search explored, at the same speed, so you see who finishes first. The table shows nodes explored, milliseconds in your browser, drive time, distance and whether the route is the fastest. You also get the four guesses of the time left, and turn-by-turn streets.
 - **Results:** the measured tables below and everything tried on validation trips.

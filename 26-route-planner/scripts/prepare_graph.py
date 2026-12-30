@@ -46,7 +46,11 @@ def project(lon, lat):
 def street_name(p):
     parts = [p.get("PRE_DIR"), p.get("STREET_NAM"), p.get("STREET_TYP"), p.get("SUF_DIR")]
     name = " ".join(s.strip() for s in parts if s and s.strip())
-    return name.title().replace("Expy", "Expressway") if name else "unnamed street"
+    if not name:
+        return "unnamed street"
+    # capitalise word by word, keeping ordinals like 57th and 1st as they are (str.title() would give "57Th")
+    words = [w if w[:1].isdigit() else w.capitalize() for w in name.lower().split()]
+    return " ".join(words).replace("Expy", "Expressway")
 
 
 def largest_scc(n, adj):
