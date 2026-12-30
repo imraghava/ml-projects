@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>City Route Planner: A* vs Dijkstra on Chicago's streets</title>
+  <meta name="description" content="Race Dijkstra, A* and a learned A* heuristic across 35,172 real Chicago intersections. C++ compiled to WebAssembly, running in your browser.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🗺️ City Route Planner</h1>
+    <p class="sub">Find the fastest drive across Chicago's real street map, and watch how much of the city each search has to look at. Dijkstra checks everything; A* guesses which way to go. One of the guesses is learned.</p>
+    <p id="status" class="status">Starting C++ (WebAssembly)…</p>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-panel="race">Race</button>
+    <button role="tab" aria-selected="false" data-panel="results">Results</button>
+  </nav>
+
+  <main>
+    <section id="race" class="panel">
+      <div class="card controls">
+        <label>From <select id="from"></select></label>
+        <label>To <select id="to"></select></label>
+        <button id="go" class="primary" disabled>Race all four</button>
+        <button id="swap" disabled>Swap</button>
+        <button id="random" disabled>Random trip</button>
+        <p class="hint">Or tap any map: the first tap sets the start, the second the destination.</p>
+      </div>
+
+      <div class="maps" id="maps"></div>
+
+      <div class="card">
+        <h2>The race, measured</h2>
+        <table id="stats" class="res"></table>
+        <p id="guess" class="out"></p>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>Directions (fastest route)</h2>
+          <ol id="dirs" class="dirs"><li class="hint">Race a trip first.</li></ol>
+        </div>
+        <div class="card">
+          <h2>How each search decides</h2>
+          <ul class="how">
+            <li><span class="dot" style="background:#ef4444"></span><b>Dijkstra</b> grows a circle of "fastest so far" in every direction until it reaches the destination. Always right, never smart.</li>
+            <li><span class="dot" style="background:#f59e0b"></span><b>A* straight line</b> adds a guess of the time left: the straight-line distance at expressway speed. The guess is never too high, so the route is still the fastest, but it is far too low on city streets.</li>
+            <li><span class="dot" style="background:#22c55e"></span><b>A* learned</b> uses a guess fitted by least squares to the true travel times of 40,000 trips, made a little smaller by a safety factor chosen on validation trips. Much closer, so it looks at far less, but it can be too high, and then the route can be a bit slower.</li>
+            <li><span class="dot" style="background:#93c5fd"></span><b>A* landmarks (ALT)</b> stores exact times to and from 8 far-apart places and uses the triangle inequality. Never too high, and the best of the four here: the honest benchmark the learned guess loses to.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="panel" hidden>
+      <div class="card">
+        <h2>Measured honestly: 1,000 held-out trips</h2>
+        <p class="hint" id="res-intro"></p>
+        <table id="res-test" class="res"></table>
+        <p id="res-note" class="out"></p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>By trip length</h2>
+          <table id="res-len" class="res small"></table>
+        </div>
+        <div class="card">
+          <h2>How good is the guess?</h2>
+          <table id="res-fit" class="res small"></table>
+          <p id="res-fit-note" class="hint"></p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>What was tried on validation trips</h2>
+        <p class="hint">Three feature sets × eleven safety factors. The rule, fixed before testing: fewest nodes explored with a mean extra travel time of at most 1%.</p>
+        <table id="res-val" class="res small"></table>
+      </div>
+      <div class="card">
+        <h2>The data</h2>
+        <p class="hint">The City of Chicago's street centerlines (open-source release, MIT License, 2013): <span id="res-graph"></span> Speeds are assumed free-flow speeds by street class (no traffic): <span id="res-speeds"></span>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/imraghava/ml-projects/tree/main/26-route-planner">Code, tests and results on GitHub</a> · Street data: City of Chicago (MIT License) · Raghava Mahankali
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
