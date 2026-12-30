@@ -12,3 +12,4 @@ One problem a day, in that day's project language, in [NeetCode 150](https://nee
 | 271 | [Encode and Decode Strings](271-encode-and-decode-strings) | Arrays & Hashing | PHP | O(n) | O(n) |
 | 238 | [Product of Array Except Self](238-product-of-array-except-self) | Arrays & Hashing | Lua | O(n) | O(1) extra |
 | 36 | [Valid Sudoku](036-valid-sudoku) | Arrays & Hashing | Scala | O(1) (81 cells) | O(1) |
+| 128 | [Longest Consecutive Sequence](128-longest-consecutive-sequence) | Arrays & Hashing | C++ | O(n) | O(n) |

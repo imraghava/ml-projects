@@ -1,0 +1,14 @@
+{
+  "name": "route-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "City Route Planner: the C++ is compiled to WebAssembly by Emscripten (in CI); Capacitor wraps the site as an Android APK.",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

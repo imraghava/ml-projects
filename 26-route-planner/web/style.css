@@ -1,0 +1,70 @@
+:root {
+  --bg: #0b1220; --panel: #131c2e; --line: #2a3446; --text: #eef1f6; --muted: #9aa5b8;
+  --blue: #3b82f6; --sky: #93c5fd; --green: #22c55e; --amber: #f59e0b; --red: #ef4444; --gray: #737d8f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+header { padding: 18px 20px 6px; max-width: 1280px; margin: 0 auto; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+h2 { margin: 0 0 6px; font-size: 17px; }
+.sub { margin: 0; color: var(--muted); max-width: 860px; }
+.status { margin: 6px 0 0; font-size: 13px; color: var(--sky); }
+nav { display: flex; gap: 6px; padding: 8px 20px; max-width: 1280px; margin: 0 auto; }
+nav button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 14px; cursor: pointer; }
+nav button[aria-selected="true"] { background: var(--blue); color: #fff; border-color: var(--blue); }
+main { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 10px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.grid2 > .card { margin: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+select, button { font: inherit; }
+select { background: #0e1626; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 220px; }
+button { background: #1d2940; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--sky); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+.hint { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
+.controls .hint { flex-basis: 100%; margin: 0; }
+.out { color: var(--text); font-size: 14px; min-height: 1.4em; margin: 8px 0 0; }
+.maps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0; }
+.map { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px; position: relative; }
+.map .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 13px; margin: 0 2px 6px; }
+.map .lab b { font-size: 14px; }
+.map .lab .count { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.map.done .lab .count { color: var(--text); font-weight: 600; }
+canvas { width: 100%; height: auto; background: #0e1626; border-radius: 10px; display: block; cursor: crosshair; touch-action: manipulation; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+.res tr.best td { background: rgba(34,197,94,.14); font-weight: 600; }
+.res.small { font-size: 12px; }
+.res td.worse { color: var(--amber); }
+.how li { margin: 6px 0; }
+.dirs { margin: 0; padding-left: 22px; font-size: 14px; max-height: 330px; overflow-y: auto; }
+.dirs li { margin: 3px 0; }
+.dirs .m { color: var(--muted); font-size: 12px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+footer { max-width: 1280px; margin: 10px auto 30px; padding: 0 20px; color: var(--muted); font-size: 13px; }
+footer a { color: var(--sky); }
+@media (max-width: 980px) {
+  .maps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .grid2 { grid-template-columns: 1fr; }
+  h1 { font-size: 22px; }
+  select { min-width: 150px; }
+  main, header, nav { padding-left: 12px; padding-right: 12px; }
+  .maps { gap: 8px; }
+  .map { padding: 6px; }
+  .map .lab { font-size: 11px; flex-direction: column; gap: 0; }
+  .map .lab b { font-size: 12px; }
+  .res { font-size: 11px; }
+  .res.small { font-size: 10.5px; }
+  th, td { padding: 4px 3px; }
+}

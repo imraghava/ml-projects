@@ -1,0 +1,171 @@
+name: City Route Planner (project 26)
+
+# Rebuilds the Chicago street graph from the City's open data and checks it matches the committed file, tests the
+# C++ natively and compiled to WebAssembly (under Node), re-trains and re-measures everything and checks the committed
+# results, compiles the page's WebAssembly with Emscripten, checks the site in a real browser, publishes it to a free
+# Hugging Face Space, and builds an Android APK.
+
+on:
+  push:
+    branches: [main]
+    paths: ["26-route-planner/**", ".github/workflows/route-planner.yml"]
+  pull_request:
+    paths: ["26-route-planner/**"]
+  workflow_dispatch:
+
+env:
+  EMSDK_VERSION: "4.0.10"
+  CHICAGO_DATA_COMMIT: ee45d118cec6760619568a5675278454d6324cf1
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: 26-route-planner
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 26-route-planner/package-lock.json
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: ${{ env.EMSDK_VERSION }}
+      - name: Versions
+        run: |
+          g++ --version | head -1
+          em++ --version | head -1
+          node --version
+      - name: Rebuild the street graph from the City of Chicago's data and check it matches
+        run: |
+          git clone -q https://github.com/Chicago/osd-street-center-line /tmp/osd
+          git -C /tmp/osd checkout -q "$CHICAGO_DATA_COMMIT"
+          cp data/graph.bin /tmp/graph-committed.bin
+          python3 scripts/prepare_graph.py /tmp/osd/data/Transportation.geojson
+          cmp data/graph.bin /tmp/graph-committed.bin && echo "graph.bin matches"
+      - name: Compile and test natively (g++)
+        run: scripts/test.sh
+      - name: Re-train and re-measure everything, and check the committed results
+        run: |
+          mkdir -p /tmp/retrain
+          build/train data/graph.bin /tmp/retrain > /dev/null
+          python3 scripts/check_results.py /tmp/retrain/results.json
+      - name: Compile the C++ to WebAssembly with Emscripten, and run the same tests in WebAssembly under Node
+        run: |
+          scripts/build_wasm.sh
+          node build/tests.js data/graph.bin reports/results.json
+      - name: Build the site
+        run: |
+          npm ci
+          python3 scripts/build_site.py
+      - name: Check the site in a real browser
+        run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium > /dev/null
+          (python3 -m http.server -d dist 8026 > /dev/null 2>&1 &)
+          sleep 1
+          python3 scripts/smoke_site.py http://localhost:8026/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: route-planner-site
+          path: 26-route-planner/dist
+      - name: Publish to Hugging Face
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          cp hf/space-README.md dist/README.md
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          repo = "imraghava/route-planner"
+          api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)
+          api.upload_folder(folder_path="dist", repo_id=repo, repo_type="space",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
+          print(f"Published: https://huggingface.co/spaces/{repo}")
+          PY
+      - name: Check the live Space serves the new build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          space=https://imraghava-route-planner.static.hf.space
+          want=$(grep -o 'route-planner-[0-9a-f]\{12\}' dist/sw.js)
+          for i in $(seq 1 30); do
+            got=$(curl -sf "$space/sw.js" | grep -o 'route-planner-[0-9a-f]\{12\}' || true)
+            page=$(curl -sf "$space/" | grep -c "City Route Planner" || true)
+            if [ "$got" = "$want" ] && [ "$page" -gt 0 ]; then echo "Live Space serves $want"; break; fi
+            sleep 10
+          done
+          [ "$got" = "$want" ] || { echo "::error::the Space did not serve $want (got '$got')"; exit 1; }
+          python3 scripts/smoke_site.py "$space/"
+      - name: Keep a copy of the built site on a branch (for recording the demo)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          cd dist
+          git init -q -b site-route-planner
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Built site for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" site-route-planner
+
+  android-apk:
+    needs: test-build-deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: 26-route-planner
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: route-planner-site
+          path: 26-route-planner/dist
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: 26-route-planner/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Wrap the web app as an Android app (Capacitor)
+        run: |
+          npm ci
+          npx cap add android
+          npx cap sync android
+          res=android/app/src/main/res
+          rm -f $res/mipmap-anydpi-v26/ic_launcher.xml $res/mipmap-anydpi-v26/ic_launcher_round.xml
+          icon=web/public/icons/icon-192.png
+          for d in $res/mipmap-*; do
+            [ -f "$d/ic_launcher.png" ] && cp $icon "$d/ic_launcher.png"
+            [ -f "$d/ic_launcher_round.png" ] && cp $icon "$d/ic_launcher_round.png"
+          done
+          true
+      - name: Build the APK
+        working-directory: 26-route-planner/android
+        run: ./gradlew assembleDebug --no-daemon -q
+      - name: Attach the APK to a GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk route-planner.apk
+          tag=route-planner-v1
+          notes="Android app for project 26, City Route Planner (Dijkstra, A* and a learned A* heuristic on Chicago's real streets; the C++ runs inside the app, compiled to WebAssembly by Emscripten and wrapped with Capacitor). Download route-planner.apk on your phone, open it and allow installing from this source. Built from ${GITHUB_SHA::7}."
+          if gh release view $tag >/dev/null 2>&1; then
+            gh release upload $tag route-planner.apk --clobber
+            gh release edit $tag --notes "$notes"
+          else
+            gh release create $tag route-planner.apk --title "City Route Planner: Android app" --notes "$notes"
+          fi
