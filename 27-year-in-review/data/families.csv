@@ -1,0 +1,6 @@
+family,name,meaning
+text,Language and text,"NLP, language models, retrieval, text classifiers"
+agents,"Games, agents and reinforcement learning","game theory, Q-learning, bandits, game-playing search"
+tabular,Prediction from tables,"classification and regression on structured data, recommenders, anomaly detection, forecasting, ML engineering"
+search,"Maps, time and search","geography, calendars, graphs, route search, constraint solving"
+vision,Images,"pixels: digits, photos, colours (no project built yet)"

@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+android/
+demo/frames/
+demo/frames_mobile/
+demo/composed/
+demo/images/
+demo/reel.mp4
+demo/still_*.png
+demo/scenes/
+__pycache__/
+*.egg-info/

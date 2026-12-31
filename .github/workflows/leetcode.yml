@@ -97,6 +97,13 @@ jobs:
               (cd "$d" && g++ -std=c++17 -O2 -Wall -o /tmp/cpp-test test_solution.cpp && /tmp/cpp-test)
             fi
           done
+      - name: Python solutions
+        run: |
+          for d in leetcode/*/; do
+            if [ -f "$d/test_solution.py" ]; then
+              (cd "$d" && python3 test_solution.py)
+            fi
+          done
       - name: Scala solutions (Scala 3 compiler from its GitHub release)
         run: |
           v=3.7.4

@@ -1,0 +1,25 @@
+num,folder,title,language,runs_in,family
+1,01-enterprise-rag-agent,Enterprise RAG Agent,Python,Server (Gradio),text
+2,02-lora-finetuning,LoRA fine-tuning,Python,Server (Hugging Face Hub),text
+3,03-smart-loan-recovery,Smart Loan Recovery System,Python,Notebook / CLI,tabular
+4,04-feature-selection,Feature selection at scale,Python,Notebook / CLI,tabular
+5,05-stacked-ensemble,Stacked ensemble challenger,Python,Notebook / CLI,tabular
+6,06-model-serving,Loan Risk API,Python,Server (FastAPI + Docker),tabular
+7,07-airflow-retraining,Drift-aware retraining (Airflow),Python,Server (Airflow),tabular
+8,08-geospatial-clustering,Geospatial clustering,Python,Server (Gradio),search
+9,09-predictive-keyboard,Predictive keyboard,Python,Server (Gradio),text
+10,10-stranger-chat,Stranger Chat,C#,Server (ASP.NET Core),text
+11,11-job-tracker,JobPilot job tracker,C#,Server (ASP.NET Core),text
+12,12-trust-arena,Trust Arena,TypeScript,Browser (Vite),agents
+13,13-salary-negotiation,Salary Negotiation Simulator,Python,Browser (Pyodide),agents
+14,14-hindu-calendar,Hindu Calendar (Panchang),Java,Browser (TeaVM),search
+15,15-resolution-keeper,Resolution Keeper,Kotlin,Browser (Kotlin/JS),tabular
+16,16-interview-coach,Interview Answer Coach,C#,Browser (Blazor WebAssembly),text
+17,17-gift-finder,Gift Finder,Dart,Browser (Flutter Web),tabular
+18,18-secret-santa,Secret Santa Matcher,R,Browser (webR),search
+19,19-story-spinner,Story Spinner,Ruby,Browser (ruby.wasm),text
+20,20-price-war,Price War Simulator,PHP,Browser (php-wasm),agents
+21,21-connect-four,Connect Four vs AI,Lua,Browser (Fengari),agents
+24,24-tragedy-commons,Tragedy of the Commons,Scala,Browser (Scala.js),agents
+25,25-middle-ground,Middle Ground,Python,Server (Gradio + open LLM),text
+26,26-route-planner,City Route Planner,C++,Browser (Emscripten),search

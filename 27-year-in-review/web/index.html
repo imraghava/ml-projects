@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2026 Year in Review: 24 AI projects, measured and clustered</title>
+  <meta name="description" content="A dashboard of a year of AI projects: SQL in DuckDB-WASM for the numbers, a Python model in Pyodide that clusters the projects and ranks what to build next. All in your browser.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📊 2026 Year in Review</h1>
+    <p class="sub">A year of AI projects in one page. The numbers come from SQL queries on the project's own git history (DuckDB, running in your browser). The groups and the "what to build next" list come from a small text model written in Python (running in your browser with Pyodide).</p>
+    <p class="status"><span id="st-sql">SQL: starting DuckDB…</span> · <span id="st-py">Python: starting Pyodide…</span></p>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-panel="dash">Dashboard</button>
+    <button role="tab" aria-selected="false" data-panel="clusters">Clusters</button>
+    <button role="tab" aria-selected="false" data-panel="next">What next</button>
+    <button role="tab" aria-selected="false" data-panel="sql">SQL</button>
+    <button role="tab" aria-selected="false" data-panel="results">Results</button>
+  </nav>
+
+  <main>
+    <section id="dash" class="panel">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h2>Lines of code, by language</h2><div id="q-lines" class="bars"></div>
+          <details><summary>SQL</summary><pre data-sql="lines_by_language"></pre></details>
+          <p class="hint">Every code file in each project folder, plus its CI workflow. Python includes the demo-video scripts every project has.</p></div>
+        <div class="card"><h2>Commits per day</h2><div id="q-days" class="cols"></div>
+          <details><summary>SQL</summary><pre data-sql="commits_per_day"></pre></details>
+          <p class="hint">The repository's history starts on Dec 12, when the first ten projects were added in one go.</p></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>Projects by language</h2><table id="q-langs"></table>
+          <details><summary>SQL</summary><pre data-sql="by_language"></pre></details></div>
+        <div class="card"><h2>Families: built and planned</h2><table id="q-fam"></table>
+          <details><summary>SQL</summary><pre data-sql="families"></pre></details>
+          <h2 class="mt">Where they run</h2><div id="q-runs" class="bars"></div>
+          <details><summary>SQL</summary><pre data-sql="where_it_runs"></pre></details></div>
+      </div>
+      <div class="card"><h2>Every project</h2><div id="projects" class="plist"></div></div>
+    </section>
+
+    <section id="clusters" class="panel" hidden>
+      <div class="card controls">
+        <label>Number of groups <input id="k" type="range" min="3" max="8" value="3"></label>
+        <span id="k-val" class="kval">3</span>
+        <p class="hint">The model reads each project's README, weighs its words (TF-IDF) and groups the projects with k-means. It never sees the family labels. Three groups had the best silhouette score; move the slider to see the others. Tap a project to see its closest neighbours.</p>
+      </div>
+      <div id="cl-list" class="clgrid"></div>
+      <div class="card"><h2 id="sim-title">Closest projects</h2><div id="sim" class="hint">Tap a project above.</div></div>
+    </section>
+
+    <section id="next" class="panel" hidden>
+      <div class="card">
+        <h2>Describe an idea</h2>
+        <div class="row"><input id="idea" type="text" value="A chatbot that answers questions about my PDFs, with citations"><button id="idea-go" class="primary" disabled>Check it</button></div>
+        <div id="idea-out" class="out"></div>
+      </div>
+      <div class="card">
+        <h2>The next 31 ideas, ranked</h2>
+        <p class="hint">With nothing picked, the list puts the biggest gaps first: ideas least like anything already built. Pick projects you liked to rank the ideas by how much they resemble those instead.</p>
+        <div id="likes" class="chips"></div>
+        <table id="rec"></table>
+      </div>
+    </section>
+
+    <section id="sql" class="panel" hidden>
+      <div class="card">
+        <h2>Ask your own question in SQL</h2>
+        <p class="hint">Tables: <code>projects</code>, <code>loc</code> (lines per project and language), <code>commits</code> (one row per commit and project folder), <code>planned</code>. DuckDB runs it in your browser.</p>
+        <div id="examples" class="chips"></div>
+        <textarea id="sql-text" spellcheck="false" rows="7"></textarea>
+        <div class="row"><button id="sql-go" class="primary" disabled>Run</button><span id="sql-msg" class="hint"></span></div>
+        <div class="scroll"><table id="sql-out"></table></div>
+      </div>
+    </section>
+
+    <section id="results" class="panel" hidden>
+      <div class="card"><h2>Measured honestly</h2><div id="res"></div></div>
+    </section>
+  </main>
+
+  <footer>Raghava Mahankali · <a href="https://github.com/imraghava/ml-projects/tree/main/27-year-in-review">source and results</a> · runs offline after one visit</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

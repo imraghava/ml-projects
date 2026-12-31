@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.imraghava.yearinreview",
+  "appName": "Year in Review",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#0b1220" }
+}

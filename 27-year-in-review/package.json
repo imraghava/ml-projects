@@ -1,0 +1,21 @@
+{
+  "name": "year-in-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "2026 Year in Review: Pyodide (Python) and DuckDB-WASM (SQL) for the web app, Capacitor for the Android APK.",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 scripts/build_site.py",
+    "serve": "python3 -m http.server -d dist 8027"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@duckdb/duckdb-wasm": "1.32.0",
+    "pyodide": "314.0.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "esbuild": "0.28.2"
+  }
+}
