@@ -1,7 +1,7 @@
 {
  "cutoff": "d15d03257d84adba8ee53ba7ce761d6969866ef9",
  "cutoff_day": "2026-12-30",
- "total_commits": 50,
+ "total_commits": 75,
  "projects": [
   {
    "num": 1,
@@ -57,7 +57,7 @@
     "Python": 1236,
     "YAML": 171
    },
-   "commits": 1,
+   "commits": 2,
    "first_day": "2026-12-12",
    "text": "Smart Loan Recovery System Predict which borrowers will default, then decide the most cost effective way to recover each loan. 🎬 Demo ( seconds) ▶️ Watch the full quality video (MP ) . It covers the problem, the pipeline, a live run, model results, business impact and the tech stack. In one minute (for non technical readers) Lenders spend money chasing overdue loans through reminders, phone calls, field visits and legal notices. Most teams decide who gets which action using a simple rule: \"the later the payment, the harder we push.\" That rule ignores how likely someone is to default and how much is actually at stake. This project replaces that rule with a model driven decision: A machine learning model estimates each borrower's probability of default . A decision engine weighs that probability against the loan balance and the cost of each collection action , then picks the action with the best expected return. Result on held out loans: Strategy Net value recovered vs. current rules : : Model driven (this project) $ M + (+$ K) Rule based on days past due (typical today) $ M — Call everyone $ M + Auto reminder for everyone $ M − Perfect foresight (theoretical ceiling) $ M + The model driven policy captures of the theoretical maximum while sending costly field visits and legal notices only where the numbers justify them. Data note: public credit datasets could not be used in this build environment, so the project ships with a synthetic portfolio generator ( loans, realistic schema, non linear default behaviour). The whole pipeline runs on real data by pointing in at a CSV with the same columns. The dollar figures show how the method works, not a real lender's results. Architecture Technical approach Feature engineering Raw fields are augmented with the ratios a credit analyst actually reasons about: loan to income, outstanding balance ratio, collateral coverage, / + DPD flags, and payment burden (amortised instalment ÷ income). This happens in a stateless transformer inside the sklearn , so training, cross validation and inference all use identical logic and there is no leakage. Modelling and champion selection Two candidates are trained: Logistic regression on scaled numerics and one hot categoricals: transparent, and fast to explain to risk and compliance teams. XGBoost with class weighting, wrapped in (isotonic), because class weighting improves ranking but distorts probabilities. The champion is chosen by fold stratified CV PR AUC on the training set only . The test set is used once, for final reporting. Model CV PR AUC Test ROC AUC Test PR AUC KS Brier : : : : : Logistic regression (champion) XGBoost (calibrated) Finding: with well engineered domain features, the linear model matched and slightly beat gradient boosting. The engineered ratios and DPD threshold flags already capture most of the non linearity. The pipeline lets the evidence decide rather than defaulting to the more complex model. That also brings a practical advantage: lending decisions under fair lending and model risk regulation favour models whose coefficients can be explained. ROC Calibration Why calibration matters here The decision engine multiplies the predicted probability by dollar amounts. A model that ranks well but says when the truth is would over escalate and waste money. Brier score and the calibration curve are therefore first class metrics next to AUC. Cost aware recovery policy For each borrower and each action a : Action Cost Recovery rate on defaulted balance : : No action $ Automated reminder $ Agent call $ Field visit $ Legal notice $ Costs and recovery rates are configuration, not code. A collections team can plug in its own numbers without touching the model. Resulting action mix on the test set: reminder, agent call, no action, field visit, legal notice. Project structure Run it Design decisions Pipelines end to end: no preprocessing outside sklearn objects, so the saved artefact cannot drift from training logic. Champion and challenger: a fixed model choice is replaced by CV based selection, ready for a stacked challenger in the next project. Configuration over code: business costs live in YAML, owned by the business rather than the ML team. Tested decision logic: unit tests assert that the policy maximises expected value, escalates high risk large balances and leaves small low risk loans alone. Limitations and next steps Recovery rates are fixed per action. A real deployment would model uplift per borrower from historical treatment data (causal or uplift modelling). No capacity constraints yet. Agent and field teams have limited hours, so the policy should become an optimisation under budget. Planned follow ups in this repo: feature selection ( ), stacked ensemble ( ), packaging ( ), Docker and FastAPI serving ( ), and Airflow retraining ( ), all built on this model."
   },
@@ -112,7 +112,7 @@
     "Python": 664,
     "YAML": 89
    },
-   "commits": 1,
+   "commits": 2,
    "first_day": "2026-12-12",
    "text": "Loan Risk API: Packaging ( ) + Serving ( ) Turns the model from project into a production service: a versioned, checksummed model bundle, a validated FastAPI service, and a slim, non root Docker image that CI builds, smoke tests and publishes. 🎬 Demo ▶️ Watch the video (MP ) ▶️ Try it yourself Option A: Docker (one command after the build) Or pull the image CI publishes on every push to : . If it isn't public yet, open the package on GitHub → Package settings → Change visibility → Public . Option B: Python Then try it: open expand , click Try it out → Execute (an example loan is prefilled). Or use curl: In one minute (for non technical readers) A model in a notebook can't be used by the rest of the company. This project turns it into a web service : other systems send a loan's details and get back the risk of default and the most cost effective collection action, in milliseconds. It's built the way production teams need it: Traceable: every answer says which model version produced it, and each version records its accuracy, training data and exact library versions. Tamper proof: the model file carries a fingerprint (SHA ). If the file is corrupted or swapped, the service refuses to start. Safe input handling: bad data, such as a credit score of or an unknown region, is rejected with a clear error instead of producing a nonsense prediction. Automated: every code change is packaged, containerised and tested by GitHub Actions, then published as a ready to run image. Architecture Packaging the model Wheels: both projects are installable packages ( , console scripts). The Docker build runs once into a wheelhouse , so training and serving use byte identical library versions. Versioned bundle: writes plus , containing the version, git SHA, build time, training data summary, hold out metrics (ROC AUC PR AUC Brier ), the input schema with observed ranges and categories, the collection action costs, library versions and the SHA of the model file. Integrity check: recomputes the hash and raises on a mismatch, and runs the same check. A test appends bytes to the model and asserts the service refuses it. Training only libraries stay out of serving: XGBoost is imported only inside . The runtime image installs only plus the two project wheels ( ), and the MB wheelhouse is bind mounted , never copied, so it adds nothing to the image. I rehearsed this flow in clean virtual environments: the serving environment imports no XGBoost and serves the bundle. Serving the model Endpoint Purpose liveness and the loaded model version (also the Docker ) full bundle metadata, for auditors and dashboards one loan → , , , expected net value of every action up to loans per call Prometheus counters: requests, errors, predictions, latency Validation (Pydantic v ): ranges on every number, enums for categories, unknown fields rejected, plus cross field rules ( ). Bad input gets a that names the field. Observability: each response carries and , and every request is logged as one JSON line. Container hardening: multi stage build, non root user (uid ), no compilers or training libraries in the runtime image, a , and uvicorn workers. Latency (measured, workers on a core sandbox) Workload p p p Throughput : : : : Single loan, concurrent clients ms ms ms requests/s Batch of loans, concurrent clients ms ms ms loans/s A loan batch takes about the same time as a single loan, because per request overhead (HTTP, validation, building a DataFrame) dominates a model this small. Batching gives throughput , so bulk callers such as a nightly collections run should use . CI reruns against the real container on every build. CI/CD ( ) package: build both wheels, train and verify a bundle versioned , and upload them as workflow artifacts. docker: build the image, run it, wait for , call and , assert that invalid input returns and that the container runs as non root , then run the benchmark. publish (main only): push and . Project structure Limitations and next steps counters are per worker process. In production, use multiprocess mode or a sidecar. The bundle lives inside the image. With frequent retraining, load it from a model registry such as MLflow or S keyed by version (see project ). There's no authentication. Put the API behind a gateway with API keys or OAuth in production. Tech: Python, FastAPI, Pydantic v uvicorn, scikit learn, joblib, Docker (multi stage, BuildKit mounts), GitHub Actions, GitHub Container Registry, pytest, httpx."
   },
@@ -196,7 +196,7 @@
     "Python": 709,
     "YAML": 139
    },
-   "commits": 2,
+   "commits": 11,
    "first_day": "2026-12-12",
    "text": "· Stranger Chat (C + ML.NET) Talk to a random stranger from anywhere in the world. Before any message reaches the other person, a machine learning model built with ML.NET checks it and blocks insults, harassment and scams. Links, emails and phone numbers are hidden automatically. 🤗 Try it live on Hugging Face : open it in two windows, or send the link to a friend. · Watch the full demo video ( ), recorded automatically by GitHub Actions with two real browsers. · The model on Hugging Face In plain English Open the page, confirm you're or older, and press Start chatting . The server puts you in line and pairs you with the next person who arrives. You chat live. You can see when the other person is typing. Every message is checked by the ML model first. If it looks abusive or like a scam, it is not sent , and only you see why. Emails, phone numbers and links are replaced with , so strangers can't swap contact details or send phishing links. Not enjoying it? Next stranger finds someone new, and Report ends the chat. Nothing is stored. There are no accounts, no database and no chat history. Try it yourself ( minutes) You need the free .NET SDK. The first run trains the model from (a minute or two), then saves it. Open in two browser windows (one normal, one private) and press Start chatting in both. You're now chatting with yourself. Things to try: Type this What happens Delivered instantly Blocked as abusive; the other person never sees it Blocked as spam Delivered as Send messages in seconds \"You're sending messages too fast\" Chat with someone anywhere in the world The app runs on your laptop. To let a friend in another city join, open a free, temporary tunnel with cloudflared ( on Windows, on Mac): It prints a link like . Send it to your friend. Both of you open it and press Start. It works while your laptop and the tunnel are running, and anyone with the link can join, so share it only with people you choose. On the same Wi Fi you don't need a tunnel: run and open on the other device. Try the model on its own Tests and retraining Live on Hugging Face: the Python edition Free Hugging Face Spaces run Python, so the live version at huggingface.co/spaces/imraghava/stranger chat is a Python edition of this app ( ): Gradio draws the page, and pairs strangers and delivers or blocks messages, mirroring the C . The ML runs in , a small self contained .NET program that loads the same trained ML.NET model and the same C cleaning and privacy rules. Python sends it each message as one line of JSON and gets the verdict back. CI proves they match: the trainer writes the C app's verdicts for messages, and the Python edition must reproduce every label and risk exactly before anything is deployed. Why not ONNX? ML.NET's ONNX converter can't export the text normalizer inside . Rebuilding the pipeline from exportable parts would have changed the model, so the Space runs the real one instead. Every push to builds, trains, tests and then deploys the Space and the model from GitHub Actions, using the repository secret. How it works The server is one small ASP.NET Core app. SignalR keeps a WebSocket open to each browser, so messages arrive instantly in both directions. keeps a first come, first served line and pairs people as they arrive. Everything lives in memory. The ML part The question the model answers: is this message Safe, Abusive or Spam? Training data: short messages from five public, openly licensed datasets (sources and licences): Source What it adds Wikipedia talk page comments (Jigsaw) Personal attacks and insults, plus civil discussion Tweets labelled for offensive language Slang and swearing Topical Chat (Amazon) real, friendly chat messages SMS Spam Collection Classic text message scams YouTube Spam Collection \"Subscribe to my channel\", \"free followers\" The model ( ) is an ML.NET pipeline: turns each message into features: words, word pairs (\"shut up\") and letter pieces (\"idio\"), which still match misspellings like \"id ot\". , a multiclass logistic regression, learns one weight per feature. Rare labels get bigger weights, because spam is only of the data. The output is a probability for each label. Risk is the chance the message is not Safe. Choosing the trainer. The trainer compares four settings on a separate validation set, never the test set: Setting Balanced recall (validation) Training time : : SDCA, labels balanced s SDCA, natural label mix s L BFGS, labels balanced, light regularisation (chosen) s L BFGS, labels balanced, stronger regularisation s Training runs on a single thread, so the same data always produces exactly the same model and the same numbers. Choosing when to block. Most real chat is friendly, so blocking needs strong evidence. The threshold isn't guessed: it's the lowest risk that blocks at most of friendly messages on the validation set. That came out at , and it's saved next to the model. Results Measured by GitHub Actions; full details in . Test set Messages Correct label Harmful messages blocked Friendly messages blocked by mistake : : : : Held out public data (never trained on) Hand written chat messages ( ) of On the hand written chat messages, the model blocks of abusive messages and of scams . Checking one message takes ms . Honest limitations: Modern scams get through half the time: fake jobs (\"earn $ a day from home\"), crypto, parcel delivery fees, account suspension phishing. The spam data is from – and those scams use words it never saw. The fix is more recent spam examples, for example from the Report button. Some veiled threats pass: \"I'll find you and beat you up\" and \"send nudes or leave\" use no insulting words, and a word based model needs those words. A transformer model would read the meaning; it's the natural next step. Mild swearing can be flagged. The tweet data treats swearing as offensive, so \"damn, that's crazy\" is close to the line. What testing taught me The first model caught only of abuse. ML.NET's SDCA trainer underfit this data. Rather than guess, I made the trainer compare four settings on a validation set; L BFGS won by points of balanced recall. The recorded demo blocked a friendly \"hey! Toronto 🇨🇦 you?\". The accuracy scores hadn't shown it. Two causes: in the tweet data, emoji appear mostly in offensive tweets, so the model learned \"emoji abuse\"; and \"you\" appears in almost half of all insults (\"you idiot\"), while the data had little real chat. The fixes: one cleaning step shared by training and the live chat (emoji, links and contact details removed before the model sees the text), real chat messages from Topical Chat, and a measured blocking threshold. Friendly chat messages blocked by mistake fell from to Rules and ML each do what they're good at. Spotting an email address is a job for a regular expression; deciding whether \"you're a waste of oxygen\" is an insult is a job for a model. Safety and privacy by design No accounts, no database and no chat history. Logs record the model's decisions, never the messages. An + confirmation, a limit of messages per seconds and characters per message, and Next and Report buttons. Messages are rendered with , never as HTML, so nobody can inject code into the other person's page. For a public launch I would add: HTTPS hosting (Azure App Service with Azure SignalR Service), human review of reports, bans by IP address, a CAPTCHA, and a stronger transformer model. Project structure Tech C · .NET · ASP.NET Core · SignalR (WebSockets) · ML.NET (FeaturizeText, L BFGS multiclass logistic regression) · xUnit · Python · Gradio · Hugging Face Spaces · GitHub Actions · Playwright · HTML/CSS/JavaScript In one sentence, for interviews: I built a real time stranger chat in ASP.NET Core SignalR with an ML.NET text classifier that blocks abusive and spam messages before delivery, chose the trainer and blocking threshold on a validation set, and found and fixed a shortcut the model learned from emoji by testing it on a real two browser recording."
   },
@@ -819,52 +819,162 @@
   {
    "sha": "c778623",
    "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "ea799d8",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "db0314c",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "3ab2d4f",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "ea92ced",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "4bb4eb7",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "8bbdf72",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "ec33032",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "fa6fab7",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "70fd4f9",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "4725220",
+   "day": "2026-12-12",
    "folder": "01-enterprise-rag-agent"
   },
   {
-   "sha": "c778623",
+   "sha": "4725220",
    "day": "2026-12-12",
    "folder": "02-lora-finetuning"
   },
   {
-   "sha": "c778623",
-   "day": "2026-12-12",
-   "folder": "03-smart-loan-recovery"
-  },
-  {
-   "sha": "c778623",
+   "sha": "4725220",
    "day": "2026-12-12",
    "folder": "04-feature-selection"
   },
   {
-   "sha": "c778623",
+   "sha": "4725220",
    "day": "2026-12-12",
    "folder": "05-stacked-ensemble"
   },
   {
-   "sha": "c778623",
+   "sha": "4725220",
    "day": "2026-12-12",
    "folder": "06-model-serving"
   },
   {
-   "sha": "c778623",
-   "day": "2026-12-12",
-   "folder": "07-airflow-retraining"
-  },
-  {
-   "sha": "c778623",
+   "sha": "4725220",
    "day": "2026-12-12",
    "folder": "08-geospatial-clustering"
   },
   {
-   "sha": "c778623",
+   "sha": "4725220",
    "day": "2026-12-12",
    "folder": "09-predictive-keyboard"
   },
   {
-   "sha": "c778623",
+   "sha": "bc7c68b",
    "day": "2026-12-12",
-   "folder": "10-stranger-chat"
+   "folder": "(repo)"
+  },
+  {
+   "sha": "a522aa4",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "4d6f552",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "4becaed",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "3040f50",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "80c2299",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "2dd0f16",
+   "day": "2026-12-12",
+   "folder": "07-airflow-retraining"
+  },
+  {
+   "sha": "c03df66",
+   "day": "2026-12-12",
+   "folder": "06-model-serving"
+  },
+  {
+   "sha": "89a7324",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "6126bc1",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "2b7744e",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "6d609a4",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "aa13e0a",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "2f5173f",
+   "day": "2026-12-12",
+   "folder": "03-smart-loan-recovery"
+  },
+  {
+   "sha": "675615c",
+   "day": "2026-12-12",
+   "folder": "03-smart-loan-recovery"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # 27 · 2026 Year in Review (Python + SQL: Pyodide + DuckDB-WASM)
 
-**A dashboard of every finished project in this repository: 24 projects, 12 programming languages, 43,442 lines of code and 50 commits, counted by SQL queries on the repository's own git history in DuckDB. A small text model written from scratch in Python (TF-IDF + k-means) groups the projects by their READMEs and names the family of the 31 ideas planned next: 71.0% right on those held-out ideas, vs 51.6% for "the project that shares the most words" and 38.7% for "always say the biggest family". It then ranks the ideas by how new they are. Both engines run in your browser: SQL in DuckDB-WASM, Python in Pyodide.**
+**A dashboard of every finished project in this repository: 24 projects, 12 programming languages, 43,442 lines of code and 75 commits, counted by SQL queries on the repository's own git history in DuckDB. A small text model written from scratch in Python (TF-IDF + k-means) groups the projects by their READMEs and names the family of the 31 ideas planned next: 71.0% right on those held-out ideas, vs 51.6% for "the project that shares the most words" and 38.7% for "always say the biggest family". It then ranks the ideas by how new they are. Both engines run in your browser: SQL in DuckDB-WASM, Python in Pyodide.**
 
 ![2026 Year in Review demo](demo/demo.gif)
 
@@ -95,7 +95,7 @@ Two ideas (a handwriting recognizer and a photo palette compressor) are about im
 
 **Most novel planned ideas** (furthest from anything built): Elevator Dispatcher (0.919), Log Anomaly Finder (0.908), Shopping Basket Explorer (0.906), January in Review (0.899), Email Triage (0.899). The two image ideas average 0.873, a little above the other families (0.849 to 0.863): with one-line ideas against long READMEs, every idea looks quite new, so the spread is small.
 
-**The dashboard's numbers** (SQL on the snapshot): 24 projects in 12 languages; 43,442 lines of code (Python 19,095, 44%, including the demo-video scripts every project has); 50 commits from Dec 12 to Dec 30 (12 on Dec 29, the busiest day); 18 live apps; 12 run entirely in the browser.
+**The dashboard's numbers** (SQL on the snapshot): 24 projects in 12 languages; 43,442 lines of code (Python 19,095, 44%, including the demo-video scripts every project has); 75 commits from Dec 12 to Dec 30 (27 on Dec 12, when the first ten projects went in, then 12 on Dec 29); 18 live apps; 12 run entirely in the browser.
 
 ## Honest limitations
 
@@ -103,7 +103,7 @@ Two ideas (a handwriting recognizer and a photo palette compressor) are about im
 - **The data is small:** 24 projects to learn from and 31 one-line ideas to test on. One idea is 3.2 points of accuracy.
 - **Training and test texts are very different**: long READMEs vs one-line ideas. That is part of the test, but it is also why the novelty scores are all high.
 - **Novelty is a ranking, not a recommendation that was tested.** There is no ground truth for "a good next project"; the list shows which ideas share the fewest weighted words with what exists.
-- **The snapshot is frozen at Dec 30**, so this project and today's commits are not in it. The repository's history starts on Dec 12, when the first ten projects were added in one go, so their commit counts are 1 or 2 and say nothing about how long they took.
+- **The snapshot is frozen at Dec 30**, so this project and today's commits are not in it. The repository's history starts on Dec 12, when the first ten projects were pushed within one day, so their commit counts (1 or 2 for most of them) say nothing about how long they took.
 - **Lines of code include the demo, image and video scripts** of each project and its CI workflow, and count blank lines and comments.
 
 ## How it's built

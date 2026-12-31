@@ -80,4 +80,5 @@ button:disabled { opacity: .45; cursor: default; }
   .bar { grid-template-columns: 110px 1fr 90px; }
   .clgrid { grid-template-columns: 1fr; }
   h1 { font-size: 22px; }
+  #rec th:nth-child(3), #rec td:nth-child(3), #rec th:nth-child(5), #rec td:nth-child(5) { display: none; }
 }
