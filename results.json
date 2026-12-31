@@ -1,0 +1,451 @@
+{
+ "data": {
+  "projects": 24,
+  "planned_ideas": 31,
+  "vocabulary": 1131,
+  "cutoff": "d15d032",
+  "cutoff_day": "2026-12-30"
+ },
+ "clustering": {
+  "k_chosen": 3,
+  "silhouette": {
+   "3": 0.0774,
+   "4": 0.0747,
+   "5": 0.0755,
+   "6": 0.0618,
+   "7": 0.0717,
+   "8": 0.0495
+  },
+  "ari_vs_families": 0.4416,
+  "purity": 0.7083,
+  "baseline_language_ari": 0.1116,
+  "baseline_language_purity": 0.75,
+  "baseline_random_ari": 0.001,
+  "clusters": [
+   {
+    "cluster": 0,
+    "terms": [
+     "word",
+     "model",
+     "text",
+     "story",
+     "page",
+     "net"
+    ],
+    "members": [
+     1,
+     9,
+     10,
+     11,
+     16,
+     19,
+     25
+    ],
+    "families": {
+     "text": 7
+    }
+   },
+   {
+    "cluster": 1,
+    "terms": [
+     "auc",
+     "loan",
+     "xgboost",
+     "version",
+     "model",
+     "non"
+    ],
+    "members": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "families": {
+     "tabular": 5,
+     "text": 1,
+     "search": 1
+    }
+   },
+   {
+    "cluster": 2,
+    "terms": [
+     "android",
+     "game",
+     "install",
+     "rule",
+     "apk",
+     "learned"
+    ],
+    "members": [
+     12,
+     13,
+     14,
+     15,
+     17,
+     18,
+     20,
+     21,
+     24,
+     26
+    ],
+    "families": {
+     "agents": 5,
+     "search": 3,
+     "tabular": 2
+    }
+   }
+  ]
+ },
+ "neighbours": {
+  "precision_at_3": 0.6806,
+  "random_precision": 0.2355
+ },
+ "test": {
+  "ideas": 31,
+  "model_accuracy": 0.7097,
+  "overlap_accuracy": 0.5161,
+  "majority_family": "text",
+  "majority_accuracy": 0.3871,
+  "ideas_in_seen_families": 29,
+  "model_accuracy_seen": 0.7586,
+  "by_family": {
+   "text": {
+    "ideas": 12,
+    "model_right": 11,
+    "mean_novelty": 0.852
+   },
+   "agents": {
+    "ideas": 10,
+    "model_right": 8,
+    "mean_novelty": 0.8485
+   },
+   "tabular": {
+    "ideas": 7,
+    "model_right": 3,
+    "mean_novelty": 0.8625
+   },
+   "vision": {
+    "ideas": 2,
+    "model_right": 0,
+    "mean_novelty": 0.8734
+   }
+  },
+  "most_novel": [
+   {
+    "day": 34,
+    "title": "Elevator Dispatcher",
+    "label": "agents",
+    "novelty": 0.9192
+   },
+   {
+    "day": 28,
+    "title": "Log Anomaly Finder",
+    "label": "tabular",
+    "novelty": 0.9079
+   },
+   {
+    "day": 42,
+    "title": "Shopping Basket Explorer",
+    "label": "tabular",
+    "novelty": 0.9057
+   },
+   {
+    "day": 44,
+    "title": "January in Review",
+    "label": "text",
+    "novelty": 0.8995
+   },
+   {
+    "day": 20,
+    "title": "Email Triage",
+    "label": "text",
+    "novelty": 0.8991
+   }
+  ],
+  "rows": [
+   {
+    "day": 4,
+    "title": "Chicago 311 Explorer",
+    "label": "tabular",
+    "model": "search",
+    "overlap": "search",
+    "novelty": 0.8792,
+    "nearest": 8
+   },
+   {
+    "day": 5,
+    "title": "Viral or Not",
+    "label": "agents",
+    "model": "agents",
+    "overlap": "tabular",
+    "novelty": 0.7952,
+    "nearest": 15
+   },
+   {
+    "day": 6,
+    "title": "Winner's Curse Auction House",
+    "label": "agents",
+    "model": "agents",
+    "overlap": "agents",
+    "novelty": 0.707,
+    "nearest": 12
+   },
+   {
+    "day": 7,
+    "title": "Handwriting Recognizer",
+    "label": "vision",
+    "model": "agents",
+    "overlap": "tabular",
+    "novelty": 0.8858,
+    "nearest": 18
+   },
+   {
+    "day": 18,
+    "title": "RAG Search Lab",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.7714,
+    "nearest": 1
+   },
+   {
+    "day": 19,
+    "title": "Invoice Field Extractor",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.8944,
+    "nearest": 19
+   },
+   {
+    "day": 20,
+    "title": "Email Triage",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.8991,
+    "nearest": 19
+   },
+   {
+    "day": 21,
+    "title": "Prompt Injection Detector",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.8946,
+    "nearest": 10
+   },
+   {
+    "day": 22,
+    "title": "Query Race",
+    "label": "tabular",
+    "model": "search",
+    "overlap": "text",
+    "novelty": 0.8241,
+    "nearest": 26
+   },
+   {
+    "day": 23,
+    "title": "Semantic Cache Lab",
+    "label": "text",
+    "model": "search",
+    "overlap": "search",
+    "novelty": 0.8804,
+    "nearest": 17
+   },
+   {
+    "day": 24,
+    "title": "Rate Limiter Lab",
+    "label": "agents",
+    "model": "text",
+    "overlap": "tabular",
+    "novelty": 0.8828,
+    "nearest": 13
+   },
+   {
+    "day": 25,
+    "title": "Tokenizer Playground",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.808,
+    "nearest": 19
+   },
+   {
+    "day": 26,
+    "title": "Tool Picker",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.8111,
+    "nearest": 1
+   },
+   {
+    "day": 27,
+    "title": "Sankranti Kite Flyer",
+    "label": "agents",
+    "model": "agents",
+    "overlap": "agents",
+    "novelty": 0.8286,
+    "nearest": 12
+   },
+   {
+    "day": 28,
+    "title": "Log Anomaly Finder",
+    "label": "tabular",
+    "model": "search",
+    "overlap": "tabular",
+    "novelty": 0.9079,
+    "nearest": 18
+   },
+   {
+    "day": 29,
+    "title": "Flashcard Coach",
+    "label": "tabular",
+    "model": "agents",
+    "overlap": "text",
+    "novelty": 0.844,
+    "nearest": 13
+   },
+   {
+    "day": 30,
+    "title": "A/B Test Lab",
+    "label": "agents",
+    "model": "search",
+    "overlap": "text",
+    "novelty": 0.8599,
+    "nearest": 19
+   },
+   {
+    "day": 31,
+    "title": "Tiny Transformer",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.8397,
+    "nearest": 2
+   },
+   {
+    "day": 32,
+    "title": "Photo Palette Compressor",
+    "label": "vision",
+    "model": "search",
+    "overlap": "tabular",
+    "novelty": 0.8609,
+    "nearest": 20
+   },
+   {
+    "day": 33,
+    "title": "Phishing Link Checker",
+    "label": "tabular",
+    "model": "tabular",
+    "overlap": "tabular",
+    "novelty": 0.7899,
+    "nearest": 17
+   },
+   {
+    "day": 34,
+    "title": "Elevator Dispatcher",
+    "label": "agents",
+    "model": "agents",
+    "overlap": "tabular",
+    "novelty": 0.9192,
+    "nearest": 24
+   },
+   {
+    "day": 35,
+    "title": "AI Quality Gate",
+    "label": "text",
+    "model": "text",
+    "overlap": "tabular",
+    "novelty": 0.8088,
+    "nearest": 1
+   },
+   {
+    "day": 36,
+    "title": "Typo Fixer",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.8394,
+    "nearest": 9
+   },
+   {
+    "day": 37,
+    "title": "Load Balancer Lab",
+    "label": "agents",
+    "model": "agents",
+    "overlap": "tabular",
+    "novelty": 0.8802,
+    "nearest": 20
+   },
+   {
+    "day": 38,
+    "title": "Number-Merging Puzzle AI",
+    "label": "agents",
+    "model": "agents",
+    "overlap": "agents",
+    "novelty": 0.8442,
+    "nearest": 12
+   },
+   {
+    "day": 39,
+    "title": "Traffic Signal Timing",
+    "label": "agents",
+    "model": "agents",
+    "overlap": "search",
+    "novelty": 0.8917,
+    "nearest": 20
+   },
+   {
+    "day": 40,
+    "title": "Snake That Learns",
+    "label": "agents",
+    "model": "agents",
+    "overlap": "search",
+    "novelty": 0.8757,
+    "nearest": 12
+   },
+   {
+    "day": 41,
+    "title": "Support Ticket Router",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.8775,
+    "nearest": 1
+   },
+   {
+    "day": 42,
+    "title": "Shopping Basket Explorer",
+    "label": "tabular",
+    "model": "tabular",
+    "overlap": "tabular",
+    "novelty": 0.9057,
+    "nearest": 15
+   },
+   {
+    "day": 43,
+    "title": "Demand Forecaster",
+    "label": "tabular",
+    "model": "tabular",
+    "overlap": "text",
+    "novelty": 0.8869,
+    "nearest": 14
+   },
+   {
+    "day": 44,
+    "title": "January in Review",
+    "label": "text",
+    "model": "text",
+    "overlap": "text",
+    "novelty": 0.8995,
+    "nearest": 11
+   }
+  ]
+ }
+}

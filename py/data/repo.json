@@ -1,0 +1,980 @@
+{
+ "cutoff": "d15d03257d84adba8ee53ba7ce761d6969866ef9",
+ "cutoff_day": "2026-12-30",
+ "total_commits": 75,
+ "projects": [
+  {
+   "num": 1,
+   "folder": "01-enterprise-rag-agent",
+   "title": "Enterprise RAG Agent",
+   "language": "Python",
+   "runs_in": "Server (Gradio)",
+   "family": "text",
+   "headline": "Hybrid retrieval, tool-calling agent, cited answers, CV-tuned guardrail, live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/enterprise-rag-agent",
+   "files": 39,
+   "test_files": 6,
+   "loc": {
+    "HTML": 131,
+    "JavaScript": 345,
+    "Python": 1975,
+    "YAML": 86
+   },
+   "commits": 1,
+   "first_day": "2026-12-12",
+   "text": "Enterprise RAG Agent An AI assistant that answers questions from a company's documentation, cites every claim, and declines when the documents don't contain the answer. 🎬 Demo ▶️ Watch the video (MP ) · 🤗 Try it live on Hugging Face (runs entirely in your browser) · 📊 Evaluation dataset In one minute (for non technical readers) Companies hold knowledge in thousands of pages of internal documentation. Engineers waste time searching it, and a generic chatbot will confidently make answers up . That's unacceptable when people act on the answer. This project is a document assistant built around three promises: It finds the right page. For of real questions, the page that answers the question is in its top results. It shows its work. Every answer links to the exact section of the documentation it came from. It says \"I don't know.\" Questions outside the documentation are refused before any AI model is called, which saves cost and prevents made up answers. In testing, it refused of off topic and of near miss technical questions, while still answering of the real ones. The knowledge base here is the public FastAPI documentation ( pages, MIT licence), standing in for an organisation's internal engineering docs. Point it at any folder of Markdown files to use your own. Answer with citations Out of scope question, refused Architecture The same agent is served four ways: a FastAPI REST API ( ), a Gradio web app , a CLI , and a browser edition ( ). The browser edition is a JavaScript port of the retrieval engine that runs entirely client side, powers the free Hugging Face Space, and is tested against the Python engine. Evaluation All numbers below come from on a hand written set of real questions , each labelled with the page(s) that answer it, plus out of scope questions : off topic and \"near miss\" technical questions about other frameworks such as Django, Spring and EF Core. Retrieval (page level) Retriever Hit@ Hit@ Hit@ MRR@ p latency : : : : : BM (keyword) ms Dense (vector) ms Hybrid (RRF) , the default ms Reading this honestly: hybrid search gives the best recall at which is what matters most for RAG because the LLM sees the top chunks. Pure dense search ranks the single best page first slightly more often. A cross encoder reranker on top of hybrid recall is the natural next step to lift Hit@ These figures use the offline LSA embedder (TF IDF + SVD), so CI and tests run with no model download. The live Space uses the neural ; reproduce its numbers with . Out of scope guardrail Similarity scores alone can't tell \"shares a word with the docs\" from \"is answered by the docs.\" Mount Everest matches pages about mount ing sub applications. The guardrail instead measures query coverage : the IDF weighted share of the question's informative terms that actually appear in the top results. Terms the corpus has never seen count at full weight. The threshold is tuned with stratified fold cross validation , so each rate below comes from questions the threshold was not tuned on: Result : Answerable questions let through Off topic questions refused Near miss technical questions refused Anything that passes the guardrail but still isn't covered is handled by the LLM. Its instructions require citations and a fixed refusal phrase, and answers with no valid citation are flagged as ungrounded. Answer grounding (no LLM, extractive mode) Without an LLM, the agent answers of questions, and of those answers cite a page that actually answers the question, in a median of ms. This is the guaranteed baseline. With an LLM, answers become fluent and multi source, and the same citation check applies. Technical highlights Heading aware chunking: splits on Markdown headings, never inside a code block, and keeps the heading path ( ) plus a deep link with the anchor for every chunk. Code examples referenced by the docs are inlined, so answers can include real code. Hybrid retrieval: a BM implementation on sparse matrices, plus a FAISS inner product index, fused with Reciprocal Rank Fusion. RRF avoids calibrating two incompatible score scales. Agentic retrieval: the LLM gets the top chunks plus a tool, so a multi part question like \"return a and deploy with Docker\" triggers a second search. Every retrieved chunk gets a stable citation number for the whole turn, and invented citation numbers are dropped. Provider agnostic LLM layer: Azure OpenAI, OpenAI and the Hugging Face Inference router share one OpenAI compatible client, chosen from environment variables. If a model doesn't support tool calling, the agent falls back to single pass answering. Graceful degradation: with no API key, it still returns cited extractive answers, so the demo never breaks. Quality gate in CI: runs the real evaluation and fails the build if Hit@ MRR or the guardrail rates drop below their thresholds. Browser edition with a parity test: ports BM query coverage, RRF and extractive answering to JavaScript. Query embeddings come from MiniLM via transformers.js, and chunk embeddings are precomputed in CI. runs the JS engine under Node on all questions and requires agreement with Python. Results: same top result on (keyword) and (hybrid), the same refuse/answer decision on and identical answer text on Run it Turn on LLM answers by setting one of these (Azure takes precedence): Provider Environment variables Azure OpenAI , , OpenAI , optional (default ) Hugging Face , optional (default ) Use your own documents: Deployment Every push to that touches this folder runs , which: computes MiniLM embeddings for all chunks on the CI runner, publishes the browser edition as the free static Space imraghava/enterprise rag agent , publishes the corpus and the labelled questions as the dataset imraghava/fastapi docs rag eval . It needs one repository secret, , a Hugging Face token with Write access. Hugging Face now requires a paid plan for Gradio and Docker Spaces, so the free Space runs client side. The Gradio app ( , card in ) deploys unchanged on a paid plan or any Python host. Project structure Limitations and next steps The evaluation set is small ( questions). Rates such as \" of near miss refused\" have wide confidence intervals; the next step is growing it with user questions from logs. End to end answer quality with an LLM (faithfulness, completeness) isn't measured here yet. The plan is an LLM as judge evaluation with a human labelled sample to check the judge. Next improvements: a cross encoder reranker for Hit@ per user access control on chunks (document level permissions), and streaming responses."
+  },
+  {
+   "num": 2,
+   "folder": "02-lora-finetuning",
+   "title": "LoRA fine-tuning",
+   "language": "Python",
+   "runs_in": "Server (Hugging Face Hub)",
+   "family": "text",
+   "headline": "SmolLM2-135M + LoRA turns free-text loan notes into strict JSON: field accuracy 8.8% → 84.5% on unseen writing styles, trained on CPU in GitHub Actions; adapter on the Hugging Face Hub",
+   "live": null,
+   "files": 17,
+   "test_files": 2,
+   "loc": {
+    "Python": 899
+   },
+   "commits": 1,
+   "first_day": "2026-12-12",
+   "text": "LoRA Fine Tuning: Loan Notes → Structured JSON Fine tunes a small open LLM (SmolLM M Instruct) with LoRA to turn messy free text loan notes (call centre notes, emails, system logs) into a strict JSON record. Training runs on CPU in GitHub Actions, the adapter is published to the Hugging Face Hub, and every result is measured against the base model on writing styles the model never saw. 🎬 Demo ▶️ Watch the video (MP ) · 🤗 Model on Hugging Face · 📊 Latest measured results ▶️ Try it yourself Use the published adapter ( minutes): Reproduce the whole experiment: Or open Actions → LoRA fine tuning (project ) → Run workflow on GitHub: it trains, evaluates, publishes to the Hub and commits the results. In one minute (for non technical readers) Lenders, insurers and banks receive thousands of unstructured notes a day. Someone has to type the key facts into a system: the loan amount, the rate, how late the payment is. Big AI models can do this, but they're expensive, and the data may not be allowed to leave the building. This project teaches a tiny, free, open model ( million parameters, small enough to run on a laptop CPU) to do the job reliably. It uses LoRA : instead of retraining the whole model, it trains a small add on (a few percent of the parameters) that can be swapped in and out. The important test is generalisation . Two writing styles, case tickets and voicemail transcripts, were never shown during training. The model is scored on them separately, so the results show whether it learned the task or just memorised the formats . The task Input (free text, writing styles) Output (strict JSON) The model has to map synonyms (\"vehicle finance\" → , \"freelancer\" → ), normalise numbers (\"$ k\" → \" \" → \"current on payments\" → ) and handle reordered, abbreviated or chatty text. Results Measured by GitHub Actions on held out notes per test set (run steps in minutes on CPU). The numbers are copied from , which the training workflow regenerates on every run. Model Valid JSON Field accuracy (seen styles) Exact match (seen) Field accuracy ( unseen styles) Exact match (unseen) : : : : : Base, zero shot Base, one shot example Base + LoRA LoRA trained M of M parameters ( ) . What the numbers say (honestly) On familiar formats the task is solved: field accuracy and of notes extracted perfectly, versus and for the base model. A worked example (one shot) teaches the base model to output JSON ( valid) but not to extract correctly ( ). On formats it never saw, it learned the task, not just the templates. Field accuracy rises from to . Categorical fields transfer perfectly: loan type and employment type are credit score amount days past due But there's a real generalisation gap: only of unseen notes are perfect. The weak fields are ( ), ( ) and ( ). The unseen styles phrase them differently (\"Term months @ percent\", \"Remaining balance … of an original …\"), and the model sometimes swaps balance and amount. The fix is more diverse phrasings in training, or constrained decoding with field validation; the experiment measures exactly where to invest. How it works Data: training notes, for validation, and × test notes from project 's loan generator, so every label is exact. Number formats are chosen so every note fully determines its JSON (e.g. \" k\" only when the amount is a multiple of ), and a test enforces it. Training: a plain PyTorch loop with PEFT. LoRA r α dropout on all linear layers; AdamW with learning rate e warm up then linear decay, batch epochs. Loss is computed only on the answer tokens , because the prompt is masked with − (a test decodes the unmasked tokens and checks they're exactly the JSON). Fair baseline: the base model gets the same system prompt with the full schema, zero shot and also one shot with a worked example, so the comparison isn't against a straw man. Scoring: JSON is extracted from the reply; \"$ \", \" \" and count as equal, and vs for rates is normalised. Metrics are valid JSON rate, per field accuracy and exact match on all fields. Offline testable: the tests build a tiny Llama model and a BPE tokenizer on the fly, so the entire pipeline (encode → LoRA train → generate → score → report → model card) runs in about seconds with no downloads. Project structure Limitations The data is synthetic. It shows the method works and generalises across writing styles; real customer documents would need a labelled sample before any claim about production accuracy. A M model is chosen to train on a free CPU runner. The same code accepts any causal LM ( ), and larger models need a GPU. Next steps: constrained JSON decoding (grammar guided) to guarantee valid output, merging the adapter and exporting to ONNX for in browser inference with transformers.js. Tech: PyTorch, Hugging Face Transformers, PEFT (LoRA), tokenizers, SmolLM M Instruct, GitHub Actions (CPU training), Hugging Face Hub, pytest, matplotlib."
+  },
+  {
+   "num": 3,
+   "folder": "03-smart-loan-recovery",
+   "title": "Smart Loan Recovery System",
+   "language": "Python",
+   "runs_in": "Notebook / CLI",
+   "family": "tabular",
+   "headline": "Default-risk model + cost-aware decision engine: +43.6% net recovery vs. rule-based collections",
+   "live": null,
+   "files": 22,
+   "test_files": 2,
+   "loc": {
+    "Python": 1236,
+    "YAML": 171
+   },
+   "commits": 2,
+   "first_day": "2026-12-12",
+   "text": "Smart Loan Recovery System Predict which borrowers will default, then decide the most cost effective way to recover each loan. 🎬 Demo ( seconds) ▶️ Watch the full quality video (MP ) . It covers the problem, the pipeline, a live run, model results, business impact and the tech stack. In one minute (for non technical readers) Lenders spend money chasing overdue loans through reminders, phone calls, field visits and legal notices. Most teams decide who gets which action using a simple rule: \"the later the payment, the harder we push.\" That rule ignores how likely someone is to default and how much is actually at stake. This project replaces that rule with a model driven decision: A machine learning model estimates each borrower's probability of default . A decision engine weighs that probability against the loan balance and the cost of each collection action , then picks the action with the best expected return. Result on held out loans: Strategy Net value recovered vs. current rules : : Model driven (this project) $ M + (+$ K) Rule based on days past due (typical today) $ M — Call everyone $ M + Auto reminder for everyone $ M − Perfect foresight (theoretical ceiling) $ M + The model driven policy captures of the theoretical maximum while sending costly field visits and legal notices only where the numbers justify them. Data note: public credit datasets could not be used in this build environment, so the project ships with a synthetic portfolio generator ( loans, realistic schema, non linear default behaviour). The whole pipeline runs on real data by pointing in at a CSV with the same columns. The dollar figures show how the method works, not a real lender's results. Architecture Technical approach Feature engineering Raw fields are augmented with the ratios a credit analyst actually reasons about: loan to income, outstanding balance ratio, collateral coverage, / + DPD flags, and payment burden (amortised instalment ÷ income). This happens in a stateless transformer inside the sklearn , so training, cross validation and inference all use identical logic and there is no leakage. Modelling and champion selection Two candidates are trained: Logistic regression on scaled numerics and one hot categoricals: transparent, and fast to explain to risk and compliance teams. XGBoost with class weighting, wrapped in (isotonic), because class weighting improves ranking but distorts probabilities. The champion is chosen by fold stratified CV PR AUC on the training set only . The test set is used once, for final reporting. Model CV PR AUC Test ROC AUC Test PR AUC KS Brier : : : : : Logistic regression (champion) XGBoost (calibrated) Finding: with well engineered domain features, the linear model matched and slightly beat gradient boosting. The engineered ratios and DPD threshold flags already capture most of the non linearity. The pipeline lets the evidence decide rather than defaulting to the more complex model. That also brings a practical advantage: lending decisions under fair lending and model risk regulation favour models whose coefficients can be explained. ROC Calibration Why calibration matters here The decision engine multiplies the predicted probability by dollar amounts. A model that ranks well but says when the truth is would over escalate and waste money. Brier score and the calibration curve are therefore first class metrics next to AUC. Cost aware recovery policy For each borrower and each action a : Action Cost Recovery rate on defaulted balance : : No action $ Automated reminder $ Agent call $ Field visit $ Legal notice $ Costs and recovery rates are configuration, not code. A collections team can plug in its own numbers without touching the model. Resulting action mix on the test set: reminder, agent call, no action, field visit, legal notice. Project structure Run it Design decisions Pipelines end to end: no preprocessing outside sklearn objects, so the saved artefact cannot drift from training logic. Champion and challenger: a fixed model choice is replaced by CV based selection, ready for a stacked challenger in the next project. Configuration over code: business costs live in YAML, owned by the business rather than the ML team. Tested decision logic: unit tests assert that the policy maximises expected value, escalates high risk large balances and leaves small low risk loans alone. Limitations and next steps Recovery rates are fixed per action. A real deployment would model uplift per borrower from historical treatment data (causal or uplift modelling). No capacity constraints yet. Agent and field teams have limited hours, so the policy should become an optimisation under budget. Planned follow ups in this repo: feature selection ( ), stacked ensemble ( ), packaging ( ), Docker and FastAPI serving ( ), and Airflow retraining ( ), all built on this model."
+  },
+  {
+   "num": 4,
+   "folder": "04-feature-selection",
+   "title": "Feature selection at scale",
+   "language": "Python",
+   "runs_in": "Notebook / CLI",
+   "family": "tabular",
+   "headline": "536 → 6 columns, zero junk kept, AUC 0.813 → 0.853, graded against known ground truth",
+   "live": null,
+   "files": 14,
+   "test_files": 1,
+   "loc": {
+    "Python": 552
+   },
+   "commits": 1,
+   "first_day": "2026-12-12",
+   "text": "Feature Selection at Scale: Columns → Real feature stores are full of junk columns. This project finds the handful that matter, and proves it, because the ground truth is known. 🎬 Demo ▶️ Watch the video (MP ) ▶️ Try it yourself (about minutes) What you'll see: a table of how many columns each method keeps, how much junk slips through, and the test AUC that remains. Then open and . In one minute (for non technical readers) Companies collect hundreds of columns about each customer, and most of them are useless: random IDs, flags that are almost never set, or near duplicates of other columns. Feeding all of them to a model makes it slower, harder to explain and often less accurate . I took the real loan features from project and buried them under junk columns . Because I created the junk, I know the right answer, so every method can be graded. Result: the recommended pipeline kept just columns , all genuine drivers of default, and zero junk . The model got more accurate in the process: test ROC AUC rose from → . The data Group Columns What it simulates : Real loan features credit score, debt to income, days past due, collateral coverage, one hot categories… Pure noise random numbers with no signal Near constant flags set on of rows Redundant copies a real feature plus a little noise (correlation ≈ ) Random binary flags unrelated yes/no fields Total loans, default rate Results (held out test set, loans) Method Columns kept Junk kept Redundant kept ROC AUC (logistic) ROC AUC (XGBoost) : : : : : All columns Filters (variance + correlation) XGBoost gain importance Permutation importance L / Lasso logistic Stability selection (L bootstrap) Recommended: filters → stability The columns kept, all of them real drivers in the data generator: , , , , , . What I learned (the interview worthy part) Filters alone can't find noise. Variance and correlation filters remove constant columns and duplicates, but noise columns sail through because they look like ordinary data. L picks arbitrarily among correlated columns. Stability selection on raw data kept columns, but were noisy copies of the real ones. L can't tell a feature from its near duplicate. Running the correlation filter first fixes that: same columns, all originals, and + AUC. Tree importance is generous. XGBoost gain gives small but non zero credit to junk it split on by chance, so \"above mean importance\" still kept junk columns. Fewer, cleaner features help linear models most. Logistic regression gained + AUC. XGBoost was already robust to junk, so it ended about level ( → ) while training on of the columns. Accuracy peaks at – columns for every ranking method and falls as junk is added back. How it works No leakage: every selector is fitted on the training split only. The test split is used once, for the final scores. Ground truth scoring: each selection is graded on junk kept, redundant copies kept and real signal kept, not just AUC. Recommended pipeline: quasi constant filter (top value of rows) → greedy correlation filter ( r keeping the earlier, original column) → stability selection: L logistic on random half samples, keeping columns chosen in ≥ of them, with C taken from fold . Version safe: uses scikit learn's new API on ≥ and falls back to on older versions. Tech: Python, scikit learn (L logistic, LogisticRegressionCV, permutation importance), XGBoost, pandas, NumPy, matplotlib, pytest, ruff, GitHub Actions."
+  },
+  {
+   "num": 5,
+   "folder": "05-stacked-ensemble",
+   "title": "Stacked ensemble challenger",
+   "language": "Python",
+   "runs_in": "Notebook / CLI",
+   "family": "tabular",
+   "headline": "Champion/challenger with a corrected t-test and dollar check: keeps the champion on linear data, promotes the stack (+$60K) on non-linear data",
+   "live": null,
+   "files": 16,
+   "test_files": 1,
+   "loc": {
+    "Python": 450
+   },
+   "commits": 1,
+   "first_day": "2026-12-12",
+   "text": "Stacked Ensemble: a Champion/Challenger Test A stacked ensemble challenges the production model from project It's promoted only if it wins in paired cross validation, passes a significance test and makes more money. 🎬 Demo ▶️ Watch the video (MP ) ▶️ Try it yourself (about minutes) The output ends with a for each portfolio: or . The charts are written to . In one minute (for non technical readers) \"Stacking\" combines several models: a referee model learns how much to trust each one. It wins Kaggle competitions, but in production a more complex model must earn its place. It costs more to run, explain and maintain. So I set up a fair contest against project 's simple, explainable champion (logistic regression), on two kinds of data: Portfolio What drives default Winner Why Project portfolio mostly smooth, additive effects Champion kept The stack won only of rounds (p ) and would recover $ K less . Complexity bought nothing. Non linear portfolio thresholds and interactions (\"high debt and high rate\") Challenger promoted The stack won of rounds (p ), + PR AUC, recovering $ K more . The lesson: stacking isn't automatically better. It pays off when the problem has structure a simple model can't express, and a disciplined promotion process tells you which situation you're in. How the contest works Base learners: logistic regression (the champion), XGBoost and random forest, each with project 's domain feature pipeline. Stack: scikit learn with , so the logistic regression meta learner is trained only on out of fold predictions. Each base model is judged on rows it never saw, which is what keeps stacking from overfitting. Paired comparison: every model is scored on the same folds, and the per fold differences are tested with the Nadeau–Bengio corrected resampled t test . CV folds overlap, so a plain t test is overconfident; the correction inflates the variance by ( /k + n test/n train). Business check: both models' probabilities go through project 's expected value collection policy, measuring net dollars recovered on the test set. Results Project portfolio: keep the champion Model CV PR AUC Test PR AUC Test ROC AUC Test Brier : : : : Logistic regression (champion) XGBoost Random forest Stacked ensemble Paired CV: challenger wins / folds, mean gain − p Net recovery: $ (champion) vs $ (stack). The meta learner gives XGBoost a negative weight (− ): it adds nothing the linear model doesn't already know. Non linear portfolio: promote the challenger Model CV PR AUC Test PR AUC Test ROC AUC Test Brier : : : : Logistic regression (champion) XGBoost Random forest Stacked ensemble Paired CV: challenger wins / folds, mean gain + , p Net recovery: $ → $ (+$ ) . The meta learner shifts its weight to the trees (XGBoost random forest logistic ). Note that the stack edges out the best single model (XGBoost) in CV, vs Its real value is that it matches the best base learner without anyone knowing in advance which one that is . Project structure Tech: Python, scikit learn ( , ), XGBoost, random forest, SciPy (corrected t test), pandas, matplotlib, pytest, ruff, GitHub Actions."
+  },
+  {
+   "num": 6,
+   "folder": "06-model-serving",
+   "title": "Loan Risk API",
+   "language": "Python",
+   "runs_in": "Server (FastAPI + Docker)",
+   "family": "tabular",
+   "headline": "Versioned model bundle with SHA-256 integrity check, FastAPI + Pydantic validation, multi-stage non-root Docker image, CI smoke test + benchmark, published to GHCR",
+   "live": null,
+   "files": 15,
+   "test_files": 1,
+   "loc": {
+    "Python": 664,
+    "YAML": 89
+   },
+   "commits": 2,
+   "first_day": "2026-12-12",
+   "text": "Loan Risk API: Packaging ( ) + Serving ( ) Turns the model from project into a production service: a versioned, checksummed model bundle, a validated FastAPI service, and a slim, non root Docker image that CI builds, smoke tests and publishes. 🎬 Demo ▶️ Watch the video (MP ) ▶️ Try it yourself Option A: Docker (one command after the build) Or pull the image CI publishes on every push to : . If it isn't public yet, open the package on GitHub → Package settings → Change visibility → Public . Option B: Python Then try it: open expand , click Try it out → Execute (an example loan is prefilled). Or use curl: In one minute (for non technical readers) A model in a notebook can't be used by the rest of the company. This project turns it into a web service : other systems send a loan's details and get back the risk of default and the most cost effective collection action, in milliseconds. It's built the way production teams need it: Traceable: every answer says which model version produced it, and each version records its accuracy, training data and exact library versions. Tamper proof: the model file carries a fingerprint (SHA ). If the file is corrupted or swapped, the service refuses to start. Safe input handling: bad data, such as a credit score of or an unknown region, is rejected with a clear error instead of producing a nonsense prediction. Automated: every code change is packaged, containerised and tested by GitHub Actions, then published as a ready to run image. Architecture Packaging the model Wheels: both projects are installable packages ( , console scripts). The Docker build runs once into a wheelhouse , so training and serving use byte identical library versions. Versioned bundle: writes plus , containing the version, git SHA, build time, training data summary, hold out metrics (ROC AUC PR AUC Brier ), the input schema with observed ranges and categories, the collection action costs, library versions and the SHA of the model file. Integrity check: recomputes the hash and raises on a mismatch, and runs the same check. A test appends bytes to the model and asserts the service refuses it. Training only libraries stay out of serving: XGBoost is imported only inside . The runtime image installs only plus the two project wheels ( ), and the MB wheelhouse is bind mounted , never copied, so it adds nothing to the image. I rehearsed this flow in clean virtual environments: the serving environment imports no XGBoost and serves the bundle. Serving the model Endpoint Purpose liveness and the loaded model version (also the Docker ) full bundle metadata, for auditors and dashboards one loan → , , , expected net value of every action up to loans per call Prometheus counters: requests, errors, predictions, latency Validation (Pydantic v ): ranges on every number, enums for categories, unknown fields rejected, plus cross field rules ( ). Bad input gets a that names the field. Observability: each response carries and , and every request is logged as one JSON line. Container hardening: multi stage build, non root user (uid ), no compilers or training libraries in the runtime image, a , and uvicorn workers. Latency (measured, workers on a core sandbox) Workload p p p Throughput : : : : Single loan, concurrent clients ms ms ms requests/s Batch of loans, concurrent clients ms ms ms loans/s A loan batch takes about the same time as a single loan, because per request overhead (HTTP, validation, building a DataFrame) dominates a model this small. Batching gives throughput , so bulk callers such as a nightly collections run should use . CI reruns against the real container on every build. CI/CD ( ) package: build both wheels, train and verify a bundle versioned , and upload them as workflow artifacts. docker: build the image, run it, wait for , call and , assert that invalid input returns and that the container runs as non root , then run the benchmark. publish (main only): push and . Project structure Limitations and next steps counters are per worker process. In production, use multiprocess mode or a sidecar. The bundle lives inside the image. With frequent retraining, load it from a model registry such as MLflow or S keyed by version (see project ). There's no authentication. Put the API behind a gateway with API keys or OAuth in production. Tech: Python, FastAPI, Pydantic v uvicorn, scikit learn, joblib, Docker (multi stage, BuildKit mounts), GitHub Actions, GitHub Container Registry, pytest, httpx."
+  },
+  {
+   "num": 7,
+   "folder": "07-airflow-retraining",
+   "title": "Drift-aware retraining (Airflow)",
+   "language": "Python",
+   "runs_in": "Server (Airflow)",
+   "family": "tabular",
+   "headline": "Airflow 3 DAG: validate → monitor drift + calibration → retrain → promote on evidence; +$901K vs a frozen model in a simulated shock",
+   "live": null,
+   "files": 17,
+   "test_files": 2,
+   "loc": {
+    "Python": 811,
+    "YAML": 50
+   },
+   "commits": 1,
+   "first_day": "2026-12-12",
+   "text": "Drift Aware Retraining Pipeline with Apache Airflow An Airflow pipeline that watches the project loan model every month. It validates new data, detects drift and miscalibration, retrains a challenger and promotes it only when it's measurably better. In a simulated economic shock it recovers $ K more than a model that's never retrained. 🎬 Demo ▶️ Watch the video (MP ) ▶️ Try it yourself The month simulation ( minutes, no Airflow needed). This runs the exact same step functions the DAG calls: The real Airflow DAG In one minute (for non technical readers) A credit model is trained on yesterday's economy. When conditions change, it keeps confidently using the old patterns. In this simulation, an economic shock starts in month and defaults climb from to but the frozen model still predicts . The collections team under reacts, and money is lost. This pipeline checks the model every month, like a health check up: Is the new data valid? Wrong columns, impossible values or unknown categories stop the run before anything is trained on bad data. Has the world changed? It compares this month's borrowers with the model's training data, and the model's predictions with what actually happened. If so, train a challenger on the most recent months and test it on data it hasn't seen. Promote it only if it's genuinely better ; otherwise keep the current model and log why. Result: the pipeline raised no false alarms in the calm months, spotted the shock in its first month and promoted new models. By month it predicts defaults (actual ), versus for the frozen model, and recovered $ more over the year. The DAG TaskFlow API ( , , ) with a typed param, , retries for transient failures, and for bad data, so invalid data is not retried . Thin DAG, testable core: only wires steps together. All logic lives in the package and is unit tested without Airflow, and replays the same functions. File based model registry: plus with production, archived and rejected states, the training months and the reason for every version. Verified for real: the DAG ran end to end in Airflow for months – with decisions identical to the simulation, and CI repeats a calm and a shock month on every change ( ). Month by month Month Shock Max PSI Actual default Predicted (pipeline) Predicted (frozen) Decision Trigger : : : : : : – ≤ – – same skip stable rejected ROC AUC < baseline promoted ROC AUC rejected calibration gap promoted calibration gap promoted calibration gap promoted calibration gap skip stable (gap + ) The \"predicted\" columns show the model in production during that month, before any retraining that month triggered. What I learned (the interview worthy part) Feature drift alone would have missed this shock. PSI never crossed because credit scores and debt to income shifted gradually and the baseline resets after each promotion. The pipeline caught it through calibration (predicted vs. actual default rate) and ROC AUC . Monitor the model's outputs, not just its inputs. Pick monitoring metrics that don't move with the base rate. My first version used PR AUC, which is noisy month to month and rises when defaults rise. It raised false alarms in months and before the shock, and hid the real damage. ROC AUC is base rate invariant, and calibration directly measures the error that costs money. Promote on a proper scoring rule. The Brier score rewards both ranking and calibration, plus a guard that ROC AUC can't fall. Two of six challengers were rejected; month 's challenger was trained when the shock had barely started. Validate before you train. Bad data fails the run with (no retries) instead of quietly producing a worse model. Project structure Limitations and next steps Labels arrive instantly here. Real defaults appear months later, so production would monitor drift and score distributions immediately, and evaluate performance once labels mature. The registry is file based. Swap in MLflow Model Registry and load the production version in the project API by version. Add champion/challenger shadow scoring in the API before promotion, and alerting (Slack or email) on rejected or failed runs. Tech: Apache Airflow (TaskFlow, branching, params, trigger rules), Python, scikit learn, pandas, NumPy, PSI drift detection, Brier score, project 's expected value policy, pytest, ruff, GitHub Actions."
+  },
+  {
+   "num": 8,
+   "folder": "08-geospatial-clustering",
+   "title": "Geospatial clustering",
+   "language": "Python",
+   "runs_in": "Server (Gradio)",
+   "family": "search",
+   "headline": "3,375 US airports: k-means on the sphere + DBSCAN haversine; flat degrees get 24% of Alaskan nearest neighbours wrong; live map on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/airport-hub-clustering",
+   "files": 23,
+   "test_files": 1,
+   "loc": {
+    "HTML": 63,
+    "JavaScript": 140,
+    "Python": 558,
+    "YAML": 61
+   },
+   "commits": 1,
+   "first_day": "2026-12-12",
+   "text": "Geospatial Clustering: Why Latitude/Longitude Aren't x/y real US airports clustered three ways: hub placement with k means, metro detection with DBSCAN. It measures, in kilometres, what breaks when you treat coordinates as flat numbers. It comes with an interactive map that runs in your browser. 🎬 Demo ▶️ Watch the video (MP ) · 🤗 Open the live map on Hugging Face ▶️ Try it yourself In the browser: open the live map, switch between the three methods, hover airports, and click two airports to compare true and flat distances. Try Nome (far west Alaska) and Fairbanks. Locally ( minute): In one minute (for non technical readers) Maps are flat but the Earth isn't. A degree of longitude is km at the equator but only km in central Alaska . Plenty of real code still computes distance as if latitude and longitude were ordinary x/y numbers. I clustered every US airport into service regions and metro areas, then measured what that shortcut costs: What goes wrong with flat degree distance Result Nome → Fairbanks, Alaska km true vs km flat ( + ) \"Nearest airport\" lookups that come out wrong of all airports, in Alaska Airports routed to the wrong hub (same hubs, flat distance) in Alaska (up to km out of the way), in the lower Dense metro areas found with a \" km\" radius in degrees in Alaska instead of ; instead of in the lower And an honest finding: placing hubs with k means is surprisingly robust in the lower Both versions average km to a hub. The damage shows up in the distance based steps built on top: routing, nearest neighbours and radius searches. Methods Method How distance is measured Used for K means on raw degrees Euclidean on (lat, lon): wrong the common shortcut, as a baseline K means on the sphere Euclidean on D unit vectors, which is monotone in great circle distance; centroids projected back onto the sphere hub placement DBSCAN, haversine metric great circle radius in km ( , BallTree) dense metro areas; isolated airports become noise Why unit vectors? K means needs Euclidean geometry. Converting each point to (x, y, z) on the unit sphere makes straight line distance a monotonic function of great circle distance, with no latitude distortion and no seam at ± °, while keeping k means fast. Results Distortion grows with latitude The median overstatement for nearby airport pairs is at °N, at °N, at °N and at °N . Hub placement (k ) Metric Raw degrees On the sphere : : Mean true distance to hub km km Max distance to hub km km Pacific territories, mean distance to hub km km Hubs placed in Alaska Stretched longitudes make Alaska look twice as wide, so the naive version spends an extra hub there. That improves Alaska's average at the expense of the Pacific territories, which end up km from their hub on average. Metro areas (DBSCAN, km, ≥ airports) DBSCAN finds metro clusters, led by New York ( airports), Columbus OH ( ), Chicago ( ) and the Boston area ( ). of airports are isolated (noise), which is the correct answer for a sparse network. The same radius in degrees agrees with the haversine version at only ARI Project structure Tech: Python, scikit learn (KMeans, DBSCAN, BallTree with the haversine metric, NearestNeighbors), NumPy, pandas, matplotlib, vanilla JavaScript + Canvas, Hugging Face static Space via GitHub Actions, pytest. Data: from the vega datasets package ( records; one stray non US record removed)."
+  },
+  {
+   "num": 9,
+   "folder": "09-predictive-keyboard",
+   "title": "Predictive keyboard",
+   "language": "Python",
+   "runs_in": "Server (Gradio)",
+   "family": "text",
+   "headline": "From-scratch Kneser-Ney model on developer docs: 51.9% keystrokes saved on unseen documents; live typing demo on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/predictive-keyboard",
+   "files": 28,
+   "test_files": 2,
+   "loc": {
+    "HTML": 69,
+    "JavaScript": 106,
+    "Python": 622,
+    "YAML": 61
+   },
+   "commits": 1,
+   "first_day": "2026-12-12",
+   "text": "Predictive Keyboard for Technical Writing A from scratch interpolated Kneser Ney language model that suggests the next word as you type, trained on developer documentation. It saves of keystrokes on documents it has never seen, and runs live in the browser. 🎬 Demo ▶️ Watch the video (MP ) · 🤗 Type with it on Hugging Face ▶️ Try it yourself In the browser: open the live keyboard and start typing about APIs, e.g. \"you can declare the…\". Press Tab or / / to accept a suggestion and watch the \"Saved\" counter. Locally ( minute): In one minute (for non technical readers) Phone keyboards guess your next word. This project builds that from first principles for a specialist domain, technical writing about APIs, where generic keyboards are poor at guessing words like \"parameter\", \"decorator\" or \"pydantic\". It learned from words of public documentation for three popular Python libraries. On documents it never saw , it saves of keystrokes . In the demo, a word sentence took key presses instead of . Everything runs in your browser: no server, no API, under MB, about microseconds per suggestion. How it works Corpus: FastAPI, Pydantic and Typer docs (MIT), with code blocks and markup stripped and text split into sentences. Train and test are split by document , so no test page leaks into training. Model: interpolated Kneser Ney , implemented from scratch ( ), with discount and lower orders using continuation counts . A word that's common but only ever appears after one other word, like \"francisco\" after \"san\", doesn't get suggested everywhere. Probabilities sum to for every context, and there's a test for it. Suggestion tables: for each seen two word context, the top words are precomputed and ranked by the full model probability. At typing time the engine backs off: two word context → previous word → common words → completion of the letters typed so far. Browser engine: reimplements the lookup. A test runs it under Node on more than (context, prefix) cases from held out text and requires identical suggestions to Python. It matches Results (held out documents: sentences, words) Model order Perplexity ↓ : Unigram Bigram KN Trigram KN (used) gram KN Suggestion source Keystrokes saved ↑ Right word in top (no letters typed) Top : : : Most frequent words + completion Bigram (previous word) Trigram Kneser Ney (two words) Reading this honestly: most raw savings come from word completion , which any keyboard does. The language model's real contribution is predicting the word before you type it : top accuracy nearly triples, from to which is the moment a keyboard feels smart. The gram lowers perplexity a little further, but its tables are much larger for little gain, so the trigram ships. Example suggestions with no letters typed: \"you can\" → use / also / declare; \"path operation\" → function / decorator / functions; \"declare the\" → type / parameter / return. Project structure Tech: Python (from scratch Kneser Ney, no NLP libraries), JavaScript ES modules, Node.js parity test, Playwright UI check, Hugging Face static Space deployed by GitHub Actions, pytest, matplotlib."
+  },
+  {
+   "num": 10,
+   "folder": "10-stranger-chat",
+   "title": "Stranger Chat",
+   "language": "C#",
+   "runs_in": "Server (ASP.NET Core)",
+   "family": "text",
+   "headline": "Real-time chat between two random people (ASP.NET Core SignalR); an ML.NET model blocks abuse and scams before delivery: 93.2% correct on held-out data, 0 of 50 friendly chat messages blocked; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/stranger-chat",
+   "files": 47,
+   "test_files": 6,
+   "loc": {
+    "C#": 1138,
+    "CSS": 73,
+    "HTML": 56,
+    "JavaScript": 166,
+    "Python": 709,
+    "YAML": 139
+   },
+   "commits": 11,
+   "first_day": "2026-12-12",
+   "text": "· Stranger Chat (C + ML.NET) Talk to a random stranger from anywhere in the world. Before any message reaches the other person, a machine learning model built with ML.NET checks it and blocks insults, harassment and scams. Links, emails and phone numbers are hidden automatically. 🤗 Try it live on Hugging Face : open it in two windows, or send the link to a friend. · Watch the full demo video ( ), recorded automatically by GitHub Actions with two real browsers. · The model on Hugging Face In plain English Open the page, confirm you're or older, and press Start chatting . The server puts you in line and pairs you with the next person who arrives. You chat live. You can see when the other person is typing. Every message is checked by the ML model first. If it looks abusive or like a scam, it is not sent , and only you see why. Emails, phone numbers and links are replaced with , so strangers can't swap contact details or send phishing links. Not enjoying it? Next stranger finds someone new, and Report ends the chat. Nothing is stored. There are no accounts, no database and no chat history. Try it yourself ( minutes) You need the free .NET SDK. The first run trains the model from (a minute or two), then saves it. Open in two browser windows (one normal, one private) and press Start chatting in both. You're now chatting with yourself. Things to try: Type this What happens Delivered instantly Blocked as abusive; the other person never sees it Blocked as spam Delivered as Send messages in seconds \"You're sending messages too fast\" Chat with someone anywhere in the world The app runs on your laptop. To let a friend in another city join, open a free, temporary tunnel with cloudflared ( on Windows, on Mac): It prints a link like . Send it to your friend. Both of you open it and press Start. It works while your laptop and the tunnel are running, and anyone with the link can join, so share it only with people you choose. On the same Wi Fi you don't need a tunnel: run and open on the other device. Try the model on its own Tests and retraining Live on Hugging Face: the Python edition Free Hugging Face Spaces run Python, so the live version at huggingface.co/spaces/imraghava/stranger chat is a Python edition of this app ( ): Gradio draws the page, and pairs strangers and delivers or blocks messages, mirroring the C . The ML runs in , a small self contained .NET program that loads the same trained ML.NET model and the same C cleaning and privacy rules. Python sends it each message as one line of JSON and gets the verdict back. CI proves they match: the trainer writes the C app's verdicts for messages, and the Python edition must reproduce every label and risk exactly before anything is deployed. Why not ONNX? ML.NET's ONNX converter can't export the text normalizer inside . Rebuilding the pipeline from exportable parts would have changed the model, so the Space runs the real one instead. Every push to builds, trains, tests and then deploys the Space and the model from GitHub Actions, using the repository secret. How it works The server is one small ASP.NET Core app. SignalR keeps a WebSocket open to each browser, so messages arrive instantly in both directions. keeps a first come, first served line and pairs people as they arrive. Everything lives in memory. The ML part The question the model answers: is this message Safe, Abusive or Spam? Training data: short messages from five public, openly licensed datasets (sources and licences): Source What it adds Wikipedia talk page comments (Jigsaw) Personal attacks and insults, plus civil discussion Tweets labelled for offensive language Slang and swearing Topical Chat (Amazon) real, friendly chat messages SMS Spam Collection Classic text message scams YouTube Spam Collection \"Subscribe to my channel\", \"free followers\" The model ( ) is an ML.NET pipeline: turns each message into features: words, word pairs (\"shut up\") and letter pieces (\"idio\"), which still match misspellings like \"id ot\". , a multiclass logistic regression, learns one weight per feature. Rare labels get bigger weights, because spam is only of the data. The output is a probability for each label. Risk is the chance the message is not Safe. Choosing the trainer. The trainer compares four settings on a separate validation set, never the test set: Setting Balanced recall (validation) Training time : : SDCA, labels balanced s SDCA, natural label mix s L BFGS, labels balanced, light regularisation (chosen) s L BFGS, labels balanced, stronger regularisation s Training runs on a single thread, so the same data always produces exactly the same model and the same numbers. Choosing when to block. Most real chat is friendly, so blocking needs strong evidence. The threshold isn't guessed: it's the lowest risk that blocks at most of friendly messages on the validation set. That came out at , and it's saved next to the model. Results Measured by GitHub Actions; full details in . Test set Messages Correct label Harmful messages blocked Friendly messages blocked by mistake : : : : Held out public data (never trained on) Hand written chat messages ( ) of On the hand written chat messages, the model blocks of abusive messages and of scams . Checking one message takes ms . Honest limitations: Modern scams get through half the time: fake jobs (\"earn $ a day from home\"), crypto, parcel delivery fees, account suspension phishing. The spam data is from – and those scams use words it never saw. The fix is more recent spam examples, for example from the Report button. Some veiled threats pass: \"I'll find you and beat you up\" and \"send nudes or leave\" use no insulting words, and a word based model needs those words. A transformer model would read the meaning; it's the natural next step. Mild swearing can be flagged. The tweet data treats swearing as offensive, so \"damn, that's crazy\" is close to the line. What testing taught me The first model caught only of abuse. ML.NET's SDCA trainer underfit this data. Rather than guess, I made the trainer compare four settings on a validation set; L BFGS won by points of balanced recall. The recorded demo blocked a friendly \"hey! Toronto 🇨🇦 you?\". The accuracy scores hadn't shown it. Two causes: in the tweet data, emoji appear mostly in offensive tweets, so the model learned \"emoji abuse\"; and \"you\" appears in almost half of all insults (\"you idiot\"), while the data had little real chat. The fixes: one cleaning step shared by training and the live chat (emoji, links and contact details removed before the model sees the text), real chat messages from Topical Chat, and a measured blocking threshold. Friendly chat messages blocked by mistake fell from to Rules and ML each do what they're good at. Spotting an email address is a job for a regular expression; deciding whether \"you're a waste of oxygen\" is an insult is a job for a model. Safety and privacy by design No accounts, no database and no chat history. Logs record the model's decisions, never the messages. An + confirmation, a limit of messages per seconds and characters per message, and Next and Report buttons. Messages are rendered with , never as HTML, so nobody can inject code into the other person's page. For a public launch I would add: HTTPS hosting (Azure App Service with Azure SignalR Service), human review of reports, bans by IP address, a CAPTCHA, and a stronger transformer model. Project structure Tech C · .NET · ASP.NET Core · SignalR (WebSockets) · ML.NET (FeaturizeText, L BFGS multiclass logistic regression) · xUnit · Python · Gradio · Hugging Face Spaces · GitHub Actions · Playwright · HTML/CSS/JavaScript In one sentence, for interviews: I built a real time stranger chat in ASP.NET Core SignalR with an ML.NET text classifier that blocks abusive and spam messages before delivery, chose the trainer and blocking threshold on a validation set, and found and fixed a shortcut the model learned from emoji by testing it on a real two browser recording."
+  },
+  {
+   "num": 11,
+   "folder": "11-job-tracker",
+   "title": "JobPilot job tracker",
+   "language": "C#",
+   "runs_in": "Server (ASP.NET Core)",
+   "family": "text",
+   "headline": "A free job application board for anyone; an ML.NET model trained on 71K U.S. Dept. of Labor O*NET rows classifies postings into 22 job families (46 of 47 right) and finds the exact occupation, pay, skills and resume match; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/job-tracker",
+   "files": 46,
+   "test_files": 5,
+   "loc": {
+    "C#": 1053,
+    "CSS": 115,
+    "HTML": 115,
+    "JavaScript": 357,
+    "Python": 451,
+    "YAML": 136
+   },
+   "commits": 7,
+   "first_day": "2026-12-14",
+   "text": "· JobPilot: a job application tracker with an ML.NET assistant Track every job you apply to on one board. Paste a job posting and an ML.NET model, trained on the U.S. Department of Labor's O\\ NET occupation data, tells you what kind of job it is, the matching official occupation, the pay, the skills it asks for, and how well your resume fits. Your jobs never leave your browser. 🤗 Try it live on Hugging Face (or full page) · Watch the demo video ( ), recorded automatically by GitHub Actions · The model on Hugging Face In plain English Add a job. Type the title and company, and paste the posting. Press \"Analyze with ML.NET\". In a few milliseconds JobPilot fills in: the job family , one of such as Healthcare Support or Construction and Extraction , with how sure the model is, the closest official occupation , with a link to its O\\ NET page for typical pay and job outlook, and how much preparation it usually needs, the pay (and a yearly estimate for hourly pay), remote / hybrid / on site , full time / part time / contract , years of experience and seniority , the skills, tools and licenses it asks for: works for nurses, electricians, drivers and teachers as well as software engineers. Paste your resume once. Every job shows a match score and the skills you're missing, and the board suggests which skill would help with the most of your jobs. Drag cards as things move: Saved → Applied → Interview → Offer / Rejected. JobPilot counts your interview rate and flags applications that have been quiet for days so you remember to follow up. Export a backup file any time, and Import it on another computer. No sign up. Your jobs and resume are stored only in your own browser; postings are sent to the server just to be analyzed, and nothing is saved there. Try it yourself ( minutes) You need the free .NET SDK. Open and press Try example jobs , or + Add job and paste a real posting. The first run trains the model from (about minutes), then saves it. Try the analyzer on its own: Tests and retraining: How it works Part What it does How Job family Which of families the job belongs to ML.NET (words, word pairs, letter pieces) + , trained on O\\ NET titles, tasks and descriptions. The title counts and the posting text Closest occupation Which of O\\ NET's occupations it is, with a link and the usual preparation TF IDF similarity between the title and O\\ NET's job titles. When a title belongs to several occupations (\"Line Cook\"), the posting is compared with each one's official task list to break the tie. Practical facts Pay, remote/hybrid/on site, job type, years, seniority Regular expressions: these are written in a handful of predictable ways. \"$ M budget\" is correctly not read as pay. Skills and resume match Skills in the posting; which ones your resume has A hand curated list of skills across many kinds of work, with aliases (\"k s\" Kubernetes). Longer names win, so \"AWS certification\" (welding) isn't read as AWS (cloud). Results Measured by GitHub Actions on data the model never trained on. Full details, including every test posting, in . Test Items Right job family Right family in the top : : : Held out O\\ NET job titles Held out O\\ NET task statements Hand written job postings ( ) On the hand written postings, which span all families from CNC machinist to clinical psychologist: of get the right job family, and of the exact O\\ NET occupation. Pay is read correctly in all postings that state it. One posting takes ms to analyze. What the model reads: on the postings, the title alone gets of families right and the posting text alone Titles carry most of the signal; the text still helps when a title is vague, like \"Associate\". Honest misses: \"Account Executive\" (SaaS sales) was read as advertising: in O\\ NET the same title belongs to advertising and promotions managers. It's a genuinely ambiguous title. Same family, neighbouring occupation: \"Hair Stylist\" → barbers, \"Line Cook\" → short order cooks, \"Warehouse Associate\" → truck loaders, \"Landscaping Crew Member\" → crew supervisors. \"Substance Abuse Counselor\" matched an older O\\ NET code for the same job, rather than Arguably right. Engineering notes One page, two hosts, one model. ASP.NET Core serves the tracker and locally. On Hugging Face, a Python host serves the same page and API, and a small self contained .NET program ( ) runs the same ML.NET model and rules. CI proves they match: the Python host must return exactly what the C app returns for all postings before anything is deployed. Reproducible. Training is single threaded, so the same data always gives the same model and the same numbers. Private. Jobs and the resume live in (with a fallback when the browser blocks it); text is inserted with , never as HTML. Deploying to free ZeroGPU took three fixes, each found from the Space's logs: turning off Gradio's server side rendering (it took port ), making Gradio the root app, and wiring the placeholder function to a Gradio event. Project structure Tech C · .NET · ASP.NET Core · ML.NET (FeaturizeText, L BFGS multiclass logistic regression) · TF IDF search · xUnit · HTML/CSS/JavaScript · Python · FastAPI · Gradio · Hugging Face Spaces · GitHub Actions · Playwright In one sentence, for interviews: I built a free job application tracker in ASP.NET Core with an ML.NET model trained on rows of U.S. Department of Labor O\\ NET data that classifies postings into job families ( of hand written postings right), matches the exact occupation by TF IDF search, extracts pay and skills, and scores resume fit. The same model runs on Hugging Face through a C scorer, with CI parity tests. Data and licence Occupation data: O\\ NET Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY license. Raghava Mahankali has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications. O\\ NET® is a trademark of USDOL/ETA. The skills list and test postings were written for this project."
+  },
+  {
+   "num": 12,
+   "folder": "12-trust-arena",
+   "title": "Trust Arena",
+   "language": "TypeScript",
+   "runs_in": "Browser (Vite)",
+   "family": "agents",
+   "headline": "Game theory you can play: the trust game vs 8 classic strategies, Axelrod's tournament, evolution over 200 generations, a Bayesian detector of your strategy and a Q-learning AI that learns when trust pays; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/trust-arena",
+   "files": 23,
+   "test_files": 1,
+   "loc": {
+    "CSS": 90,
+    "HTML": 38,
+    "Python": 159,
+    "TypeScript": 871,
+    "YAML": 57
+   },
+   "commits": 1,
+   "first_day": "2026-12-15",
+   "text": "· Trust Arena: game theory you can play (TypeScript + AI) Would you trust a stranger you'll meet again? Play the world's most famous game theory game against classic strategies, re run Robert Axelrod's tournament, watch trust evolve over generations, and see an AI teach itself when trust pays. Everything runs in your browser. 🤗 Play it live on Hugging Face · Watch the demo video ( ) The idea in plain English In a one off deal, betraying the other person always pays more, whatever they do. That's the famous prisoner's dilemma . But when you'll meet the same person again, what you do today decides how you're treated tomorrow, and trust becomes the smart, even selfish, move. Game theorists call this a repeated game . It's the most strategic behaviour, on the \"Game Theory: human behaviour, decoded\" list. Trust Arena turns that idea into something you can play: Tab What you do What's behind it 🎮 Play rounds of trust or betray against a mystery opponent. Then the opponent is revealed, and the AI tells you which strategy you play like. Bayesian inference over your moves 🏆 Tournament Re run Axelrod's round robin with classic strategies plus our AI, and add mistakes with a slider. round matches, seeded random numbers 🧬 Evolution Start with equal numbers of each strategy and watch who survives generations. Replicator dynamics 🤖 AI learns Pick an opponent and watch an AI that starts knowing nothing learn how to play it. Q learning (reinforcement learning) Try it yourself No install: open huggingface.co/spaces/imraghava/trust arena. On your computer (needs Node.js or newer): What the simulations show All numbers come from and repeat exactly ( ). Axelrod was right: be nice, but hit back. With no mistakes, the winners never betray first but do retaliate: Grudger ( points a round) and Tit for Tat ( ) . \"Always Betray\" finishes th of Mistakes change everything. When of moves are flipped by accident, one slip can start an endless feud between two retaliators. The one off tournament becomes a near tie: the top four are within points, with Always Betray narrowly first ( ) . But forgiveness wins in the long run. Over generations with the same mistakes, Generous Tit for Tat grows from to of the population . Betrayers do well only while there are trusting players to exploit, and then they die out. This is the classic result: in a noisy world, forgiving beats strict. The AI learns who deserves trust. The same Q learning AI, trained against each opponent separately: Opponent Points per round: start → end of training What it learned 😇 Always Trust → Betray every round: unconditional trust gets exploited 🐢 Tit for Two Tats → Betray, because it forgives too easily 🪞 Tit for Tat → Trust, and even forgive a betrayal 🧊 Grudger → Never betray first: one betrayal ruins everything 😈 Always Betray → Protect itself: never trust Reading your strategy. From just rounds, the detector puts the right strategy at the top, or tied for the top, of the time ( test games). It names it outright only of the time, and that's honest: against someone who always trusts, Tit for Tat, Grudger and Always Trust make exactly the same moves, so no method could tell them apart. How it works Writing every strategy as a probability of trusting is what makes this simple: the same function drives the game, the tournament, and the Bayesian detector, which needs exactly that probability to score your moves. Tech TypeScript · Vite · Vitest · Q learning (reinforcement learning) · Bayesian inference · replicator dynamics · SVG · GitHub Actions · Hugging Face Spaces · Playwright In one sentence, for interviews: I built a browser game in TypeScript that teaches repeated game theory: you play the trust game against classic strategies, a Bayesian detector identifies your strategy, a Q learning agent learns when trust pays, and simulations reproduce Axelrod's result that forgiving strategies win when mistakes happen. Inspired by \"Game Theory: human behaviour, decoded\", an infographic by @povofshalinii. Strategies and findings follow Robert Axelrod, The Evolution of Cooperation ( )."
+  },
+  {
+   "num": 13,
+   "folder": "13-salary-negotiation",
+   "title": "Salary Negotiation Simulator",
+   "language": "Python",
+   "runs_in": "Browser (Pyodide)",
+   "family": "agents",
+   "headline": "Practise asking for a raise against an AI boss with a hidden limit; a Bayesian coach reads the boss from offers and wording and gets 98.0% of the limit in 1,000 simulated negotiations vs 92.3% for \"ask for 10% more\"; pure Python running in the browser, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/salary-negotiation",
+   "files": 36,
+   "test_files": 1,
+   "loc": {
+    "CSS": 141,
+    "HTML": 141,
+    "JavaScript": 421,
+    "Python": 1623,
+    "YAML": 121
+   },
+   "commits": 2,
+   "first_day": "2026-12-21",
+   "text": "· Salary Negotiation Simulator (Python + Bayesian AI, in the browser) Practise asking for a raise or a better job offer against an AI boss with a hidden walk away number. A Bayesian coach reads the boss from every offer and every word, and tells you how much to ask for. The Python runs in your browser through Pyodide, and you can install it on your phone. 🤗 Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English When you ask for more money, you face two risks. Ask too little and you leave money on the table. Ask too much and the other side may walk away. What makes it hard is that you don't know their limit. Game theorists call this bargaining with incomplete information . It's on the \"Game Theory: human behaviour, decoded\" list. But the other side leaks clues: how low they open, how big each step is, and what they say (\"that's above our budget\" vs \"let me see what I can do\"). Bayes' rule turns those clues into a probability for every possible limit. This project gives you an AI boss to practise on, and a coach that does the Bayesian reading for you. Tab What you do What's behind it 🤝 Negotiate Pick a scenario ( job offers, raise). Ask, hold, or accept. Drag the slider to see the chance they can pay and the risk they walk. At the end, the hidden limit is revealed. Bayesian inference over possible bosses; expected value advice 🧪 Strategy lab Five negotiating styles face the same bosses, live in your browser. Monte Carlo simulation in Python ❓ How it works The boss's rules and the coach's maths, in plain words. Try it yourself No install: open huggingface.co/spaces/imraghava/salary negotiation. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). It works offline after the first visit. On Android you can also install the APK from the release. On your computer (Python +; Node.js + only for the web build): What the simulations show All numbers come from and repeat exactly ( ). Every strategy faces the same bosses ( in each scenario), with the same hidden limits. \"Share of the limit\" is what you end up with divided by the most the boss could pay; if the boss walks away, you get your fallback (your current pay). Strategy Share of the boss's limit Gain over the first offer Boss walked away 🧠 Follow the Bayesian coach +$ Ask for more (the usual tip) +$ Accept the first offer $ Split the difference −$ Anchor high and hold −$ Taking the first offer leaves about on the table. Every boss opens below its limit. \"Ask for more\" helps, but it's a blind rule. For new jobs it works well (about of bosses walked away). For the raise, where the first offer is already close to the limit, more is over it, and of those bosses walked away. Anchoring high backfires when the other side can walk. Asking over the first offer and refusing to move lost money on average. Reading the boss wins. The coach got of the limit, more than twice the gain of the rule, with a walk away rate of only It lands within of the limit in of negotiations. How well does the coach read the boss? From the first offer alone, its estimate of the hidden limit is off by on average, against for the rule of thumb \"their budget is above the first offer\". After two counter offers it is off by Its \" sure\" range holds the true limit – of the time for the first four moves. Limitation: in the rare long negotiations ( games reached a fourth counter offer), the range held the limit only of the time, so it is too confident late in the talks. Be fair about what this shows. The coach knows how this AI boss behaves (its rules, not its numbers), and the simple rules don't. Real people don't follow a formula, and the salary ranges are made up practice numbers, not market data. What carries over to real life is the method: treat every offer and every sentence as evidence, and weigh the money you could gain against the risk of losing the deal. How it works The boss. Its limit is drawn at random from the scenario's range. It opens at – of the limit for a new job ( – for a raise), then concedes along a curve, : tough bosses (β ) barely move until the end, flexible ones (β ) move early. Asks within its limit are accepted as soon as its plan reaches them, and always in the last round. Asks over the limit get an honest \"that's above our budget\", plus a walk away risk of just over the limit, rising to at over. The coach. It keeps a probability for every combination of limits × styles × ceilings and applies Bayes' rule: the opening offer gives an exact likelihood band, each counter offer is scored against the curve that combination predicts, and the boss's words count as near certain evidence (with a allowance for a misread). For every possible ask it then averages the outcome over all the bosses it still believes in (you get the ask if they can pay it; otherwise they may walk), and suggests the ask with the highest average. Python in the browser. The web app is plain HTML and JavaScript that draws the screen; every decision is made by the same Python package the tests run, loaded into Pyodide (CPython compiled to WebAssembly). The Pyodide files are served with the site, so it works offline as an installed app. CI also runs a game inside Pyodide under Node to prove the package works there. Tech Python (standard library only) · Pyodide (WebAssembly) · Bayesian inference · expected value decision making · Monte Carlo simulation · pytest · ruff · vanilla JavaScript + SVG · PWA (manifest + service worker) · Capacitor (Android APK) · GitHub Actions · Hugging Face Spaces · Playwright In one sentence, for interviews: I built a salary negotiation simulator in pure Python that runs in the browser through Pyodide: an AI boss with a hidden walk away number, and a Bayesian coach that infers that number from offers and wording and recommends the ask with the best expected outcome, which captures of the boss's limit in simulated negotiations against for the usual \"ask for more\" advice. Inspired by \"Game Theory: human behaviour, decoded\", an infographic by @povofshalinii ( negotiation). Salary ranges are illustrative, not market data, and nothing here is career or financial advice."
+  },
+  {
+   "num": 14,
+   "folder": "14-hindu-calendar",
+   "title": "Hindu Calendar (Panchang)",
+   "language": "Java",
+   "runs_in": "Browser (TeaVM)",
+   "family": "search",
+   "headline": "Tithi, nakshatra, yoga, karana, lunar month and festivals for 17 cities; Java compiled to JavaScript; a least-squares model learned the Moon's orbit to 0.14′ on 25 unseen years; festival dates match a published calendar on 23 of 25 in a held-out year; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/hindu-calendar",
+   "files": 35,
+   "test_files": 1,
+   "loc": {
+    "CSS": 103,
+    "HTML": 88,
+    "Java": 1148,
+    "JavaScript": 268,
+    "Python": 759,
+    "YAML": 125
+   },
+   "commits": 5,
+   "first_day": "2026-12-22",
+   "text": "· Hindu Calendar / Panchang (Java + a learned Moon model, in the browser) A simple Hindu calendar for your city: tithi, nakshatra, yoga, karana, lunar month, sunrise and the main festivals. The engine is written in Java and compiled to JavaScript with TeaVM, so it runs in your browser and installs on your phone. The Moon's position comes from a model that learned its orbit from data. 🪔 Try it live on Hugging Face · Watch the demo video · Android app (APK) What it shows A Hindu calendar day is described by five limbs ( panch anga ), read at local sunrise : Limb What it is How it's worked out Tithi (lunar day) Each ° the Moon gains on the Sun; in a month, in a waxing (Shukla) and a waning (Krishna) fortnight Moon longitude − Sun longitude Nakshatra Which of star segments the Moon is in Moon's sidereal longitude ÷ ° ′ Yoga Sun + Moon, in steps (Sun + Moon sidereal longitude) ÷ ° ′ Karana Half a tithi Elongation ÷ ° Vara The weekday It also shows the lunar month (amanta and the North Indian purnimanta name), Adhika (extra) months, and the very rare Kshaya (dropped) month, Vikram and Shaka Samvat years, sunrise and sunset, the Moon's sign, when each limb ends, a month grid with Moon phases, and the next six months of festivals. There are cities, or you can use your own location. Try it yourself No install: open huggingface.co/spaces/imraghava/hindu calendar. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). It works offline after the first visit. On Android you can also install the APK from the release. On your computer (Java + and Maven): The ML part: learning the Moon's orbit from data The hard part of a Hindu calendar is the Moon. It doesn't move at a steady speed: the Sun's pull and its oval orbit add dozens of wobbles, the largest over °. A tithi is only ° of the Moon's lead over the Sun, so those wobbles decide which tithi a day gets. Astronomers know which rhythms cause the wobbles: combinations of four angles (the Moon–Sun angle, the Sun's and the Moon's positions in their orbits, and the Moon's height above the Sun's path). gives a linear regression those rhythms as features and lets it learn how big each one is , from Moon positions over – (computed with PyEphem, accurate to a few arcseconds). It's then tested on positions from – , which it never saw. Rhythms learned Error on unseen years (average) Worst error (steady speed only) ° ° ′ (about °) ° ′ ′ ′ ′ ′ ′ ′ ′ ′ ′ (′ arcminute, / of a degree.) With all the Moon is placed to within half an arcminute over future years, so a tithi's end time is off by about seconds typically and under minutes at worst (Sun error included). The model rediscovered physics: its three largest learned wobbles are °, ° and ° , the \"equation of the centre\", \"evection\" and \"variation\" that astronomers from Hipparchus to Tycho Brahe took about years to find (published values °, °, °). Two lessons from training it (both kept as comments in the script): Collinear features break extrapolation. One candidate term had exactly the same frequency as another, and the regression gave them huge, cancelling weights. Training error was fine; error on future years was ′. Removing the duplicate fixed it. A very slow rhythm looks like a trend. Venus's nudge on the Moon has a year period, so over years of data it's almost a straight line. It got tangled with the trend term, and the error grew to ′ by Fixing its size from the published value, instead of learning it, brought future error down to ′. A T² term made it far worse ( ′), which is a good reminder that adding flexibility is not the same as adding knowledge. Adhik Maas and Kshaya Maas The app finds every extra (Adhika) month by itself: the Sun doesn't change sign between two new moons. From to it finds and they match the published list (for example Adhika Shravana Adhika Jyeshtha May June , Adhika Chaitra ). Festivals skip the Adhika month and fall in the regular (nija) month after it. It also handles the rare Kshaya month, when the Sun changes sign twice and two months squeeze into one. It finds exactly and the next one in and names it for both months (for example \"Pausha Magha (Kshaya)\" in ), with the waning half's festivals counted in the second month. Festival dates: checked against a published calendar Festivals fall on a tithi of a lunar month, observed on the day that tithi is current at a set time of day: sunrise for most, midday for Rama Navami and Ganesh Chaturthi, the evening (pradosh) for Diwali and Holika Dahan, midnight for Janmashtami and Maha Shivaratri. Holika Dahan also avoids Bhadra, and a tithi that falls between two sunrises (kshaya) goes to the day that holds most of it. Results ( , checked against Drik Panchang): Test Matches New Delhi, the year I looked at while writing the rules of Lancaster, California, held out , a different year and a US city with daylight saving of Being fair about it: the score is flattering, because I adjusted rules while looking at The held out test is the honest number, and its two misses are informative: Makar Sankranti: the Sun's ingress happened after sunset in California, and tradition then moves the festival to the next day. That rule isn't implemented. Bhai Dooj: I changed it to a sunrise rule to match and that's the one that broke on It's a small example of overfitting. Traditions also differ by region, so treat dates as a guide and check your local temple or panchang for rituals. How it's built Java in the browser. TeaVM compiles the Java bytecode to plain JavaScript. The page asks it for one day at a time; the JavaScript only draws and converts time zones with the browser's built in time zone data. CI. GitHub Actions runs the JUnit tests, compiles to JavaScript, checks the festival report hasn't changed, publishes the site to Hugging Face, and builds an Android APK with Capacitor. Tech Java · TeaVM (Java → JavaScript) · linear regression / least squares (numpy) · PyEphem for ground truth · Meeus astronomical algorithms · JUnit · Maven · vanilla JavaScript + SVG · PWA · Capacitor (Android) · GitHub Actions · Hugging Face Spaces · Playwright In one sentence, for interviews: I built a Hindu calendar in Java that runs in the browser through TeaVM, with a Moon model learned by least squares regression that stays within half an arcminute on unseen years, and festival rules that match a published calendar on of dates in a held out year and city. Not a substitute for your family's or temple's panchang. Ayanamsa: Lahiri. Months shown amanta with the purnimanta name alongside."
+  },
+  {
+   "num": 15,
+   "folder": "15-resolution-keeper",
+   "title": "Resolution Keeper",
+   "language": "Kotlin",
+   "runs_in": "Browser (Kotlin/JS)",
+   "family": "tabular",
+   "headline": "A New Year habit tracker with the game between today-you and future-you (present bias, commitment devices); a from-scratch logistic regression on streaks predicts which habits last to week 10: AUC 0.896 from 3 weeks of check-ins vs 0.880 for counting days done, on held-out simulated people; Kotlin compiled to JavaScript, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/resolution-keeper",
+   "files": 38,
+   "test_files": 1,
+   "loc": {
+    "CSS": 90,
+    "HTML": 110,
+    "JavaScript": 304,
+    "Kotlin": 829,
+    "Python": 634,
+    "Shell": 42,
+    "YAML": 143
+   },
+   "commits": 2,
+   "first_day": "2026-12-23",
+   "text": "· Resolution Keeper (Kotlin/JS + a model that predicts which habits stick) A New Year habit tracker that tells you the chance each habit is still going in week and why. The model is a logistic regression on your streaks, written and trained in Kotlin. The same Kotlin code is compiled to JavaScript, so everything runs in your browser and installs on your phone. Game theory the game between today you and future you. 🎯 Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English Most New Year resolutions fade by February. Tick off your habit each day, and after a week the app tells you the chance it's still going in week (done on at least of days about the point where research says a daily habit starts to feel automatic). It also says what is pushing the chance up or down: your streak, a run of missed days, a commitment you made. The second tab is the game behind it. Future you gets the benefit of the habit; today you pays the effort and only counts part of the benefit. Economists call that present bias (the beta delta model, Laibson ), and it makes you a different player from one day to the next. Each day you do the habit it gets easier; each skip lets it fade. A commitment device (telling a friend, putting money on it) changes today you's payoff, the way Ulysses had himself tied to the mast. Slide the two dials and watch one simulated person, or of them, keep or drop the habit. Try it yourself No install: open huggingface.co/spaces/imraghava/resolution keeper. It starts with three sample habits; press Start fresh for your own. Your habits stay in your browser. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). It works offline. On Android you can also install the APK from the release. On your computer (Java +, Node, Python ; no Gradle needed): The ML part Data. simulated people for training and others for the test, each living days of a resolution ( ). Each person has a hidden present bias, effort cost, benefit, a New Year buzz that fades, habit strength that builds with each repetition and decays with each skip, harder weekends, bad patches (travel, illness) and a goal whose importance drifts. A quarter of them have a commitment device. All of this is synthetic: I wrote the rules. Features. Only what a tracker can see: share of days done, the last days, the trend since week the current and longest streak, how often two days in a row were missed, whether weekends slip, and whether there's a commitment. None of the hidden traits. Model. Logistic regression on standardized features, fitted by Newton's method with an L penalty chosen on a validation split ( ). One model per checkpoint (day ): each sees only the first d days. Trained on the JVM by , which writes the weights into . The browser can also re train from scratch in about a tenth of a second. Baselines. Always guessing \"won't stick\" (the majority class), and the obvious rule \"done on at least t of the days so far\", with t tuned on the training set. For ranking, the baseline AUC is the share of days done. Results From , on held out simulated people ( of their habits stuck): Checkpoint Model AUC Baseline AUC (days done) Model accuracy Baseline rule Always \"won't stick\" Model Brier Base rate Brier day (≥ of days) day (≥ of ) day (≥ of ) day (≥ of ) A harder world it never saw (the buzz fades faster, more bad patches; only stick): AUC at day up to at day still above the baseline at every checkpoint. Calibration (day model): habits given stuck of the time (predicted ), stuck (predicted ), stuck (predicted ). Inside the simulator , the same people on the same days: stick with no commitment device, if everyone adds a stake. That shows the logic of the game; it is not a measured effect on real people. Honest limitations The people are simulated. The model learns the world I wrote, and the near perfect calibration is only because the test people come from the same simulator. How well it predicts real people is unknown until it's tested on real check ins. The baseline is strong. \"How many days have you done so far\" gets most of the way; the model adds a modest, consistent AUC and points of accuracy. I'd rather show that than hide it. Correlated features. Days done, the last week and the streak move together, so the smaller weights can have surprising signs (I removed one feature, \"bounced back after a miss\", because its weight came out negative and the explanation read as nonsense). Week is a cut off I chose , inspired by Lally et al. ( ), whose participants took a median of days to reach automaticity, with a wide range. Predictions use the first weeks only. After that the app keeps tracking but the chance doesn't change. How it's built Kotlin in the browser without Gradle. (from the Kotlin compiler release) compiles the shared code to a KB JavaScript file. A Node smoke test checks that the browser build gives the same prediction and the same simulated days as the JVM, to the last digit. CI. GitHub Actions runs the tests, re trains from scratch and checks the committed results, compiles to JavaScript, publishes to Hugging Face, and builds an Android APK with Capacitor. Tech Kotlin · Kotlin/JS (IR compiler) · logistic regression (Newton's method, from scratch) · agent based simulation · behavioural game theory (present bias, commitment devices) · kotlin.test · vanilla JavaScript + SVG · PWA · Capacitor (Android) · GitHub Actions · Hugging Face Spaces · Playwright In one sentence, for interviews: I built a habit tracker in Kotlin that compiles to JavaScript, with a from scratch logistic regression that predicts from weeks of check ins whether a habit lasts to week (AUC on held out simulated people vs for counting days done), trained on a present bias simulation of the game between today you and future you."
+  },
+  {
+   "num": 16,
+   "folder": "16-interview-coach",
+   "title": "Interview Answer Coach",
+   "language": "C#",
+   "runs_in": "Browser (Blazor WebAssembly)",
+   "family": "text",
+   "headline": "Paste a \"tell me about a time\" answer and get each sentence labelled Situation, Task, Action or Result, a STAR score and tips; a from-scratch softmax regression with Viterbi decoding gets 91.4% of sentences right on 30 hand-written held-out answers vs 75.3% for keyword rules (trained only on synthetic answers); C# running in the browser, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/interview-coach",
+   "files": 52,
+   "test_files": 1,
+   "loc": {
+    "C#": 1500,
+    "CSS": 61,
+    "HTML": 31,
+    "JavaScript": 20,
+    "Python": 673,
+    "Shell": 12,
+    "YAML": 144
+   },
+   "commits": 3,
+   "first_day": "2026-12-23",
+   "text": "· Interview Answer Coach (C + Blazor WebAssembly + a STAR sentence classifier) Paste a behavioural interview answer and see every sentence labelled as Situation, Task, Action or Result, a STAR score out of and tips to make it stronger. The model is a softmax regression with Viterbi decoding, written and trained from scratch in C . The same C runs in your browser with Blazor WebAssembly and installs on your phone. 🎤 Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English \"Tell me about a time you...\" questions are where many interviews are won or lost. Interviewers listen for the STAR shape: the Situation , your Task , the Actions you took, and the Result . Most weak answers have the same few problems: a long story with no result, a lot of \"we\" and very little \"I\", or two minutes of background and one sentence about what you actually did. The coach reads your answer one sentence at a time and decides which STAR part each sentence is. Then it checks the shape: is every part there, are the actions the biggest part, does the result have a number, do you say \"I\", is it in order, is it a sensible length? Each check gives points and, if it fails, a tip. Try it yourself No install: open huggingface.co/spaces/imraghava/interview coach. Pick an example (a strong answer, one with no result, one that says \"we\" all the time, one with a long background) or press Write my own . The score updates as you type, and nothing you type leaves your browser. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). It works offline. On Android you can also install the APK from the release. On your computer (.NET SDK): The ML part Data. There is no public dataset of interview answers labelled by STAR part, so: Training: synthetic answers ( sentences) from : sentence templates for each part, filled from made up workplaces (a nurse, a store manager, a data analyst, a warehouse supervisor...). Some leave a part out ( have no Task, no Result), so the model sees incomplete answers too. These are synthetic: I wrote the templates. Choosing settings: hand written answers ( , sentences). Test: hand written answers ( , sentences) in a natural spoken style, across many different jobs, of them deliberately missing a part. I wrote and labelled them before the model or the generator existed. A test checks that no hand written sentence (of + words) appears in the training data. Model ( ): Features for each sentence ( ): its words and word pairs, its first one to three words (\"My job was...\", \"As a result...\"), where it sits in the answer ( position buckets, first, last), and cues such as a number, \"I\" or \"we\", and a past tense verb. features survive the minimum count. Softmax (multinomial logistic) regression , from scratch: AdaGrad stochastic gradient descent with an L penalty, passes over the data. Viterbi decoding with learned part to part transition scores (Situation usually comes before Task, Results come last), so one odd sentence can't break the order of a whole answer. The L penalty ( e ) and the weight of the order model ( ) were chosen on the dev answers only. The test answers were scored once, at the end. Baselines. Calling everything an Action (the most common part); labelling by position only (first fifth Situation, then Task, the middle Action, the last quarter Result); and a set of hand written keyword rules (\"my job\", \"as a result\", numbers...) that fall back to position. Results From , on the hand written test answers ( sentences): Method Sentences right Macro F (S,T,A,R) Missing parts caught False alarms Score error Always \"Action\" of Position only of Keyword rules + position of Model, each sentence on its own of Model + sentence order (Viterbi) of Missing parts caught : of the times a test answer has no Situation, Task, Action or Result, how often the method also finds that part missing. False alarms : how often it says a part is missing when it is there. Score error : the average gap, in points out of between the STAR score from the method's labels and the score from my hand labels. The order model helps most with Situations (F → ) and halves the false alarms ( → ). The most common mistake: of the Results were labelled as Actions , mostly results told as events rather than with the usual words, such as \"The crashes stopped within an hour and we didn't lose the rest of the sale.\". On unseen synthetic answers the model gets . That is a warning, not a boast: the templates are far easier than real writing, which is why the honest number is the hand written one. Honest limitations The training answers are synthetic and the test answers are mine. I wrote both, in English, in a fairly plain style. Answers written by other people, with long run on sentences or a different structure, will likely do worse than The test set is small ( sentences), so the numbers could move by a few points with different answers. The dev set is tiny ( sentences), so the chosen settings are noisy; several settings scored within a few points of each other. Sentence level only. A sentence that holds both an action and its result (\"I rolled back the change and the site came back\") gets one label. The score is my rubric , a simple checklist ( / / / points for the four parts, then actions share, a number in the result, \"I\" vs \"we\", order and length). It isn't validated against real interview outcomes, and a perfect structure doesn't make a good story. It doesn't judge whether what you did was impressive, true or relevant to the question. How it's built C in the browser. Blazor WebAssembly downloads the .NET runtime (WebAssembly) and the app's own DLLs, then runs the same code that the tests and the trainer use. No server is involved after the page loads. CI. GitHub Actions ( ) runs the tests, re trains from scratch and checks that the results and the model file come out identical, publishes the Blazor site, opens it in Chromium to check it works, deploys it to Hugging Face, checks the live Space, and builds the Android APK with Capacitor. Tech C · .NET · Blazor WebAssembly · softmax regression (AdaGrad SGD, from scratch) · Viterbi decoding · synthetic data generation · PWA · Capacitor (Android) · Playwright · GitHub Actions · Hugging Face Spaces In one sentence, for interviews: I built an interview answer coach in C that runs in the browser with Blazor WebAssembly, where a from scratch softmax regression with Viterbi decoding labels each sentence as Situation, Task, Action or Result: correct on hand written held out answers vs for keyword rules, trained only on synthetic answers."
+  },
+  {
+   "num": 17,
+   "folder": "17-gift-finder",
+   "title": "Gift Finder",
+   "language": "Dart",
+   "runs_in": "Browser (Flutter Web)",
+   "family": "tabular",
+   "headline": "Five quick questions and a learned content-based recommender picks the gifts, with the reasons; a from-scratch logistic regression on 345 answer-by-gift features gets 71.7% precision@5 on 2,000 held-out simulated people vs 62.6% for hand-written tag rules, and still ranks gifts it never saw in training; Dart running in the browser with Flutter, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/gift-finder",
+   "files": 47,
+   "test_files": 2,
+   "loc": {
+    "Dart": 1803,
+    "HTML": 40,
+    "JavaScript": 35,
+    "Python": 723,
+    "Shell": 9,
+    "YAML": 187
+   },
+   "commits": 3,
+   "first_day": "2026-12-24",
+   "text": "· Gift Finder (Dart + Flutter Web + a learned content based recommender) Answer five quick questions about the person (who they are to you, what they love, their vibe, the kind of gift, your budget) and get gift ideas with the reasons behind each one. The recommender is a logistic regression on answer by gift features, written and trained from scratch in Dart. The same Dart code runs in your browser with Flutter Web and installs on your phone. 🎁 Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English Gift lists online sort by \"most popular\", which is why everyone gets the same candle. A good gift fits the person: what they love, who they are to you, and your budget. A content based recommender does that. It doesn't need anyone else's shopping history: it compares what you tell it about the person with what each gift is (its tags: interests, style, vibe, who it suits, price). The trick is how much each match should count. Is a gift for a coffee lover a good pick for someone who loves reading? Is $ fine on a $ budget? Instead of guessing those weights by hand, the model learns them from examples of who loved which gift. Because it only needs a gift's tags, it can also recommend a gift that nobody has rated yet. Popularity can't. Try it yourself No install: open huggingface.co/spaces/imraghava/gift finder, answer the five questions, and you get six gifts with a match score and the reasons (\"Loves coffee\", \"Reading fans often like coffee gifts\", \"In your budget\"). Press Show more , Change budget or Start over . The How it works tab shows the test results. Nothing you pick leaves your browser. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). It works offline after the first visit. On Android you can also install the APK from the release. On your computer: The ML part Gifts. generic gifts (no brands) that I wrote and tagged by hand: interests, styles (practical, fun, an experience, sentimental, cozy), vibes, who each gift suits (partner, parent, friend, coworker, teen, kid) and a typical price. gifts are held out completely : the model never sees them in training. People (simulated). There is no public dataset of \"these five answers, and the gifts this person loved\", so the trainer makes people up ( ). Each simulated person has hidden true tastes and the gift giver answers the quiz about them, imperfectly: hidden second interests that go with the main ones (people who love coffee often like reading too), which the giver never mentions; the giver names a wrong interest of the time, the wrong vibe and the wrong style ; a hidden \"quality\" per gift that everyone feels a bit (what makes some gifts popular); a budget sweet spot: well over budget is bad and far under feels cheap; plus random personal taste. Each of the training people sees random training gifts and \"loves\" the ones in their personal top ( of reactions). dev people were used to choose settings and test people were scored once, at the end. A test person's \"favourites\" are their true top of all gifts. Model ( , ): Features: every answer is crossed with the matching tags of the gift: interests asked × gift interests ( × ), who × who it suits, style × style, vibe × vibe, budget × price band, how far over or under the budget, plus the gift's own tags. features in all. Logistic regression , from scratch: AdaGrad stochastic gradient descent with an L penalty, passes. It learns one weight per feature, such as how much \"asked Wellness\" × \"gift is Fitness\" counts. Hybrid (what the app uses): the model's score plus a little popularity (how often each gift was loved in training). The L penalty ( e ) and the popularity weight ( ) were chosen on the dev people only. Baselines. Random gifts; the most loved gifts overall (popularity); and hand written tag rules , the obvious content based recommender: + per matching interest, + for the style, + for the vibe, − over budget, − if it doesn't suit them. Results From , on the held out simulated people. Top pick is a favourite : the first gift is in their true top of Precision@ : share of the top that are favourites. NDCG@ : how well the top is ordered ( perfect). Method Top pick is a favourite Precision@ NDCG@ Over budget in top Random gifts Most loved overall (popularity) Hand written tag rules Learned content based model Learned model + popularity (the app) Gifts it never saw in training (only the held out gifts; favourites true top of those ): Method Top pick is a favourite Precision@ NDCG@ Random gifts Hand written tag rules Learned content based model On all gifts the learned model beats the hand written rules on every ranking measure (precision@ vs ), and adding popularity helps a bit more ( ). On brand new gifts popularity has nothing to go on, while the content based model still works from the tags alone. There it's better than the rules on precision and NDCG, but the rules' top pick is right slightly more often ( vs ). What it learned: the strongest links between different interests are Fashion → Art & crafts, Wellness → Fitness, Gardening → Cooking, Music → Tech and Games → Tech. These are links I planted in the simulator, so this shows the model can find hidden patterns, not that they are true of real people. The model also learned that going well over budget hurts a lot (weight − per over) but a little over is tolerated (a $ cold brew maker can still make the top on a $ budget), which is why its top is over budget a little more often than the rules' ( vs ). Honest limitations The people are simulated. I wrote the rules for their hidden tastes and for how often a gift giver gets an answer wrong, and the model learns those patterns. The numbers show the method works when the world looks like my simulator, not how real people feel about real gifts. The gifts and their tags are mine. gifts is a small catalog, and tags like \"cozy\" or \"suits a coworker\" are judgement calls. The model's form fits the simulator. The features cross the same answers and tags that the simulator uses, which makes learning easier than on real data. The hand written rules are a fair, simple baseline, but not a tuned one. The \"match\" number is the model's score squashed to a percentage. It's a ranking score, not a calibrated chance. Prices are rough US prices and will vary by shop and country. How it's built Dart in the browser. Flutter compiles the app and the package to JavaScript and draws the interface with CanvasKit (WebAssembly). CanvasKit is served from the app itself, not a CDN, so it works offline and inside the Android app. The app turns on Flutter's accessibility tree, so screen readers (and the browser test) can read and press every button. CI. GitHub Actions ( ) runs the Dart tests, re trains from scratch and checks that the results and the weights come out identical, runs the Flutter widget tests, builds the web app, opens it in Chromium and answers the five questions, deploys it to Hugging Face, checks the live Space, and builds the Android APK with Capacitor. Tech Dart · Flutter Web (CanvasKit) · content based recommender · logistic regression (AdaGrad SGD, from scratch) · feature crosses · simulation · NDCG / precision@k · PWA · Capacitor (Android) · Playwright · GitHub Actions · Hugging Face Spaces In one sentence, for interviews: I built a gift recommender in Dart and Flutter Web where a from scratch logistic regression on answer by gift features ranks gifts from five questions: precision@ on held out simulated people vs for hand written tag rules, and it still works on gifts it never saw in training, where popularity can't."
+  },
+  {
+   "num": 18,
+   "folder": "18-secret-santa",
+   "title": "Secret Santa Matcher",
+   "language": "R",
+   "runs_in": "Browser (webR)",
+   "family": "search",
+   "headline": "Fair Secret Santa draws with couples, households and last year's pairs: exact counting by subset DP, uniform sampling, Hall's theorem for impossible rules; a paper hat is off by 10.2 points on average vs 2.0 (noise) for the app; a regression trained in R estimates the count for big groups to 0.03 bits on groups bigger than any it trained on vs 0.05 for the best rule of thumb; base R running in the browser with webR, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/secret-santa",
+   "files": 38,
+   "test_files": 1,
+   "loc": {
+    "CSS": 78,
+    "HTML": 80,
+    "JavaScript": 357,
+    "Python": 780,
+    "R": 910,
+    "Shell": 9,
+    "YAML": 157
+   },
+   "commits": 2,
+   "first_day": "2026-12-25",
+   "text": "· Secret Santa Matcher (R + webR + constraint solving + a learned estimate) Type your people and your rules (couples, households, \"not the same person as last year\") and get a fair Secret Santa draw: every valid draw equally likely, which a paper hat can't promise. See the draw as loops of givers, pass the phone round so each person sees only their own match, and run the check that shows how lopsided the hat is. Everything is written in base R and runs in your browser with webR (R compiled to WebAssembly). 🎅 Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English At a party, Secret Santa is usually a paper hat: everyone draws a slip in turn, and if you pull your own name or your partner's you put it back and draw again; if nobody valid is left for the last person, everyone starts over. That always ends in a valid draw, but not every valid draw is equally likely . Whoever draws first has more choice, and the rules push the slips around. In this app's sample group of people ( couples, \"not last year\" rules), the hat gives Grace to Farid of the time when the fair chance is . A fair draw means: list every way to assign givers to recipients that breaks no rule, and pick one of them, each equally likely. For people that's draws, so R can simply count them all (exactly) and sample from the count. For an office party of the number is around ⁴⁷ and exact counting is out of reach, so a small trained model estimates it, and that estimate decides how the draw is made. If the rules make a draw impossible, the app says exactly why, in the words of Hall's theorem: \"Asha, Ben and Cara ( people) can only give to Ella ( person)\". Try it yourself No install: open huggingface.co/spaces/imraghava/secret santa. R starts in a couple of seconds. Type one person per line and one rule per line ( for a couple, for \"Grace won't give to Asha\", for a household), press Draw names , then tap a name to see who that person buys for. Show the whole draw is the organiser's view. The Is the hat fair? tab runs paper hat draws and app draws on your own group and compares them with the exact chances. Nothing you type leaves your browser. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). After the first visit it works offline, R included. On Android you can also install the APK from the release. On your computer (Node +; native R is optional): How it works The puzzle. People are rows (givers) and columns (recipients) of a TRUE/FALSE matrix of allowed pairs; a valid draw is a perfect matching in it. All of it is in , base R with no packages. Can it be done? Kuhn's augmenting path algorithm finds a matching. If it can't cover everyone, the people reachable by alternating paths from the unmatched givers form a group with fewer allowed recipients than members, which is the plain English reason the app shows (Hall's theorem). Count exactly (up to people). Dynamic programming over subsets of recipients: the number of ways to give the first k givers exactly the recipients in a set. Every value is a whole number below ⁵³, so the count is exact (Ryser's permanent formula would lose digits to cancellation at this size). Sample exactly. Walk the same table backwards: the last giver takes recipient j with probability (ways for the others without j ) / (all ways), and so on. Each valid draw comes out with probability exactly / count. Exact chances. A second, backward table gives the true probability of every pairing, which the fairness check compares with. Big groups (over ). Shuffle at random and keep the first shuffle that breaks no rule: still exactly uniform, and fast when a fair share of shuffles is valid (median for the simulated – person groups). If too few are valid, a Markov chain of swaps and three way rotations mixes a valid draw instead. The ML part: estimating how many draws are valid ( , ). For a big group nobody can count the valid draws, but the app needs the number: it chooses between the two big group methods and shows the \"bits of secrecy\" (log₂ of the count). The target is the log of the share of random shuffles that break no rule. Two textbook estimates are the baselines. Poisson: each forbidden (giver, recipient) cell is hit with chance /n, roughly independently, so the share is about e^(−forbidden / n). Row product: each giver independently lands on one of their allowed recipients, so the share is about ∏ (allowed i / n). The model is a linear regression ( ) that learns a correction to the row product from features that fade as the group grows: the column vs row product gap, two way exclusions (couples, households) per person, and the Poisson and row product terms divided by n and n², plus /n and /n². Data. There's no public dataset of real Secret Santa rule lists, so the groups are simulated ( ): couples (up to of people), households of – \"not the same as last year\" for of people in half the groups, a few one off requests, and heavily constrained groups. Labels are exact counts. training groups ( – people), dev groups ( – ) and + test groups ( – and – ) , all drawn separately. Model choice on dev only. Five candidate feature sets (including the row product alone, with no learning) × three weightings (equal, n, n²) were compared on the – person dev groups, the biggest sizes that can still be counted, because the app uses the estimate above that. The winner: the term correction with n² weights (dev error bits vs for the row product alone). The test groups were scored once, at the end. Beyond exact counting. simulated groups of – people were checked against a Monte Carlo estimate from random shuffles each, for the groups with at least valid shuffles. Results From . Error in bits: log₂(estimate) − log₂(true count) ; bit means off by a factor of Estimate Held out, – people ( groups) Bigger than training, – people ( exact) – people ( vs Monte Carlo) Poisson rule of thumb bits bits bits Row product bits bits bits Learned model bits ( within bit) bits bits Fairness on held out simulated groups of – people, draws each, compared with the exact chances. Largest gap : the biggest difference, over all giver–recipient pairs, between how often the pair came up and its fair chance, in percentage points. Method Mean largest gap Worst group Groups with a gap over points Paper hat (redraw if invalid, restart if stuck) This app, exact sampler (up to people) Swap chain (the fallback for big, tightly ruled groups) The learned correction halves the row product's error on the sizes it was trained on, and stays ahead on groups bigger than any it saw, which is where the app uses it. The exact sampler is uniform by construction; its point gap is just the noise of draws. The hat is off by more than points in of groups. The swap chain failed to mix in of the groups (a point gap): with some tight rule sets, swaps and three way rotations can't reach every valid draw. It's only used when a group is over people and so constrained that fewer than about in shuffles is valid; the app says when it was used. Honest limitations The groups are simulated. I wrote the rules for couples, households and last year's pairs. The estimator is tested on held out groups from the same simulator, not on real party lists; real rule sets could look different. The – person check is against Monte Carlo , itself a little noisy ( shuffles), and only covers the of groups loose enough to measure that way, which are exactly the groups where the app shuffles rather than using the swap chain. The swap chain is not proven to reach every valid draw , and in one test group it didn't (see above). Groups over people with very tight rules are the weak spot. \"Fair\" means uniform over valid draws given the rules you typed. It doesn't stop anyone peeking at the organiser view. webR is big : the first visit downloads about MB (R itself), cached after that. How it's built R in the browser. The site ships webR from its npm package (no CDN), so it works offline and inside the Android app. The page loads the five R files into webR and calls / ; R returns JSON and JavaScript draws the SVG. runs any R script with the same webR under Node, so this was built and tested without a native R install. CI. GitHub Actions ( ) runs the tests in native R and in webR, re trains from scratch in native R and checks the results and coefficients match the committed ones, builds the site, opens it in Chromium (draws, reveals, the impossible case, the fairness check), deploys to Hugging Face, checks the live Space, and builds the Android APK with Capacitor. Tech R (base R, no packages) · webR (WebAssembly) · bipartite matching (augmenting paths) · Hall's theorem · subset dynamic programming · exact uniform sampling · rejection sampling · MCMC · linear regression ( ) · Monte Carlo · PWA · Capacitor (Android) · Playwright · GitHub Actions · Hugging Face Spaces In one sentence, for interviews: I built a Secret Santa matcher in R that runs in the browser with webR: it counts every valid draw exactly with subset dynamic programming and samples one uniformly, explains impossible rule sets with Hall's theorem, and uses a regression trained in R to estimate the count for big groups ( bits of error on groups bigger than any it trained on, vs for the best rule of thumb), while showing that a paper hat is off by percentage points on average."
+  },
+  {
+   "num": 19,
+   "folder": "19-story-spinner",
+   "title": "Story Spinner",
+   "language": "Ruby",
+   "runs_in": "Browser (ruby.wasm)",
+   "family": "text",
+   "headline": "Stories in the style of five classic authors, written word by word by a from-scratch 4-gram Kneser-Ney language model trained on ten public-domain books; held-out perplexity 156 vs 495 for word frequency and 2,281 for a textbook add-one bigram; the same models name the author of 100-token test passages 92.2% of the time (vs 90.6% for word counts); Ruby running in the browser with ruby.wasm, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/story-spinner",
+   "files": 42,
+   "test_files": 1,
+   "loc": {
+    "CSS": 79,
+    "HTML": 91,
+    "JavaScript": 411,
+    "Python": 748,
+    "Ruby": 1053,
+    "Shell": 27,
+    "YAML": 161
+   },
+   "commits": 3,
+   "first_day": "2026-12-26",
+   "text": "· Story Spinner (Ruby + ruby.wasm + a Markov chain language model) Pick a style (fairy tales, Lewis Carroll, Jane Austen, G. K. Chesterton or Herman Melville), type the first few words, and a language model trained on ten public domain books writes the rest, one word at a time. Tap any word to see the choices the model had, blend two authors, or paste a passage and let the five models guess who wrote it. The model is written from scratch in Ruby, and the same Ruby runs in your browser with ruby.wasm (Ruby compiled to WebAssembly). 📜 Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English A Markov chain writes the next word by looking only at the last few words. Read a book, count which words came after every run of three words (after \"there was a\": \"little\" so many times, \"king\" so many times, ...), and you can write new text by rolling a die weighted by those counts. That is a gram language model . It's the idea behind your phone's next word suggestions, and a distant ancestor of today's chatbots, which look at thousands of words instead of three. The catch: most runs of three words never appear in the books, and a plain count gives them zero chance. Kneser Ney smoothing fixes that by taking a little probability from every word the books did have and handing it to a shorter context (the last two words, then the last one, then \"how many different words does this word follow\"). It's the method that held the record for this kind of model for years. Train one model per author and you also get a classifier for free: the model that finds a passage least surprising is probably its author's. Try it yourself No install: open huggingface.co/spaces/imraghava/story spinner. Ruby and the models (about MB the first time) load in a few seconds. Choose a style, change the first words if you like, and press Spin a story ; Spin again gives a different story. Wildness is the sampling temperature (low: safe and repetitive; high: stranger). Blend with mixes two authors' models. Words highlighted in yellow continue a word run exactly as it appears in the books; dotted words are pairings the books never had. Tap a word to see the model's top five choices at that point. Who wrote this? scores any passage you paste; the ten passage buttons are held out paragraphs the models never trained on. Nothing you type leaves your browser. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). After the first visit it works offline, Ruby included. On Android you can also install the APK from the release. On your computer (Ruby + and Node +): How it works All of it is plain Ruby with no gems ( ), so the same files run in native Ruby, in ruby.wasm under Node, and in the browser. Books → tokens ( , ). Ten Project Gutenberg texts as packaged in the NLTK data corpus (downloaded from GitHub with a checked SHA ). Chapter headings and title lines are dropped; words, punctuation marks and paragraph breaks become tokens, and case is kept, so the model learns names and capitals. One shared vocabulary of words (seen at least twice in training); rarer words become . Honest split. Each book is cut into runs of paragraphs: for training, for the dev set (used to choose the model) and for the test set (scored once, at the end). Whole runs are held out, so a test sentence never has its neighbours in training. The model ( ): interpolated modified Kneser Ney (three discounts per order, estimated from the counts of counts), one model per style. Raw counts at the top order, continuation counts (\"how many different words came just before\") below it. Choosing the size on dev. Orders to and pruning n grams seen fewer than or times at orders and up (their probability goes to the shorter context, so every level stays a proper distribution). The rule, fixed before training: the lowest mean dev perplexity among settings whose five models fit in MB , because the page has to download them. Winner: order pruning counts below ( MB). The unpruned order is better on dev but MB. Writing ( ): score the words seen after the last three, two and one words (the most common after the last word), keep the most likely, sharpen or flatten them with the temperature and sample. Blending two styles mixes their probabilities. Each word records how much of its context the books had and the top five alternatives, which is what the page shows. Who wrote this? Score the passage under each style's model; Bayes' rule with equal priors turns the five likelihoods into chances. Ruby in the browser. The page runs ruby.wasm (Ruby MB, from its npm package, no CDN) in a Web Worker, loads the seven Ruby files, and passes the trained models in as a Marshal dump. Ruby returns JSON and JavaScript only draws it. Stories are written six tokens at a time, so the text appears as it's generated; a word story takes well under a second in Chromium. Results From , written by . CI re trains from scratch and checks the numbers match. Next word prediction on the held out test text. Perplexity: how many words the model is effectively choosing between at each step (lower is better). Style Word frequency only (add one unigram) Textbook bigram (add one) Kneser Ney gram (shipped) Fairy tales Lewis Carroll Jane Austen G. K. Chesterton Herman Melville Mean The add one bigram is worse than plain word frequency: with a word vocabulary, adding one to every unseen pair hands most of the probability to pairs that never happen. That is the textbook reason smoothing methods like Kneser Ney exist. Who wrote this? Non overlapping passages from the test runs; accuracy is the mean over the five styles. Passage length Passages Kneser Ney models Word counts only (unigram) Guessing tokens tokens Does it copy the books? Share of token runs in generated stories ( per style, tokens each) that appear word for word in that style's training text. Generated, wildness Generated, wildness Real held out text by the same authors Mean over styles The gram model cuts perplexity to about a third of word frequency alone ( vs ), on text it never saw. Word counts alone already identify the author well; word order adds points on long passages and on short ones. The hardest style is fairy tales ( on token passages): two authors, simple vocabulary. At the default wildness it reuses a few more stock phrases than real writing does ( vs of word runs); the fairy tale model, trained on the least text, copies most (see RESULTS.md). Honest limitations Three words of memory. Grammar holds for a few words at a time; there is no plot, and sentences drift. This is a s style language model on purpose: small, explainable, and fast enough for Ruby in a browser. Pruned to fit. The shipped models drop n grams seen once at orders and up; on the test set they are worse than the unpruned gram ( vs ), which was MB. Candidates are capped for speed: each step scores words seen after the last two or three words plus the most common after the last word, then keeps the top Words outside that set can't be written, though the model would give them a little probability. Small, old, unbalanced data. About training tokens across five styles; Carroll has only \"Fairy tales\" mixes two authors. The test set is the same books' held out paragraphs, so \"Who wrote this?\" is easier than telling apart new books by these authors would be. Speed and size. The first visit downloads about MB (Ruby itself and the models), cached after that. How it's built CI. GitHub Actions ( ) runs the tests in native Ruby and in ruby.wasm, downloads the books, re trains and checks the results match the committed ones, builds the site, opens it in Chromium (stories, a blend, the \"why this word\" panel, the ten held out passages, How it works), deploys to Hugging Face, checks the live Space, and builds the Android APK with Capacitor. Tech Ruby (no gems) · ruby.wasm (WebAssembly) · Web Worker · n gram language model · modified Kneser Ney smoothing · perplexity · temperature sampling · mixture models · author attribution (Bayes' rule) · PWA · Capacitor (Android) · Playwright · GitHub Actions · Hugging Face Spaces In one sentence, for interviews: I wrote a gram Kneser Ney language model from scratch in Ruby, trained one per author on public domain books and ran it in the browser with ruby.wasm; on held out text it cuts perplexity from (word frequency) to the same models name the author of token passages of the time, and I measured how often it copies the books ( of word runs vs for real text)."
+  },
+  {
+   "num": 20,
+   "folder": "20-price-war",
+   "title": "Price War Simulator",
+   "language": "PHP",
+   "runs_in": "Browser (php-wasm)",
+   "family": "agents",
+   "headline": "Two AI shops learn their prices with Q-learning written from scratch in PHP (the AER 2020 algorithmic-collusion experiment): on 100 held-out runs they reach 86.5% of monopoly profit vs 10.2% for best-response bots, and the undercut test shows why: 81% punish a one-round price cut, while memoryless learners price high with no punishment at all; PHP running in the browser with php-wasm, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/price-war",
+   "files": 43,
+   "test_files": 1,
+   "loc": {
+    "CSS": 74,
+    "HTML": 102,
+    "JavaScript": 521,
+    "PHP": 1136,
+    "Python": 724,
+    "Shell": 10,
+    "YAML": 161
+   },
+   "commits": 3,
+   "first_day": "2026-12-27",
+   "text": "· Price War Simulator (PHP + php wasm + multi agent Q learning) Two AI shops sell the same kind of product and learn their prices by trial and error. Nobody tells them to work together. Watch them learn, run the economists' undercut test to see whether one shop punishes the other for cutting its price, or run a shop yourself against a trained AI. The learning is Q learning written from scratch in PHP, and the same PHP runs in your browser with php wasm (PHP compiled to WebAssembly). 🏷️ Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English Two shops, one street. If both charge a high price, both do well. But each one is tempted to undercut: for a while it steals the other's customers. If both give in, they slide down to the competitive price , the one where neither can gain by changing its price alone (game theorists call it the Nash equilibrium). That is the price war. Shops that agree to keep prices high form a cartel, which is illegal. But what if nobody agrees to anything, and each shop just runs a pricing algorithm that learns from experience what makes money? That is the question of a well known economics paper (Calvano, Calzolari, Denicolò and Pastorello, American Economic Review , ), and this project rebuilds its experiment so you can watch it happen. Each shop is a Q learning agent. It remembers last round's two prices and keeps a table of how much profit (now and later) it expects from each price it could charge next. After every round it nudges that number toward what actually happened. At first it tries prices at random; little by little it stops experimenting and plays what it has learned. The result: the two shops end up charging far more than the competitive price, and when one of them is forced to undercut, the other punishes it with a price cut of its own and then both drift back up. That reward and punishment pattern is what economists mean by tacit collusion, and it was learned, not programmed. Try it yourself No install: open huggingface.co/spaces/imraghava/price war. PHP (about MB the first time) starts in under a second once downloaded. Watch them learn: press Train two shops . About a million rounds run in a few seconds, and the chart shows each shop's average price climbing from the competitive line toward the monopoly line. Change the learning rate, how fast exploration fades, the seed, or switch memory off. Undercut test: press Undercut! to make Shop A secretly cut its price for one round and watch what Shop B does next. The dashed lines are the average over test pairs. Run a shop yourself: you are Shop B against a trained AI. Pick a price each round. Match it and you both do well; undercut it and see what happens next. How it works: the method and the full results. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). After the first visit it works offline, PHP included. On Android you can also install the APK from the release. On your computer (PHP + and Node +): How it works All of it is plain PHP with no Composer packages ( ), so the same files run in native PHP, in php wasm under Node, and in the browser. The market ( ): logit demand, the paper's baseline. Each item costs $ to make; a shop selling at price p to a share q of customers makes ·(p − )·q. The competitive (Nash) price is $ and the monopoly price, the one a cartel would charge, is $ . Each shop chooses one of prices from $ to $ The learners ( ): two Q learning shops with one round of memory ( situations × prices). Update , exploration with probability e^(−βt), and training stops when neither shop's best price in any situation has changed for rounds. A built in Park Miller random number generator keeps every session reproducible and resumable, so training can run in chunks in the browser and give exactly the same answer as native PHP (a test checks a fingerprint of the learned tables in both). Choosing the settings on tuning seeds to ( ): learning rates × exploration speeds. The rule, fixed before training: the highest mean profit among settings where at least of runs settle. Winner: α β × ⁻⁶ (about million rounds per run). The held out test, seeds to run once. For each run: where the shops end up with exploration off (often a short cycle of prices), their profit gain ( the competitive profit, a monopoly's), and the undercut test : in the final cycle, Shop A plays the price that earns the most this round against Shop B's price, then both go back to their learned rules for rounds. Baselines: both shops always at the competitive price ( by definition); two best response bots that each round pick the price that earns most against the other's last price (the textbook route to the price war); and the same Q learners without memory , which can't react to anything. Rivals they never met ( ): a trained shop, frozen, plays rounds against five fixed rules it never trained with, compared with a shop that simply charges the competitive price against the same rule. PHP in the browser. The page runs PHP from WordPress Playground's php wasm packages in a Web Worker (Vite bundles it; only the PHP build is kept, one MB ). JavaScript sends a JSON request, PHP answers with JSON, and JavaScript only draws. A training session is saved between calls with , because each call is a fresh PHP request. In Chromium it runs about rounds a second, so a full training run takes to seconds. Results From , written by . CI re trains from scratch and checks the numbers match. Held out test: fresh pairs of shops. Pricing method Profit gain ( CI) Mean price Punish a one round cut The cut pays off Always the competitive price $ Two best response bots (textbook baseline) (± ) $ n/a n/a Q learning shops without memory (± ) $ Q learning shops that remember last round's prices (± ) $ Monopoly / cartel (reference) $ All runs settled. On average both shops are back on their old prices rounds after the cut. The average undercut response over the pairs: Shop B's price goes from $ before the cut to $ the round after, then climbs back. Against rivals they never trained with (profit per round per customers, rounds, mean over the trained shops): Rival (fixed rule) Trained shop Competitive price shop Always the competitive price $ $ Always the monopoly price $ $ Undercutter (one step below your last price) $ $ Copycat (charges your last price) $ $ Best response to your last price $ $ Learning shops keep prices far above the competitive level: of the way from the competitive profit to a monopoly's, against for best response bots. High prices alone don't prove collusion. Shops without memory end even higher ( ), but they cannot punish anyone, and a one round cut pays off every time: their prices are high only because they stopped experimenting before learning that undercutting pays. Shops with memory punish of cuts, and the cut pays in only That threat is what makes the high prices stable, and it is the paper's main finding, reproduced here. Against rules it never met, the trained shop beats a plain competitive price shop against four of the five, but does slightly worse ($ vs $ ) against a rival who always charges the competitive price: it was tuned to a rival like itself. Honest limitations Simulated market. Logit demand with the paper's textbook parameters, not real shop data. Every number comes from simulated runs. Small on purpose. prices and one round of memory, so a run trains in seconds in a browser. The paper uses the same prices; richer markets (more shops, more memory, changing demand) are not tested here. Settings chosen for profit. α and β were picked on separate tuning seeds by the rule that a shop owner would use (most profit); other settings give to on the tuning seeds (see RESULTS.md). The test seeds were never used for any choice. Both shops learn at the same time with the same algorithm. A real rival might not, and the duels show the learned rules don't carry over perfectly. \"Converged\" means the learned rules stopped changing for rounds, not that they are the best possible responses. php wasm is GPL licensed (WordPress Playground); this project's own code is MIT, and the built site bundles php wasm unmodified. How it's built CI. GitHub Actions ( ) runs the tests in native PHP and in php wasm, re trains from scratch and checks the results match the committed ones, builds the site, opens it in Chromium (live training, the undercut test, five rounds against a trained shop, How it works), deploys to Hugging Face, checks the live Space, and builds the Android APK with Capacitor. Tech PHP (no Composer) · php wasm (WebAssembly, WordPress Playground) · Web Worker · Vite · multi agent reinforcement learning · Q learning · game theory (Bertrand competition, Nash equilibrium, tacit collusion) · logit demand · PWA · Capacitor (Android) · Playwright · GitHub Actions · Hugging Face Spaces In one sentence, for interviews: I rebuilt the AER \"algorithmic collusion\" experiment in plain PHP running in the browser via WebAssembly: two Q learning shops reach of monopoly profit on held out runs (vs for best response bots), and the undercut test shows why: punish a price cut, while memoryless learners reach high prices with no punishment at all, so high prices alone don't prove collusion."
+  },
+  {
+   "num": 21,
+   "folder": "21-connect-four",
+   "title": "Connect Four vs AI",
+   "language": "Lua",
+   "runs_in": "Browser (Fengari)",
+   "family": "agents",
+   "headline": "Play Connect Four against minimax with alpha-beta pruning and a learned evaluation: a from-scratch logistic regression on 13 board features (including odd/even-row threats), trained on 70,151 self-play positions, beats a popular hand-written evaluation at the same search depth from depth 2 to 6 (up to 68.0% of the points on 100 held-out openings; it loses at depth 1), and centre-first pruning cuts a 6-move search from 88,775 positions to 2,312; plain Lua running in the browser with Fengari, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/connect-four",
+   "files": 43,
+   "test_files": 1,
+   "loc": {
+    "CSS": 79,
+    "HTML": 118,
+    "JavaScript": 430,
+    "Lua": 1166,
+    "Python": 746,
+    "Shell": 37,
+    "YAML": 156
+   },
+   "commits": 2,
+   "first_day": "2026-12-28",
+   "text": "· Connect Four vs AI (Lua + Fengari + minimax with a learned evaluation) Play Connect Four against an AI that looks ahead with minimax search and alpha beta pruning, and judges the positions it can't see past with a logistic regression model it learned from self play games. Pick one of five levels, ask for a hint, watch the learned model play the hand written baseline, or race plain minimax against alpha beta. Everything is plain Lua, running in your browser with Fengari (Lua written in JavaScript). 🔴 Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English A game AI has two jobs. First, look ahead : try every column, every reply, every reply to that, a few moves deep, and assume the other player always picks what hurts you most. That is minimax . Alpha beta pruning makes it fast: once one reply proves a move is worse than one you already have, the other replies to it don't need checking, and trying the centre columns first finds the good moves early so even more can be skipped. Second, judge the position where the look ahead stops . Unless the search sees a forced four in a row, someone has to say who is ahead. Most tutorials use a hand written score: points for open threes and twos, points for the centre column. This project learns that judgement instead. A logistic regression looks at features of the board and predicts who goes on to win. One feature group is the idea strong Connect Four players use: where the unfinished fours sit . Red, who moves first, wants its threats on odd rows ( ) and yellow wants them on even rows, because of who is forced to play underneath them as the board fills up. Nobody told the model that. It learned a weight of for red threats on odd rows and for red threats on even rows. Then the honest test: same search, same depth, only the judgement differs. The learned model plays the hand written score from openings it never saw, once with each colour. Try it yourself No install: open huggingface.co/spaces/imraghava/connect four. The whole app is about kB and starts in a fraction of a second. Play: tap a column. Choose Beginner ( move ahead, random moves) up to Expert ( moves ahead), who starts, and whether the AI uses the learned model or the hand written score. The panel shows who the model thinks is winning, and what the AI saw: how many positions it searched and its score for every column. Hint looks moves ahead for you. AI vs AI: the learned model against the hand written score from random opening moves, swapping colours every game, with a running tally. How it works: race plain minimax, alpha beta, and centre first alpha beta on your current position, and the full measured results. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). It works offline after the first visit. On Android you can also install the APK from the release. On your computer (Lua or and Node +): How it works All of it is plain Lua with no libraries ( ), written to run the same in native Lua and in Fengari's Lua (Fengari's integers are bit, so the random number generator works in exact floating point). The board ( ): × cells, play/undo, win detection through the last move, and the lines of four. The features ( ): for each player, open twos and open threes (lines the other player has no disc in), discs in the centre column, threats (empty cells that would finish an open three) on odd and on even rows, threats that can be played right now, and whose turn it is. Always from red's point of view. The baseline evaluation : the weights from a widely used minimax tutorial: + per own open three, + per own open two, − per opponent open three, + per own disc in the centre column. The search ( ): negamax (minimax where my score is minus yours) with alpha beta pruning and centre first move ordering; a sooner forced win scores higher than a later one. Training data ( ): self play games between two noisy players (the hand written evaluation, moves ahead, random moves for variety). Each of the positions is labelled with how that game ended for red: win, draw, loss. The model ( ): logistic regression written from scratch, fitted with Newton's method on standardised features. The L penalty was chosen on validation games (all values from to were within bits; won), then the model was refit on all games. Weights are rounded to decimals so play doesn't depend on the last bits of on a given machine. The search uses the model's logit as its score. Choosing the training recipe ( , ): four ways of generating the games were compared on tuning openings (never the test openings). The first recipe scored best ( mean at depths ) and is the default; deeper data players ( moves ahead, random) did far worse ( ). Held out tests, run once : new self play games (seeds ) for prediction, and new random move openings (seeds +) for the duels, each played once with each colour at every depth from to Lua in the browser. The page runs Fengari in a Web Worker. JavaScript sends a JSON request (the moves so far, the level), Lua answers with JSON (its move, the scores per column, positions searched), and JavaScript only draws. The build script bundles the Lua modules into one file through . In my timing Fengari is more than times slower than native Lua, so the Expert level ( moves ahead) can take a few seconds early in the game. Results From , written by . CI re trains from scratch and checks the numbers match. Learned vs hand written evaluation: same search, same depth, held out openings × colours ( games per depth). Score wins + half the draws. Look ahead (moves) Learned wins Draws Hand written wins Learned score Who goes on to win? positions from held out self play games. Predictor Log loss (bits, lower is better) Accuracy on decisive games Always the average Hand written score (calibrated with a logistic fit on training games) Learned model Positions visited to choose one move (mean over test positions): Depth Plain minimax Alpha beta, left to right Alpha beta, centre first (not run) Levels against a random player ( games each): Beginner wins Easy, Medium and Hard With or more moves of look ahead, the learned evaluation beats the hand written one at every depth tested: to of the points at depths and and a near tie ( ) at depth At depth it loses ( ). My best guess, not tested: with only one move of look ahead, the hand written score's heavy − for the opponent's open threes works like a built in defence, and the learned weights don't copy it. Once the search handles the short range tactics itself, the learned weights do better. As a pure predictor of who wins, the learned model is only a hair better than the calibrated hand written score ( vs bits). The labels come from noisy games, where a lot is decided by later random moves, so neither can predict much. What makes the difference in play is which features it weighs , above all the odd row threats. Alpha beta returns exactly the same move and score as minimax (a test checks it on searches), and centre first ordering cuts the depth search from positions to Honest limitations Labels from weak, noisy play. Positions are labelled by how games between bots with random moves ended, not by perfect play (Connect Four is solved; a perfect solver was too slow to build into this project). The \"who's winning\" meter is calibrated to those bots, not to you. One baseline. The duels are against one popular hand written score. A better tuned hand evaluation, or a perfect play solver, would be a harder opponent. The data recipe was chosen by playing strength on separate tuning openings (four recipes tried); the test openings and test games were never used for any choice. The learned model loses at depth , so the Beginner level (depth random moves) plays with it anyway: it's meant to be easy. No transposition table or iterative deepening : the search is the textbook one so the node counts are easy to follow, which keeps Expert to moves. Fengari is MIT licensed ; this project's code is MIT too. How it's built CI. GitHub Actions ( ) runs the tests in native Lua and in Fengari, re trains from scratch and checks the results match the committed ones, builds the site, opens it in Chromium (a hint, a full game against the AI, an AI vs AI game, the search race, the results), deploys to Hugging Face, checks the live Space, and builds the Android APK with Capacitor. Tech Lua / (no libraries) · Fengari (Lua in JavaScript) · Web Worker · minimax · alpha beta pruning · move ordering · logistic regression (Newton's method) · self play data · game AI · PWA · Capacitor (Android) · Playwright · GitHub Actions · Hugging Face Spaces In one sentence, for interviews: I built a Connect Four AI in plain Lua that runs in the browser, where minimax with alpha beta pruning searches ahead and a logistic regression trained on self play positions judges the board, and with the same search depth the learned evaluation beats a popular hand written one at depths to (up to of the points on held out openings) while centre first pruning cuts a move search from positions to"
+  },
+  {
+   "num": 24,
+   "folder": "24-tragedy-commons",
+   "title": "Tragedy of the Commons",
+   "language": "Scala",
+   "runs_in": "Browser (Scala.js)",
+   "family": "agents",
+   "headline": "Five independent Q-learning fishers share a simulated lake (game theory: the tragedy of the commons); with no rules they empty 37% of 200 held-out lakes and myopic fishers empty all of them; a rule finder trains fishers under 23 settings of quotas, taxes, inspections with fines and closed seasons, chooses on validation lakes, and its pick, a 20% catch quota, stops every collapse and earns 3.4× the money; plain Scala running in the browser with Scala.js, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/tragedy-commons",
+   "files": 38,
+   "test_files": 1,
+   "loc": {
+    "CSS": 62,
+    "HTML": 134,
+    "JavaScript": 309,
+    "Python": 758,
+    "Scala": 737,
+    "Shell": 47,
+    "YAML": 170
+   },
+   "commits": 5,
+   "first_day": "2026-12-29",
+   "text": "· Tragedy of the Commons (Scala + Scala.js + Q learning) Five AI fishers share one lake. Each is a Q learning agent that only tries to make money for itself, and with no rules they empty the lake in of held out lakes. A rule finder trains them under rule settings (quotas, taxes, inspections with fines, closed seasons) and picks the one that keeps the fish and the money: a catch quota of a season, with no collapses and times the money. Everything is plain Scala, running in your browser with Scala.js. 🎣 Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English A lake is shared by five fishers. Fish regrow fastest when the lake is about half full, so if everyone takes a little, there is fish forever. But a boat is cheap: it costs a season and catches of the fish, so for each fisher on their own, one more boat always pays , right up until the lake is nearly empty. The cost of overfishing is shared by all five, the extra catch is yours. That is the tragedy of the commons (game theory: a many player prisoner's dilemma), and below tonnes this lake can't recover. Each fisher here is a separate Q learning agent. It sees only how full the lake is (in tonne bands), picks to boats, and gets its own profit as the reward. It never talks to the others. It learns by playing practice lakes of seasons. Then a rule finder asks: which rule should the lake have? It trains three separate groups of fishers under each of settings of five rules (no rules, a catch quota, a landing tax, a one boat limit with inspections and fines, a closed season when fish are low), picks each rule's best setting on validation lakes, and measures the picks once on test lakes it never used. Two baselines fish the same lakes with the same weather: myopic fishers who send whatever pays this season, and five fishers who keep a promise of one boat each with nobody checking. Try it yourself No install: open huggingface.co/spaces/imraghava/tragedy commons. The whole app is about kB (most of it the Scala code compiled to JavaScript) and trains five fishers in well under a second. The lake: pick a rule and a setting and press Train AI fishers . The learning curve shows how often their practice lakes collapsed; the table shows what each fisher learned (boats by fish in the lake). Then Fish a new lake and watch seasons, and see the same lake fished by the trained AI, by myopic fishers and by one boat promise keepers. You fish: take the place of fisher next to four trained AI fishers. Choose your boats each season and see whether being greedy pays. Results: the measured tables below, and every setting the rule finder tried. The fishers trained in the page are group of the measured results (same code, same seed): a fingerprint check in the header confirms the browser's training matches the JVM's bit for bit. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). It works offline after the first visit. On Android you can also install the APK from the release. On your computer (Java +; the script downloads the official Scala release from GitHub on first run): How it works All of it is plain Scala with no libraries ( ), written to give exactly the same numbers on the JVM and in Scala.js. The lake ( ): up to tonnes, logistic regrowth at rate (fastest at tonnes), each season's regrowth multiplied by a random (good and bad years). Fewer than tonnes after a season is a collapse and ends the lake. Lakes start with tonnes. A season : each fisher sends boats; a boat catches of the fish and costs ; a tonne sells for The rule is applied, then the fish regrow. Every season draws the same random numbers whatever the rule, so rules and fishers are compared on exactly the same luck. The rules : a catch quota lets each fisher land at most an equal share of a fixed percent of the fish; a landing tax charges per tonne; fines : one boat each, half the time an inspector checks, and each extra boat found is fined; a closed season bans fishing below a stock level. Taxes and fines are shared back out equally, so they move money between fishers but don't change the group's total. The AI ( ): five independent tabular Q learning agents, state stock in bands, actions boats, reward own profit, learning rate discount exploration from down to over the first of practice lakes. A collapse is a true ending (no future value); the season limit is not. Baselines : myopic fishers send the number of boats that makes them the most money this season (counting the quota, the tax and the expected fine); the one boat promise is a reference for \"if only everyone behaved\". The rule finder ( , ): settings × training seeds; the best setting of each rule by mean total profit on validation lakes ; the five picks measured once on test lakes Scala in the browser. Scala.js compiles the same code to one JavaScript file; exports a object to the page, which sends plain values and gets JSON back, and only draws. The random numbers are bit integer arithmetic (Mulberry ) and the numbers are formatted by hand, so the JVM and the browser agree exactly; a test checks the fingerprint of a training run on both. Results From , written by . CI re trains from scratch and checks the numbers match. held out test lakes. Learned groups of trained fishers per rule ( runs). Profit all five fishers over seasons. Rule (setting chosen on validation lakes) Learned fishers: lakes collapsed Learned: profit Learned: fish left Myopic fishers: lakes collapsed Myopic: profit Open access (no rules) Catch quota: of the fish a season Landing tax: per tonne One boat each, inspected, fine per extra boat Closed season below tonnes Reference: everyone keeps a promise of one boat, no rules With no rules, the tragedy happens. Myopic fishers empty all lakes, on average by season The learning fishers do better, because a collapse ends their future income, but each one's restraint mostly helps the other four: they still empty of lakes (by season on average) and make The rule finder's pick is a catch quota : no collapses and times the money of no rules. is close to what textbook fisheries science would suggest (the catch that keeps this lake near half full), but nobody told the finder that; and left fish unused, and more overfished. Under a binding quota, learning adds almost nothing ( vs for myopic fishers): the rule does the work. The rules where the learners matter are the soft ones: with a landing tax, myopic fishers still empty every lake, while the learners keep the fish and make Fines work only when they are big enough. On the validation lakes, with a fine of the learners sent a second or third boat of the time; with a fine of (expected fine more than an extra boat earns) it was and the result matches the honest promise ( vs ). Learning curve (open access, group while still exploring): of practice lakes collapsed around lake in the last of Honest limitations Everything is simulated. The lake, its growth, the prices, the costs and the rules are made up numbers chosen to make the dilemma real (a boat pays for itself down to tonnes, below the tonne collapse point). Real fisheries have many more species, fleets, prices and politics. Choices were made on validation lakes , and the test lakes were used once for the five picks. The candidate grids are mine; the best closed season ( tonnes) is at the edge of its grid, so a higher threshold might do better. Simple learners. Tabular Q learning with one state (the stock band), no memory of what others did, no communication. Smarter agents could learn to punish overfishing (as in project ) and might manage without rules. Profit is the only goal. Fish left at the end has no value in the score, so the finder prefers rules that use the lake fully; a conservation goal would choose differently. Enforcement is free and perfect when it happens : inspections cost nothing and catch every extra boat they check. The local build needs scala cli for the browser part ; the JVM tests and training need only Java and the Scala release from GitHub (my workspace couldn't reach Maven Central, so the Scala.js build runs in GitHub Actions). How it's built CI. GitHub Actions ( ) runs the tests on the JVM and in Scala.js on Node, re trains everything and checks the results match, compiles the Scala to JavaScript, opens the site in Chromium (trains fishers twice, fishes a lake, plays three seasons as fisher checks the results and the JVM/browser fingerprint), deploys to Hugging Face, checks the live Space, and builds the Android APK with Capacitor. Tech Scala (no libraries) · Scala.js · scala cli · Q learning (multi agent, independent learners) · agent based model · game theory (tragedy of the commons) · mechanism design · held out evaluation · PWA · Capacitor (Android) · Playwright · GitHub Actions · Hugging Face Spaces In one sentence, for interviews: I built an agent based fishery in plain Scala, compiled to the browser with Scala.js, where five independent Q learning fishers share a lake and a rule finder tests rule settings on validation lakes: with no rules the learners empty of held out lakes, and the chosen catch quota stops every collapse and earns times the money."
+  },
+  {
+   "num": 25,
+   "folder": "25-middle-ground",
+   "title": "Middle Ground",
+   "language": "Python",
+   "runs_in": "Server (Gradio + open LLM)",
+   "family": "text",
+   "headline": "Two sides, one calm look, for the MidwayThoughts blog: readers lean on disagreements told from both sides, and Qwen2.5-7B writes a middle-ground read that a checker keeps free of verdicts and labels; names and contact details scrubbed, crisis and harm stories kept back with help lines, every story moderated, data in a private dataset; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/middle-ground",
+   "files": 15,
+   "test_files": 1,
+   "loc": {
+    "Python": 914,
+    "YAML": 44
+   },
+   "commits": 2,
+   "first_day": "2026-12-29",
+   "text": "· Middle Ground (Python + Gradio + an open LLM) Two sides, one calm look. People share a disagreement told from both sides, readers say which way they lean, and an open AI model writes a kind middle ground read instead of a verdict. Privacy and safety come first. Every story is scrubbed of names and contact details. Stories about crisis or harm are kept back, and the teller sees help lines instead. A moderator reads every story before it goes live. Made for the MidwayThoughts blog. ⚖️ Open it on Hugging Face The idea in plain English Arguments usually get one side told and a crowd shouting \"right\" or \"wrong\". Middle Ground changes three things: Both sides, written fairly. The teller has to write the other person's view too, as fairly as they can. Doing that is often where the clarity starts. Leaning, not judging. Readers pick I lean toward the teller , I see both sides or I lean toward the other person , and then see how other readers leaned. A calm read, not a verdict. An open model (Qwen B Instruct) writes four short parts: what each person may be feeling, where they already agree, and one small step either could take. A checker throws away any read that names a winner, labels someone (\"narcissist\", \"toxic\") or misses a part, and uses a plain template instead. It's a reflection, not therapy, and the page says so. Privacy and safety Risk What the app does Someone gets identified removes emails, phone numbers, links, handles, street addresses, long numbers and capitalised names before anything is stored; the teller previews exactly what readers will see; a moderator can edit before it goes live A story is about someone being hurt, or about self harm keeps it back from voting and shows help line information ( the National Domestic Violence Hotline, findahelpline.com, emergency numbers) Spam, slurs, one liners slurs refused, minimum lengths, three stories an hour per connection, adults only checkbox Anything unsafe gets published nothing goes live without a moderator (signed in with Hugging Face) choosing Let it go live Data lost or exposed an append only log, copied every minutes to a private Hugging Face dataset and read back on restart; no names, emails or accounts of tellers are kept The AI takes sides or labels people the prompt forbids it, and checks every read and falls back to a template The page has a plain language Privacy and care tab. It isn't a lawyer reviewed policy, so have one reviewed before you promote the page widely. Try it yourself With set, reads come from Qwen B Instruct through Hugging Face's inference router. Without it, the template is used. Honest limitations The scrub is cautious, not perfect. It can miss a lowercase name or a nickname, and it can blank a capitalised word that isn't a name. That's why there's a preview and a moderator. The safety screen is a phrase list. It is predictable and testable, but it can miss a story told in other words. The moderator is the real gate. Leans are per browser, not per person. Someone determined could lean twice from two browsers. The four example stories are invented by the editors and labelled as examples. The Space needs its own narrow token ( in the GitHub repository's secrets: a fine grained token with write access only to , plus inference). Without it the Space still runs, but with template reads, and stories last only until the Space restarts. The deployment token is never given to the Space. Tech Python · Gradio · Hugging Face Spaces + OAuth · CommitScheduler (private dataset) · Qwen B Instruct via Hugging Face Inference · rule based PII scrub · safety screen · pytest · Playwright · GitHub Actions"
+  },
+  {
+   "num": 26,
+   "folder": "26-route-planner",
+   "title": "City Route Planner",
+   "language": "C++",
+   "runs_in": "Browser (Emscripten)",
+   "family": "search",
+   "headline": "Dijkstra, A* and a learned A* heuristic race across 35,172 real Chicago intersections (City of Chicago street centerlines); a least-squares guess of the time left, trained on 40,000 exact travel times, explores 17.5% of what Dijkstra explores on 1,000 held-out trips vs 47.9% for textbook A*, at 0.86% extra drive time, while exact A* with landmarks explores 9.2%; C++ running in the browser with Emscripten, installable on your phone; live on Hugging Face",
+   "live": "https://huggingface.co/spaces/imraghava/route-planner",
+   "files": 36,
+   "test_files": 1,
+   "loc": {
+    "C++": 1005,
+    "CSS": 70,
+    "HTML": 98,
+    "JavaScript": 378,
+    "Python": 927,
+    "Shell": 27,
+    "YAML": 171
+   },
+   "commits": 3,
+   "first_day": "2026-12-30",
+   "text": "· City Route Planner (C++ + WebAssembly + a learned A heuristic) Race four route searches across Chicago's real street map ( intersections from the City of Chicago's street centerlines): Dijkstra, A with the textbook straight line guess, A with a guess learned from exact travel times, and A with landmarks. On held out trips the learned guess explores of what Dijkstra explores (straight line A : ), but of its routes are a little slower than the fastest. Landmarks explore and are always exact. Everything is C++, compiled to WebAssembly with Emscripten, running in your browser. 🗺️ Try it live on Hugging Face · Watch the demo video · Android app (APK) The idea in plain English A map app has to find the fastest drive between two places in a city of tens of thousands of intersections, in a few milliseconds. Dijkstra's algorithm does it by growing a circle of \"places I know the fastest way to\" outward from the start, in every direction, until the circle reaches the destination. It is always right, but it explores a lot of the city that is behind you. A\\ explores in order of \"time so far + a guess of the time left\". If the guess is never too high, A\\ still finds the fastest route, and the better the guess, the less it explores. The textbook guess is the straight line distance driven at the top speed (here km/h on expressways). It is safe, but on city streets it is far too low: real trips average much slower. So can we learn the guess? I computed the exact time to random destinations from random places each ( examples), fitted the guess by least squares, and then made it a little smaller with a safety factor chosen on validation trips. A learned guess is closer, so A\\ explores less, but it is sometimes too high, and then A\\ can return a route that is slightly slower. The trade off is measured on trips the model never saw. For an honest benchmark there is also A\\ with landmarks (ALT) , a known exact method: store the exact travel times to and from far apart places, and use the triangle inequality as the guess. It is never too high. Try it yourself No install: open huggingface.co/spaces/imraghava/route planner. The app is about MB (most of it the street graph) and runs offline after the first visit. Race: pick a start and a destination from the list (Wrigley Field, Midway, O'Hare, Navy Pier, Hyde Park and more) or tap any map twice. All four searches run on the same trip and each map fills in the intersections its search explored, at the same speed, so you see who finishes first. The table shows nodes explored, milliseconds in your browser, drive time, distance and whether the route is the fastest. You also get the four guesses of the time left, and turn by turn streets. Results: the measured tables below and everything tried on validation trips. A fingerprint check in the header runs fixed trips with all four methods and confirms the browser's WebAssembly gives exactly the same node counts and travel times as the native build. On your phone: open the same link and choose Add to Home Screen (iPhone: Share → Add to Home Screen; Android: ⋮ → Install app). On Android you can also install the APK from the release. On your computer (any C++ compiler; the browser build needs Emscripten): To rebuild the street graph from the City's data: (CI does this and checks the file matches byte for byte). How it works The map ( ): the City of Chicago's street centerline file ( segments, MIT License, release) has a from intersection and a to intersection for every segment, a one way flag and a street class. I keep the drivable classes in use, turn one way streets into one way edges, and keep the largest part where every intersection can reach every other: intersections, directed edges, street names , MB. Travel times : length along the street's shape divided by an assumed free flow speed by class: expressways km/h ( mph), arterials and ramps ( mph), collectors and lower level streets local streets courts No traffic, no turn costs. The searches ( ): one graph search A\\ (Dijkstra is A\\ with a guess of ) with a binary heap that breaks ties by node id. A node counts as explored when it is taken off the heap for the first time, and it is never reopened. The learned guess : features of (place, destination) in km, a linear model with no intercept (so the guess is at the destination), fitted by ridge least squares on exact times from backward Dijkstra. Three feature sets were tried (straight line; + grid distance; + expressway access), each with safety factors from to on validation trips with their own destinations. The rule, fixed before testing: fewest nodes explored with a mean extra drive time of at most . It picked the simplest model, the straight line distance × s per km , times a safety factor of : in effect a learned average speed of km/h instead of the km/h top speed. Landmarks : landmarks picked farthest first by travel time, with exact times to and from each ( Dijkstra runs, MB). The guess is the largest triangle inequality bound. The test : trips between random intersections whose destinations were never used for training or validation, run once. C++ in the browser. Emscripten compiles and the core to with a small ES module; the page writes the graph file into WebAssembly memory once, then calls for each search and gets JSON back. only draws. The tests run twice in CI: natively with g++, and compiled to WebAssembly under Node, against the same results file. Results From , written by . CI re trains from scratch and checks that every count, cost and weight matches. Milliseconds are from one native run on my machine and are only a rough guide. held out trips. Method Nodes explored (mean) vs Dijkstra Fastest route found Mean extra drive time Worst extra time ms per trip (native) Dijkstra A\\ straight line (textbook guess) A\\ learned guess A\\ landmarks (ALT, landmarks) The learned guess cuts the work of textbook A\\ by ( vs nodes), and its routes are slower on average; of them are within of the fastest. The worst one is slower. Landmarks beat it on both counts : about half the nodes, and always exact. The learned guess needs no stored tables (one number), landmarks need MB of travel times. On this map, the precomputed exact method is the better engineering choice; the learned guess is the better lesson . A better fit is not a better guess. The richest feature set (with expressway access) fits the time left much better on held out pairs (mean error s vs s) but is too high more often, and at every safety factor that kept the extra time at or less it explored more than the simple model. For A\\ , being too high costs more than being vague. By trip length (mean nodes explored; learned extra time in brackets): under km ( trips) Dijkstra straight line learned (+ ), landmarks ; to km ( ) / / (+ ) / ; over km ( ) / / (+ ) / How good is each guess on held out (place, destination) pairs (true time left: s on average): Guess of the time left Mean error Too high Straight line at expressway speed (textbook A\\ ) s Learned (least squares) s Learned × (what A\\ uses) s Honest limitations The model is tiny. The validation rule picked one weight: a learned average speed. The more interesting feature sets lost. This is a project about what to learn for search, not a deep model. Speeds are assumptions , set by street class with no traffic, signals or turn costs, so the drive times are free flow estimates, not what a map app would tell you at PM. The street data is the City's open source release ; streets changed since then. Segments marked proposed, under construction, vacated or closed are left out; one way flags are taken as given. The map draws each segment as a straight line between its two intersections. The learned A\\ can return a slower route (on of test trips, slower on average, in the worst case). Landmarks and straight line A\\ never do. Random trips are not real trips : destinations are uniform over intersections, so most trips are long ( of are over km in a straight line). The safety factor was chosen on validation trips drawn the same way. Milliseconds depend on the machine and the browser ; node counts do not, and they are the main measure. The browser build needs Emscripten , which my workspace couldn't download, so the WebAssembly build and its tests run in GitHub Actions; the native build and all the training ran locally with g++. How it's built CI. GitHub Actions ( ) rebuilds the street graph from the City's repository and checks it matches, runs the tests natively, re trains and checks the results match, compiles to WebAssembly with Emscripten and runs the same tests under Node, opens the site in Chromium (waits for the first race, races a preset trip and a tapped trip, checks the results and the native/browser fingerprint), deploys to Hugging Face, checks the live Space, and builds the Android APK with Capacitor. Data: street centerlines © City of Chicago, released under the MIT License (Chicago/osd street center line). Tech C++ (no libraries) · Emscripten / WebAssembly · Dijkstra · A\\ search · learned heuristic (least squares) · ALT landmarks · graph algorithms (Tarjan's strongly connected components) · held out evaluation · PWA · Capacitor (Android) · Playwright · GitHub Actions · Hugging Face Spaces In one sentence, for interviews: I built a route planner in C++ on Chicago's real street graph, compiled to the browser with WebAssembly, and learned an A\\ heuristic from exact travel times: on held out trips it explores of what Dijkstra explores (textbook A\\ : ) at a cost of extra drive time, while an exact landmark method explores which taught me that for search heuristics an estimate that is too high hurts more than one that is vague."
+  }
+ ],
+ "commits": [
+  {
+   "sha": "d15d032",
+   "day": "2026-12-30",
+   "folder": "26-route-planner"
+  },
+  {
+   "sha": "1a84a30",
+   "day": "2026-12-30",
+   "folder": "26-route-planner"
+  },
+  {
+   "sha": "73fa947",
+   "day": "2026-12-30",
+   "folder": "26-route-planner"
+  },
+  {
+   "sha": "73fa947",
+   "day": "2026-12-30",
+   "folder": "leetcode"
+  },
+  {
+   "sha": "ee23d62",
+   "day": "2026-12-29",
+   "folder": "25-middle-ground"
+  },
+  {
+   "sha": "f7e2937",
+   "day": "2026-12-29",
+   "folder": "25-middle-ground"
+  },
+  {
+   "sha": "bb73908",
+   "day": "2026-12-29",
+   "folder": "24-tragedy-commons"
+  },
+  {
+   "sha": "a0436af",
+   "day": "2026-12-29",
+   "folder": "24-tragedy-commons"
+  },
+  {
+   "sha": "5017c47",
+   "day": "2026-12-29",
+   "folder": "24-tragedy-commons"
+  },
+  {
+   "sha": "88b7424",
+   "day": "2026-12-29",
+   "folder": "24-tragedy-commons"
+  },
+  {
+   "sha": "39d1ec9",
+   "day": "2026-12-29",
+   "folder": "24-tragedy-commons"
+  },
+  {
+   "sha": "39d1ec9",
+   "day": "2026-12-29",
+   "folder": "leetcode"
+  },
+  {
+   "sha": "326b815",
+   "day": "2026-12-29",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "5d4957f",
+   "day": "2026-12-29",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "c28e442",
+   "day": "2026-12-29",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "cb7226d",
+   "day": "2026-12-29",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "e9251c9",
+   "day": "2026-12-29",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "f12389a",
+   "day": "2026-12-28",
+   "folder": "21-connect-four"
+  },
+  {
+   "sha": "d36bb98",
+   "day": "2026-12-28",
+   "folder": "21-connect-four"
+  },
+  {
+   "sha": "d36bb98",
+   "day": "2026-12-28",
+   "folder": "leetcode"
+  },
+  {
+   "sha": "6b001b1",
+   "day": "2026-12-27",
+   "folder": "20-price-war"
+  },
+  {
+   "sha": "19f3df4",
+   "day": "2026-12-27",
+   "folder": "20-price-war"
+  },
+  {
+   "sha": "9342c58",
+   "day": "2026-12-27",
+   "folder": "20-price-war"
+  },
+  {
+   "sha": "9342c58",
+   "day": "2026-12-27",
+   "folder": "leetcode"
+  },
+  {
+   "sha": "c72c339",
+   "day": "2026-12-26",
+   "folder": "19-story-spinner"
+  },
+  {
+   "sha": "a339567",
+   "day": "2026-12-26",
+   "folder": "19-story-spinner"
+  },
+  {
+   "sha": "efe6c68",
+   "day": "2026-12-26",
+   "folder": "19-story-spinner"
+  },
+  {
+   "sha": "efe6c68",
+   "day": "2026-12-26",
+   "folder": "leetcode"
+  },
+  {
+   "sha": "8562ad9",
+   "day": "2026-12-25",
+   "folder": "18-secret-santa"
+  },
+  {
+   "sha": "b192352",
+   "day": "2026-12-25",
+   "folder": "18-secret-santa"
+  },
+  {
+   "sha": "b192352",
+   "day": "2026-12-25",
+   "folder": "leetcode"
+  },
+  {
+   "sha": "dd79ddf",
+   "day": "2026-12-24",
+   "folder": "17-gift-finder"
+  },
+  {
+   "sha": "65f0f84",
+   "day": "2026-12-24",
+   "folder": "17-gift-finder"
+  },
+  {
+   "sha": "fbbe499",
+   "day": "2026-12-24",
+   "folder": "17-gift-finder"
+  },
+  {
+   "sha": "fbbe499",
+   "day": "2026-12-24",
+   "folder": "leetcode"
+  },
+  {
+   "sha": "cbe1782",
+   "day": "2026-12-23",
+   "folder": "16-interview-coach"
+  },
+  {
+   "sha": "50db057",
+   "day": "2026-12-23",
+   "folder": "16-interview-coach"
+  },
+  {
+   "sha": "ea8618d",
+   "day": "2026-12-23",
+   "folder": "16-interview-coach"
+  },
+  {
+   "sha": "ea8618d",
+   "day": "2026-12-23",
+   "folder": "leetcode"
+  },
+  {
+   "sha": "0bfeee1",
+   "day": "2026-12-23",
+   "folder": "15-resolution-keeper"
+  },
+  {
+   "sha": "11d3bde",
+   "day": "2026-12-23",
+   "folder": "15-resolution-keeper"
+  },
+  {
+   "sha": "11d3bde",
+   "day": "2026-12-23",
+   "folder": "leetcode"
+  },
+  {
+   "sha": "6f8db6a",
+   "day": "2026-12-22",
+   "folder": "14-hindu-calendar"
+  },
+  {
+   "sha": "8db8af8",
+   "day": "2026-12-22",
+   "folder": "14-hindu-calendar"
+  },
+  {
+   "sha": "39c716d",
+   "day": "2026-12-22",
+   "folder": "14-hindu-calendar"
+  },
+  {
+   "sha": "bcfd347",
+   "day": "2026-12-22",
+   "folder": "14-hindu-calendar"
+  },
+  {
+   "sha": "24e127a",
+   "day": "2026-12-22",
+   "folder": "14-hindu-calendar"
+  },
+  {
+   "sha": "15db755",
+   "day": "2026-12-21",
+   "folder": "13-salary-negotiation"
+  },
+  {
+   "sha": "0d68ea8",
+   "day": "2026-12-21",
+   "folder": "13-salary-negotiation"
+  },
+  {
+   "sha": "d969fd2",
+   "day": "2026-12-15",
+   "folder": "12-trust-arena"
+  },
+  {
+   "sha": "65218c6",
+   "day": "2026-12-14",
+   "folder": "11-job-tracker"
+  },
+  {
+   "sha": "3449c4b",
+   "day": "2026-12-14",
+   "folder": "11-job-tracker"
+  },
+  {
+   "sha": "7c86ac6",
+   "day": "2026-12-14",
+   "folder": "11-job-tracker"
+  },
+  {
+   "sha": "60fbeba",
+   "day": "2026-12-14",
+   "folder": "11-job-tracker"
+  },
+  {
+   "sha": "20df4d6",
+   "day": "2026-12-14",
+   "folder": "11-job-tracker"
+  },
+  {
+   "sha": "27afc57",
+   "day": "2026-12-14",
+   "folder": "11-job-tracker"
+  },
+  {
+   "sha": "cd6cac9",
+   "day": "2026-12-14",
+   "folder": "11-job-tracker"
+  },
+  {
+   "sha": "cf5ac7d",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "c778623",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "ea799d8",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "db0314c",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "3ab2d4f",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "ea92ced",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "4bb4eb7",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "8bbdf72",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "ec33032",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "fa6fab7",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "70fd4f9",
+   "day": "2026-12-12",
+   "folder": "10-stranger-chat"
+  },
+  {
+   "sha": "4725220",
+   "day": "2026-12-12",
+   "folder": "01-enterprise-rag-agent"
+  },
+  {
+   "sha": "4725220",
+   "day": "2026-12-12",
+   "folder": "02-lora-finetuning"
+  },
+  {
+   "sha": "4725220",
+   "day": "2026-12-12",
+   "folder": "04-feature-selection"
+  },
+  {
+   "sha": "4725220",
+   "day": "2026-12-12",
+   "folder": "05-stacked-ensemble"
+  },
+  {
+   "sha": "4725220",
+   "day": "2026-12-12",
+   "folder": "06-model-serving"
+  },
+  {
+   "sha": "4725220",
+   "day": "2026-12-12",
+   "folder": "08-geospatial-clustering"
+  },
+  {
+   "sha": "4725220",
+   "day": "2026-12-12",
+   "folder": "09-predictive-keyboard"
+  },
+  {
+   "sha": "bc7c68b",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "a522aa4",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "4d6f552",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "4becaed",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "3040f50",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "80c2299",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "2dd0f16",
+   "day": "2026-12-12",
+   "folder": "07-airflow-retraining"
+  },
+  {
+   "sha": "c03df66",
+   "day": "2026-12-12",
+   "folder": "06-model-serving"
+  },
+  {
+   "sha": "89a7324",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "6126bc1",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "2b7744e",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "6d609a4",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "aa13e0a",
+   "day": "2026-12-12",
+   "folder": "(repo)"
+  },
+  {
+   "sha": "2f5173f",
+   "day": "2026-12-12",
+   "folder": "03-smart-loan-recovery"
+  },
+  {
+   "sha": "675615c",
+   "day": "2026-12-12",
+   "folder": "03-smart-loan-recovery"
+  }
+ ]
+}

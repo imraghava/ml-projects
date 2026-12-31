@@ -1,0 +1,32 @@
+day,date,language,title,ai_part,family
+4,2027-01-01,SQL,Chicago 311 Explorer: find unusual spikes in city service requests with pure SQL,"Statistical anomaly detection (window functions, z-scores)",tabular
+5,2027-01-02,JavaScript,"Viral or Not: watch an information cascade spread, and predict which posts go viral (game theory #17)",Logistic regression trained in JavaScript,agents
+6,2027-01-03,Go,Winner's Curse Auction House: bid against AI bidders that learn not to overpay (game theory #18),Reinforcement-learning bidders,agents
+7,2027-01-04,Rust,Handwriting Recognizer: draw a digit and a neural network written from scratch guesses it,Neural network trained on MNIST,vision
+18,2027-01-05,C#,"RAG Search Lab: compare keyword, vector and hybrid search on the same questions","Embeddings and a learned hybrid ranking, measured with recall and MRR",text
+19,2027-01-06,TypeScript,"Invoice Field Extractor: paste an invoice and pull out the vendor, date and total",Token classifier vs a regex baseline,text
+20,2027-01-07,F#,"Email Triage: sort messages into urgent, reply later and ignore",Naive Bayes text classifier vs keyword rules,text
+21,2027-01-08,Python,Prompt Injection Detector: spot text that tries to hijack an AI assistant,Text classifier with precision and recall on held-out attacks,text
+22,2027-01-09,SQL,"Query Race: guess which of two SQL queries runs faster, against a model",Regression that predicts query time from the query's shape,tabular
+23,2027-01-10,C#,"Semantic Cache Lab: see how reusing similar answers cuts AI cost, and when it goes wrong",Embedding similarity with a learned match threshold,text
+24,2027-01-11,Go,Rate Limiter Lab: protect an API from traffic spikes,Bandit that learns the limit vs a fixed token bucket,agents
+25,2027-01-12,Rust,Tokenizer Playground: watch how AI models split text into tokens,Byte-pair encoding trained from scratch,text
+26,2027-01-13,JavaScript,Tool Picker: a small agent router that sends each question to the right tool,Intent classifier vs keyword routing,text
+27,2027-01-14,Kotlin,"Sankranti Kite Flyer: keep a kite up in changing wind, against an AI flyer",Reinforcement learning (Q-learning),agents
+28,2027-01-15,C#,Log Anomaly Finder: find the strange lines in a server log,Isolation forest vs simple count thresholds,tabular
+29,2027-01-16,Dart,Flashcard Coach: flashcards that come back just before you forget them,Forgetting-curve regression vs fixed intervals,tabular
+30,2027-01-17,R,A/B Test Lab: find the better button with fewer wasted visitors,Thompson sampling vs a fixed 50/50 split,agents
+31,2027-01-18,Python,Tiny Transformer: train a small model on names and see its attention,One-layer transformer vs a bigram model,text
+32,2027-01-19,C++,Photo Palette Compressor: shrink an image by picking its best colors,K-means clustering vs a fixed palette,vision
+33,2027-01-20,TypeScript,Phishing Link Checker: see why a web address looks risky,"Logistic regression on URL features, with an explanation for each score",tabular
+34,2027-01-21,Java,Elevator Dispatcher: run a busy building with less waiting,Q-learning vs nearest-elevator rules,agents
+35,2027-01-22,C#,AI Quality Gate: score search answers and block a release that got worse,"Evaluation metrics, regression checks and learning to rank",text
+36,2027-01-23,Ruby,Typo Fixer: a spelling corrector that uses the words around a mistake,Noisy-channel language model vs nearest dictionary word,text
+37,2027-01-24,Go,Load Balancer Lab: send requests to the healthiest server,Contextual bandit vs round robin,agents
+38,2027-01-25,Rust,Number-Merging Puzzle AI: a tile game bot that teaches itself,Temporal-difference learning vs a greedy bot,agents
+39,2027-01-26,Scala,Traffic Signal Timing: cut the wait at a busy crossing,Q-learning signals vs fixed timers,agents
+40,2027-01-27,Lua,Snake That Learns: watch a snake improve over generations,Neuroevolution vs a rule-based snake,agents
+41,2027-01-28,PHP,Support Ticket Router: send each ticket to the right team,TF-IDF with softmax regression vs keyword rules,text
+42,2027-01-29,SQL,Shopping Basket Explorer: find what people buy together,Association rules and item recommendations,tabular
+43,2027-01-30,F#,"Demand Forecaster: predict next week's sales, with honest error bars",Regression and exponential smoothing vs last week's value,tabular
+44,2027-01-31,C#,January in Review: search every project by meaning and get a next idea,Text embeddings and clustering of the projects,text
