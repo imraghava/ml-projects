@@ -1,0 +1,4 @@
+node_modules/
+dist/
+demo/frames/
+__pycache__/

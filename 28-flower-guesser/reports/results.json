@@ -1,0 +1,104 @@
+{
+  "data": {
+    "flowers": 150,
+    "train": 105,
+    "test": 45,
+    "seed": 2027
+  },
+  "cv": {
+    "folds": 5,
+    "results": [
+      {
+        "k": 1,
+        "cv_accuracy": 0.9333
+      },
+      {
+        "k": 3,
+        "cv_accuracy": 0.9429
+      },
+      {
+        "k": 5,
+        "cv_accuracy": 0.9524
+      },
+      {
+        "k": 7,
+        "cv_accuracy": 0.9714
+      },
+      {
+        "k": 9,
+        "cv_accuracy": 0.9429
+      },
+      {
+        "k": 11,
+        "cv_accuracy": 0.9524
+      },
+      {
+        "k": 13,
+        "cv_accuracy": 0.9619
+      },
+      {
+        "k": 15,
+        "cv_accuracy": 0.9333
+      },
+      {
+        "k": 21,
+        "cv_accuracy": 0.9048
+      }
+    ],
+    "k_chosen": 7
+  },
+  "test": {
+    "knn": {
+      "accuracy": 0.9778,
+      "correct": 44,
+      "ci95": [
+        0.8843,
+        0.9961
+      ]
+    },
+    "nearest_centre": {
+      "accuracy": 0.8444,
+      "correct": 38,
+      "ci95": [
+        0.7122,
+        0.9225
+      ]
+    },
+    "majority": {
+      "accuracy": 0.3333,
+      "correct": 15,
+      "ci95": [
+        0.2136,
+        0.4793
+      ],
+      "guess": "setosa"
+    }
+  },
+  "confusion": {
+    "setosa": {
+      "setosa": 15,
+      "versicolor": 0,
+      "virginica": 0
+    },
+    "versicolor": {
+      "setosa": 0,
+      "versicolor": 15,
+      "virginica": 0
+    },
+    "virginica": {
+      "setosa": 0,
+      "versicolor": 1,
+      "virginica": 14
+    }
+  },
+  "mistakes": [
+    {
+      "sepal_length": 6,
+      "sepal_width": 2.2,
+      "petal_length": 5,
+      "petal_width": 1.5,
+      "species": "virginica",
+      "guess": "versicolor"
+    }
+  ]
+}

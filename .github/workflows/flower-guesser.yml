@@ -1,0 +1,85 @@
+name: Iris Flower Guesser (project 28)
+
+# Tests the plain-JavaScript k-NN, re-runs the experiment and checks the committed results, builds the site, checks it
+# in a real browser, publishes it to a free Hugging Face Space and checks the live Space.
+
+on:
+  push:
+    branches: [main]
+    paths: ["28-flower-guesser/**", ".github/workflows/flower-guesser.yml"]
+  pull_request:
+    paths: ["28-flower-guesser/**"]
+  workflow_dispatch:
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: 28-flower-guesser
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: npm test
+      - name: Re-run the experiment and check the README numbers still hold
+        run: |
+          npm run experiment > /dev/null
+          git diff --exit-code reports/ || (echo "::error::reports/ changed: re-run npm run experiment and commit"; exit 1)
+      - name: Build the site
+        run: npm run build
+      - name: Check the site in a real browser
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          (python -m http.server -d dist 8028 > /dev/null 2>&1 &)
+          sleep 1
+          python scripts/smoke_site.py http://localhost:8028/
+      - name: Publish to Hugging Face
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          cp hf/space-README.md dist/README.md
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          repo = "imraghava/flower-guesser"
+          api.create_repo(repo, repo_type="space", space_sdk="static", exist_ok=True)
+          api.upload_folder(folder_path="dist", repo_id=repo, repo_type="space",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
+          print(f"Published: https://huggingface.co/spaces/{repo}")
+          PY
+      - name: Check the live Space serves the new build
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          space=https://imraghava-flower-guesser.static.hf.space
+          want=$(grep -o 'flower-guesser-[0-9a-f]\{12\}' dist/sw.js)
+          for i in $(seq 1 30); do
+            got=$(curl -sf "$space/sw.js" | grep -o 'flower-guesser-[0-9a-f]\{12\}' || true)
+            page=$(curl -sf "$space/" | grep -c "Iris Flower Guesser" || true)
+            if [ "$got" = "$want" ] && [ "$page" -gt 0 ]; then echo "Live Space serves $want"; break; fi
+            sleep 10
+          done
+          [ "$got" = "$want" ] || { echo "::error::the Space did not serve $want (got '$got')"; exit 1; }
+          python scripts/smoke_site.py "$space/"
+      - name: Keep a copy of the built site on a branch (for recording the demo)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          cd dist
+          git init -q -b site-flower-guesser
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Built site for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" site-flower-guesser
