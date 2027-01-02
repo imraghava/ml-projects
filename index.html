@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iris Flower Guesser</title>
+  <meta name="description" content="Move four sliders and a k-nearest-neighbours model written from scratch in JavaScript guesses the iris species. Runs offline in your browser.">
+  <meta name="theme-color" content="#14102a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌸 Iris Flower Guesser</h1>
+    <p>Measure an iris flower, move the sliders, and a k-nearest-neighbours model written from scratch in plain
+      JavaScript guesses which of three species it is. It looks up the most similar flowers among 105 that were
+      measured by hand in the 1930s, and lets them vote.</p>
+  </header>
+
+  <main>
+    <section class="card" id="inputs">
+      <h2>Your flower (cm)</h2>
+      <div id="sliders"></div>
+      <div class="buttons">
+        <button id="held-out">Try a held-out test flower</button>
+        <label>k = <select id="k"></select></label>
+      </div>
+      <p id="truth" class="muted"></p>
+    </section>
+
+    <section class="card" id="answer">
+      <h2>The guess</h2>
+      <div id="guess">…</div>
+      <div id="votes"></div>
+      <canvas id="plot" width="560" height="380" aria-label="Petal length against petal width for the training flowers"></canvas>
+      <p class="muted">Petal length (across) vs petal width (up). The ring is your flower; lines join it to its
+        nearest neighbours (measured on all four sizes, scaled).</p>
+    </section>
+
+    <section class="card" id="near">
+      <h2>Its nearest neighbours</h2>
+      <table><thead><tr><th>#</th><th>Species</th><th>Sepal L</th><th>Sepal W</th><th>Petal L</th><th>Petal W</th><th>Distance</th></tr></thead>
+        <tbody id="nb"></tbody></table>
+    </section>
+
+    <section class="card" id="results">
+      <h2>How good is it? (held-out test)</h2>
+      <div id="res"></div>
+    </section>
+  </main>
+
+  <footer>
+    Data: Fisher (1936) / Anderson (1935) iris measurements. Code, tests and results:
+    <a href="https://github.com/imraghava/ml-projects/tree/main/28-flower-guesser">github.com/imraghava/ml-projects</a>.
+    Nothing leaves your browser.
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
